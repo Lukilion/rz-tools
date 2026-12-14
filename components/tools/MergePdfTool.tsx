@@ -1,0 +1,239 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Download,
+  FilePlus2,
+  Loader2,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { DropZone } from '@/components/tools/DropZone';
+import { useQuota } from '@/context/QuotaContext';
+import { formatBytes, triggerDownload } from '@/lib/siteConfig';
+
+export function MergePdfTool() {
+  const {
+    isPro,
+    canRunSession,
+    consumeSession,
+    getMaxFilesForTool,
+    openUpgradeModal,
+  } = useQuota();
+  const [files, setFiles] = useState<File[]>([]);
+  const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [mergedResult, setMergedResult] = useState<{
+    blob: Blob;
+    totalPages: number;
+  } | null>(null);
+
+  const maxAllowed = getMaxFilesForTool('merge-pdf');
+
+  const handleAddFiles = (incoming: File[]) => {
+    setError(null);
+    setMergedResult(null);
+    const combined = [...files, ...incoming];
+    if (combined.length > maxAllowed) {
+      const msg = isPro
+        ? `Pro supports up to ${maxAllowed} PDFs per merge.`
+        : `Free plan allows merging up to ${maxAllowed} PDFs per session. Upgrade to Pro to merge up to 20 PDFs at once.`;
+      setError(msg);
+      if (!isPro) openUpgradeModal(msg);
+      return;
+    }
+    setFiles(combined);
+  };
+
+  const moveItem = (index: number, delta: number) => {
+    const target = index + delta;
+    if (target < 0 || target >= files.length) return;
+    const next = [...files];
+    const [item] = next.splice(index, 1);
+    next.splice(target, 0, item);
+    setFiles(next);
+    setMergedResult(null);
+  };
+
+  const removeItem = (index: number) => {
+    setFiles((prev) => prev.filter((_, idx) => idx !== index));
+    setMergedResult(null);
+  };
+
+  const handleMerge = async () => {
+    if (files.length < 2) {
+      setError('Add at least 2 PDF files to merge.');
+      return;
+    }
+    if (!canRunSession('freemium')) {
+      openUpgradeModal(
+        'Daily free limit reached. Upgrade to Pro for unlimited PDF merging.'
+      );
+      return;
+    }
+
+    setProcessing(true);
+    setError(null);
+    setMergedResult(null);
+
+    try {
+      const { PDFDocument } = await import('pdf-lib');
+      const mergedPdf = await PDFDocument.create();
+
+      for (const file of files) {
+        const bytes = await file.arrayBuffer();
+        const src = await PDFDocument.load(bytes);
+        const copiedPages = await mergedPdf.copyPages(src, src.getPageIndices());
+        copiedPages.forEach((page) => mergedPdf.addPage(page));
+      }
+
+      const outBytes = await mergedPdf.save();
+      const blob = new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' });
+      setMergedResult({ blob, totalPages: mergedPdf.getPageCount() });
+      consumeSession('freemium');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not merge PDFs. Verify none of the files are password-encrypted.'
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <DropZone
+        accept="application/pdf,.pdf"
+        acceptLabel="PDF documents (.pdf)"
+        quotaTier="freemium"
+        toolKind="merge-pdf"
+        helperText={
+          isPro
+            ? 'Pro active: drop or append up to 20 PDFs and arrange order below.'
+            : 'Free plan: merge up to 2 PDFs per session (Pro unlocks up to 20 PDFs).'
+        }
+        onFilesAccepted={handleAddFiles}
+      />
+
+      {files.length > 0 && (
+        <div className="space-y-4 border-t border-white/12 pt-5">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-white tabular-nums">
+              {files.length} / {maxAllowed} PDFs queued (in merge order)
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFiles([]);
+                setMergedResult(null);
+                setError(null);
+              }}
+              className="btn-secondary !px-3.5 !py-1.5 !text-xs"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Clear All
+            </button>
+          </div>
+
+          <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-black/20">
+            {files.map((file, idx) => (
+              <li
+                key={`${file.name}-${idx}`}
+                className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
+              >
+                <span className="truncate text-[#e1e4e6]">
+                  <span className="mr-2 font-mono text-xs text-[#9da7b3] tabular-nums">
+                    {idx + 1}.
+                  </span>
+                  {file.name}
+                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="mr-2 text-xs text-[#9da7b3] tabular-nums">
+                    {formatBytes(file.size)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => moveItem(idx, -1)}
+                    disabled={idx === 0}
+                    aria-label={`Move ${file.name} up`}
+                    className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveItem(idx, 1)}
+                    disabled={idx === files.length - 1}
+                    aria-label={`Move ${file.name} down`}
+                    className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeItem(idx)}
+                    aria-label={`Remove ${file.name}`}
+                    className="rounded-lg p-1 text-[#9da7b3] hover:bg-white/10 hover:text-white cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={handleMerge}
+            disabled={processing || files.length < 2}
+            className="btn-primary"
+          >
+            {processing ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Merging PDFs…
+              </>
+            ) : (
+              <>
+                <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+                Merge {files.length} PDFs
+              </>
+            )}
+          </button>
+
+          {error && (
+            <p role="alert" className="text-sm text-amber-200">
+              {error}
+            </p>
+          )}
+        </div>
+      )}
+
+      {mergedResult && (
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-semibold text-white">
+              reliablzz-merged.pdf
+            </p>
+            <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+              {mergedResult.totalPages} total pages ·{' '}
+              {formatBytes(mergedResult.blob.size)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => triggerDownload(mergedResult.blob, 'reliablzz-merged.pdf')}
+            className="btn-primary"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download Merged PDF
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

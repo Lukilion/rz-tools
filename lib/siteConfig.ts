@@ -1,0 +1,40 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '') ||
+  'https://tools.reliablzz.com';
+
+export const MARKETPLACE_URL = 'https://reliablzz.com';
+export const BRAND_NAME = 'Reliablzz Tools';
+export const PARENT_BRAND = 'Reliablzz';
+export const CONTACT_EMAIL = 'support@reliablzz.com';
+
+export function buildCanonical(pathname: string): string {
+  const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  return clean === '/' ? SITE_URL : `${SITE_URL}${clean}`;
+}
+
+export function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1
+  );
+  const value = bytes / Math.pow(1024, i);
+  return `${value >= 100 ? value.toFixed(0) : value >= 10 ? value.toFixed(1) : value.toFixed(2)} ${units[i]}`;
+}
+
+export function triggerDownload(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+export function stripExtension(filename: string): string {
+  const lastDot = filename.lastIndexOf('.');
+  return lastDot > 0 ? filename.slice(0, lastDot) : filename;
+}
