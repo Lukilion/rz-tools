@@ -1,200 +1,236 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeftRight, Lock, RefreshCw } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowLeftRight, Globe, Lock, RefreshCw, Search } from 'lucide-react';
+import {
+  FALLBACK_RATES_USD,
+  POPULAR_CURRENCY_CODES,
+  WORLD_CURRENCIES,
+  WORLD_CURRENCY_MAP,
+} from '@/lib/worldCurrencies';
 
-// Curated baseline rates relative to 1 USD for resilient offline fallback
-const FALLBACK_RATES: Record<string, number> = {
-  USD: 1,
-  EUR: 0.92,
-  GBP: 0.79,
-  CAD: 1.36,
-  AUD: 1.52,
-  JPY: 152.4,
-  CHF: 0.88,
-  AED: 3.6725,
-  SAR: 3.75,
-  PKR: 278.5,
-  INR: 83.8,
-  SGD: 1.34,
-  NZD: 1.66,
-  CNY: 7.22,
-  MXN: 17.8,
-  BRL: 5.45,
-  ZAR: 18.2,
-  TRY: 33.4,
-  SEK: 10.6,
-  NOK: 10.8,
-};
+interface CurrencyApiResponse {
+  provider: string;
+  googleSynced: boolean;
+  live: boolean;
+  from: string;
+  to: string;
+  pairRate: number;
+  rates: Record<string, number>;
+  currencyCount: number;
+  updatedAtIso: string;
+}
 
-const CURRENCY_LABELS: Record<string, string> = {
-  USD: 'US Dollar',
-  EUR: 'Euro',
-  GBP: 'British Pound',
-  CAD: 'Canadian Dollar',
-  AUD: 'Australian Dollar',
-  JPY: 'Japanese Yen',
-  CHF: 'Swiss Franc',
-  AED: 'UAE Dirham',
-  SAR: 'Saudi Riyal',
-  PKR: 'Pakistani Rupee',
-  INR: 'Indian Rupee',
-  SGD: 'Singapore Dollar',
-  NZD: 'New Zealand Dollar',
-  CNY: 'Chinese Yuan',
-  MXN: 'Mexican Peso',
-  BRL: 'Brazilian Real',
-  ZAR: 'South African Rand',
-  TRY: 'Turkish Lira',
-  SEK: 'Swedish Krona',
-  NOK: 'Norwegian Krone',
-};
-
-const POPULAR_CODES = ['USD', 'EUR', 'GBP', 'AED', 'CAD', 'AUD', 'PKR', 'INR'];
-
-async function fetchUsdRates(
+async function fetchCurrencyApi(
+  fromCode: string,
+  toCode: string,
   signal?: AbortSignal
-): Promise<{ rates: Record<string, number>; updatedAt: string }> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-  try {
-    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
-      signal: signal ?? controller.signal,
-    });
-    if (!res.ok) throw new Error('Rate fetch error');
-    const data = (await res.json()) as {
-      rates?: Record<string, number>;
-      time_last_update_utc?: string;
-    };
-    if (data.rates && typeof data.rates.EUR === 'number') {
-      const filtered: Record<string, number> = { ...FALLBACK_RATES };
-      Object.keys(CURRENCY_LABELS).forEach((code) => {
-        if (typeof data.rates?.[code] === 'number') {
-          filtered[code] = data.rates[code];
-        }
-      });
-      return {
-        rates: filtered,
-        updatedAt: data.time_last_update_utc?.slice(0, 16) ?? 'Live',
-      };
-    }
-    throw new Error('Unexpected payload');
-  } finally {
-    clearTimeout(timeout);
-  }
+): Promise<CurrencyApiResponse> {
+  const res = await fetch(
+    `/api/currency?from=${encodeURIComponent(fromCode)}&to=${encodeURIComponent(toCode)}`,
+    { signal }
+  );
+  if (!res.ok) throw new Error('Rate endpoint error');
+  return (await res.json()) as CurrencyApiResponse;
 }
 
 export function CurrencyConverterTool() {
   const [amount, setAmount] = useState<string>('100');
   const [from, setFrom] = useState<string>('USD');
-  const [to, setTo] = useState<string>('EUR');
-  const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES);
-  const [sourceMode, setSourceMode] = useState<'loading' | 'live' | 'offline'>('loading');
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [to, setTo] = useState<string>('PKR');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES_USD);
+  const [pairRateOverride, setPairRateOverride] = useState<number | null>(null);
+  const [providerLabel, setProviderLabel] = useState<string>('Loading Google Finance rates…');
+  const [loading, setLoading] = useState<boolean>(true);
+  const [updatedTime, setUpdatedTime] = useState<string>('');
 
-  const fetchRates = async () => {
-    setSourceMode('loading');
-    try {
-      const result = await fetchUsdRates();
-      setRates(result.rates);
-      setUpdatedAt(result.updatedAt);
-      setSourceMode('live');
-    } catch {
-      setRates(FALLBACK_RATES);
-      setSourceMode('offline');
-    }
-  };
+  const applyCurrencyData = useCallback((data: CurrencyApiResponse) => {
+    setRates({ ...FALLBACK_RATES_USD, ...data.rates });
+    setPairRateOverride(
+      typeof data.pairRate === 'number' && Number.isFinite(data.pairRate)
+        ? data.pairRate
+        : null
+    );
+    setProviderLabel(data.provider || 'Google Finance (Live)');
+    setUpdatedTime(
+      new Date(data.updatedAtIso).toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    );
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchUsdRates(controller.signal)
-      .then((result) => {
-        setRates(result.rates);
-        setUpdatedAt(result.updatedAt);
-        setSourceMode('live');
+    fetchCurrencyApi(from, to, controller.signal)
+      .then((data) => {
+        applyCurrencyData(data);
+        setLoading(false);
       })
       .catch(() => {
         if (controller.signal.aborted) return;
-        setRates(FALLBACK_RATES);
-        setSourceMode('offline');
+        setProviderLabel('Offline fallback rates');
+        setPairRateOverride(null);
+        setLoading(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [from, to, applyCurrencyData]);
+
+  const handleManualRefresh = () => {
+    setLoading(true);
+    fetchCurrencyApi(from, to)
+      .then((data) => {
+        applyCurrencyData(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setProviderLabel('Offline fallback rates');
+        setPairRateOverride(null);
+        setLoading(false);
+      });
+  };
+
+  const filteredCurrencies = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return WORLD_CURRENCIES;
+    return WORLD_CURRENCIES.filter(
+      (c) =>
+        c.code.toLowerCase().includes(q) ||
+        c.name.toLowerCase().includes(q) ||
+        c.country.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
+  // Ensure currently selected currencies are always selectable in the <select> even while filtering
+  const fromOptions = useMemo(() => {
+    if (filteredCurrencies.some((c) => c.code === from)) return filteredCurrencies;
+    const current = WORLD_CURRENCY_MAP[from];
+    return current ? [current, ...filteredCurrencies] : filteredCurrencies;
+  }, [filteredCurrencies, from]);
+
+  const toOptions = useMemo(() => {
+    if (filteredCurrencies.some((c) => c.code === to)) return filteredCurrencies;
+    const current = WORLD_CURRENCY_MAP[to];
+    return current ? [current, ...filteredCurrencies] : filteredCurrencies;
+  }, [filteredCurrencies, to]);
 
   const numericAmount = Number(amount);
   const safeAmount = Number.isFinite(numericAmount) ? numericAmount : 0;
 
-  const convertedValue = useMemo(() => {
+  const unitRate = useMemo(() => {
+    if (from === to) return 1;
+    if (pairRateOverride !== null) return pairRateOverride;
     const fromRate = rates[from] || 1;
     const toRate = rates[to] || 1;
-    return (safeAmount / fromRate) * toRate;
-  }, [from, rates, safeAmount, to]);
+    return toRate / fromRate;
+  }, [from, to, pairRateOverride, rates]);
 
-  const unitRate = (rates[to] || 1) / (rates[from] || 1);
+  const convertedValue = safeAmount * unitRate;
+
+  const tableCurrencies = useMemo(() => {
+    const q = searchQuery.trim();
+    if (q) {
+      return filteredCurrencies.filter((c) => c.code !== from).slice(0, 40);
+    }
+    return POPULAR_CURRENCY_CODES.filter((code) => code !== from)
+      .map((code) => WORLD_CURRENCY_MAP[code])
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  }, [filteredCurrencies, from, searchQuery]);
+
+  const fromInfo = WORLD_CURRENCY_MAP[from];
+  const toInfo = WORLD_CURRENCY_MAP[to];
 
   return (
     <div className="space-y-6">
+      {/* Global Country / Currency Quick Filter */}
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#95979D]"
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          aria-label="Filter currencies by country or currency code"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={`Search all ${WORLD_CURRENCIES.length} world currencies by country or code — e.g. Pakistan, PKR, Euro, Japan, Dirham…`}
+          className="rz-input !pl-10"
+        />
+      </div>
+
+      {/* Converter Inputs */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-4">
-          <label htmlFor="curr-amount" className="block text-xs font-medium text-[#e1e4e6]">
+        <div className="md:col-span-3">
+          <label htmlFor="curr-amount" className="block text-xs font-medium text-[#E5E7EB]">
             Amount
           </label>
           <input
             id="curr-amount"
             type="number"
+            inputMode="decimal"
             step="any"
+            placeholder="e.g. 100"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             className="rz-input mt-1.5 text-lg font-semibold tabular-nums"
           />
         </div>
 
-        <div className="md:col-span-3">
-          <label htmlFor="curr-from" className="block text-xs font-medium text-[#e1e4e6]">
-            From
+        <div className="md:col-span-4">
+          <label htmlFor="curr-from" className="block text-xs font-medium text-[#E5E7EB]">
+            From ({fromOptions.length} listed)
           </label>
           <select
             id="curr-from"
             value={from}
-            onChange={(e) => setFrom(e.target.value)}
+            onChange={(e) => {
+              setLoading(true);
+              setFrom(e.target.value);
+            }}
             className="rz-input mt-1.5"
           >
-            {Object.entries(CURRENCY_LABELS).map(([code, label]) => (
-              <option key={code} value={code} className="bg-[#2b313b]">
-                {code} — {label}
+            {fromOptions.map((c) => (
+              <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+                {c.code} — {c.name} ({c.country})
               </option>
             ))}
           </select>
         </div>
 
-        <div className="flex justify-center md:col-span-2">
+        <div className="flex justify-center md:col-span-1">
           <button
             type="button"
             onClick={() => {
+              setLoading(true);
               setFrom(to);
               setTo(from);
             }}
             aria-label="Swap currencies"
-            className="btn-secondary w-full md:w-auto !px-4"
+            className="btn-secondary w-full md:w-auto !px-3.5"
+            title="Swap currencies"
           >
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-            Swap
+            <span className="md:sr-only">Swap</span>
           </button>
         </div>
 
-        <div className="md:col-span-3">
-          <label htmlFor="curr-to" className="block text-xs font-medium text-[#e1e4e6]">
-            To
+        <div className="md:col-span-4">
+          <label htmlFor="curr-to" className="block text-xs font-medium text-[#E5E7EB]">
+            To ({toOptions.length} listed)
           </label>
           <select
             id="curr-to"
             value={to}
-            onChange={(e) => setTo(e.target.value)}
+            onChange={(e) => {
+              setLoading(true);
+              setTo(e.target.value);
+            }}
             className="rz-input mt-1.5"
           >
-            {Object.entries(CURRENCY_LABELS).map(([code, label]) => (
-              <option key={code} value={code} className="bg-[#2b313b]">
-                {code} — {label}
+            {toOptions.map((c) => (
+              <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+                {c.code} — {c.name} ({c.country})
               </option>
             ))}
           </select>
@@ -202,69 +238,92 @@ export function CurrencyConverterTool() {
       </div>
 
       {/* Primary Result Display */}
-      <div className="rounded-2xl border border-white/15 bg-black/25 p-6">
-        <p className="text-xs text-[#9da7b3] tabular-nums">
-          {safeAmount.toLocaleString()} {from} ({CURRENCY_LABELS[from]}) equals
+      <div className="rounded-2xl border border-[#2A2C30] bg-[#121317] p-6">
+        <p className="text-xs text-[#95979D] tabular-nums">
+          {safeAmount.toLocaleString()} {from} ({fromInfo?.name ?? from} · {fromInfo?.country}) equals
         </p>
         <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl tabular-nums">
           {convertedValue.toLocaleString(undefined, {
             minimumFractionDigits: 2,
             maximumFractionDigits: 4,
           })}{' '}
-          <span className="text-xl font-medium text-[#e1e4e6]">{to}</span>
+          <span className="text-xl font-medium text-[#E5E7EB]">{to}</span>
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-xs text-[#9da7b3]">
-          <span className="tabular-nums">
-            1 {from} = {unitRate.toFixed(4)} {to} · 1 {to} = {(1 / unitRate).toFixed(4)} {from}
+        <p className="mt-1 text-xs text-[#95979D]">
+          {toInfo?.name} · {toInfo?.country}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2C30] pt-3.5 text-xs text-[#95979D]">
+          <span className="font-mono tabular-nums">
+            1 {from} = {unitRate.toFixed(4)} {to} · 1 {to} ={' '}
+            {unitRate > 0 ? (1 / unitRate).toFixed(4) : '0.0000'} {from}
           </span>
           <button
             type="button"
-            onClick={() => void fetchRates()}
-            className="inline-flex items-center gap-1.5 text-[#e1e4e6] hover:text-white cursor-pointer"
+            onClick={handleManualRefresh}
+            className="inline-flex items-center gap-1.5 text-white hover:underline cursor-pointer"
           >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            {sourceMode === 'live'
-              ? `Live rates (${updatedAt})`
-              : sourceMode === 'loading'
-                ? 'Refreshing rates…'
-                : 'Offline fallback rates · Retry'}
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            {loading
+              ? 'Syncing Google rates…'
+              : `${providerLabel}${updatedTime ? ` · ${updatedTime}` : ''}`}
           </button>
         </div>
       </div>
 
       {/* Quick Presets */}
       <div className="flex flex-wrap items-center gap-2">
-        {[50, 100, 500, 1000, 5000].map((val) => (
+        {[10, 50, 100, 500, 1000, 5000].map((val) => (
           <button
             key={val}
             type="button"
             onClick={() => setAmount(String(val))}
-            className="rounded-full border border-white/15 bg-black/20 px-3.5 py-1.5 text-xs text-[#e1e4e6] tabular-nums hover:bg-white/10 hover:text-white cursor-pointer"
+            className="rounded-full border border-[#2A2C30] bg-[#121317] px-3.5 py-1.5 text-xs text-[#E5E7EB] tabular-nums hover:border-white/30 hover:text-white cursor-pointer"
           >
             {val.toLocaleString()} {from}
           </button>
         ))}
       </div>
 
-      {/* Multi-Currency Table */}
-      <div className="overflow-x-auto rounded-2xl border border-white/12 bg-black/20">
+      {/* World Currencies Comparison Table */}
+      <div className="overflow-x-auto rounded-2xl border border-[#2A2C30] bg-[#121317]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2C30] px-4 py-3 text-xs text-[#95979D]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-white">
+            <Globe className="h-3.5 w-3.5 text-[#95979D]" aria-hidden="true" />
+            {searchQuery.trim()
+              ? `Matching Countries (${tableCurrencies.length})`
+              : `Popular World Currencies (Search above for all ${WORLD_CURRENCIES.length} countries)`}
+          </span>
+          <span>Click any row to convert</span>
+        </div>
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-xs text-[#9da7b3]">
-              <th className="px-4 py-3 font-medium">Currency</th>
-              <th className="px-4 py-3 text-right font-medium">
-                Equivalent for {safeAmount.toLocaleString()} {from}
+            <tr className="border-b border-[#2A2C30] text-xs text-[#95979D]">
+              <th className="px-4 py-2.5 font-medium">Currency &amp; Country</th>
+              <th className="px-4 py-2.5 text-right font-medium">
+                Equivalent ({safeAmount.toLocaleString()} {from})
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/8">
-            {POPULAR_CODES.filter((c) => c !== from).map((code) => {
-              const val = (safeAmount / (rates[from] || 1)) * (rates[code] || 1);
+          <tbody className="divide-y divide-[#2A2C30]/60">
+            {tableCurrencies.map((c) => {
+              const val = (safeAmount / (rates[from] || 1)) * (rates[c.code] || 1);
               return (
-                <tr key={code} className="hover:bg-white/[0.04]">
-                  <td className="px-4 py-2.5 text-[#e1e4e6]">
-                    <span className="font-semibold text-white">{code}</span> ·{' '}
-                    <span className="text-[#9da7b3]">{CURRENCY_LABELS[code]}</span>
+                <tr
+                  key={c.code}
+                  onClick={() => {
+                    setLoading(true);
+                    setTo(c.code);
+                  }}
+                  className="cursor-pointer hover:bg-white/[0.04]"
+                >
+                  <td className="px-4 py-2.5 text-[#E5E7EB]">
+                    <span className="font-mono font-semibold text-white">{c.code}</span> ·{' '}
+                    <span>{c.name}</span>
+                    <span className="ml-1.5 text-xs text-[#95979D]">({c.country})</span>
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono text-white tabular-nums">
                     {val.toLocaleString(undefined, {
@@ -275,13 +334,20 @@ export function CurrencyConverterTool() {
                 </tr>
               );
             })}
+            {tableCurrencies.length === 0 && (
+              <tr>
+                <td colSpan={2} className="px-4 py-6 text-center text-xs text-[#95979D]">
+                  No countries match &ldquo;{searchQuery}&rdquo;. Try searching a country name like &ldquo;Pakistan&rdquo;, &ldquo;Japan&rdquo;, or &ldquo;UK&rdquo;.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
-        Always free utility · Calculations execute locally with live rate updates and offline fallback.
+      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#E5E7EB]" aria-hidden="true" />
+        Live Google Finance backend feed with all {WORLD_CURRENCIES.length} official ISO 4217 world currencies and instant offline fallback.
       </p>
     </div>
   );

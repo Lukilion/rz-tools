@@ -129,7 +129,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#9da7b3]"
+          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#95979D]"
         >
           <Link href="/" className="hover:text-white transition-colors">
             Tools Hub
@@ -147,19 +147,17 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
         {/* Tool Header */}
         <header className="no-print mt-5 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#9da7b3]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#95979D]">
             <span>{tool.category}</span>
             <span aria-hidden="true">·</span>
-            <span>
-              {tool.quotaTier === 'always_free'
-                ? 'Always Free (Unlimited)'
-                : '3 Free Sessions / Day · Unlimited Pro'}
-            </span>
+            <span>Free &amp; Unlimited</span>
+            <span aria-hidden="true">·</span>
+            <span>Zero Server Uploads</span>
           </div>
-          <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             {tool.name}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#e1e4e6]">
+          <p className="mt-3 text-base leading-relaxed text-[#95979D]">
             {tool.tagline}
           </p>
         </header>

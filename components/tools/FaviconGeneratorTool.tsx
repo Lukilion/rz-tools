@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, Download, Loader2, Package, Sparkles, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, triggerDownload } from '@/lib/siteConfig';
 
@@ -29,10 +31,11 @@ const HTML_SNIPPET = `<link rel="icon" type="image/png" sizes="32x32" href="/fav
 <link rel="manifest" href="/site.webmanifest">`;
 
 export function FaviconGeneratorTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [rounded, setRounded] = useState<boolean>(true);
-  const [siteName, setSiteName] = useState<string>('Reliablzz');
+  const [siteName, setSiteName] = useState<string>('Reliablz');
   const [processing, setProcessing] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -108,6 +111,15 @@ export function FaviconGeneratorTool() {
       }
 
       setIcons(generated);
+      void saveCachedFiles(
+        'favicon-generator',
+        generated.map((icon) => ({
+          filename: icon.filename,
+          blob: icon.blob,
+          meta: `${icon.size}×${icon.size}`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Favicon generation failed.');
@@ -126,8 +138,8 @@ export function FaviconGeneratorTool() {
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
         ],
-        theme_color: '#353c47',
-        background_color: '#2b313b',
+        theme_color: '#0E0F12',
+        background_color: '#0E0F12',
         display: 'standalone',
       },
       null,
@@ -139,7 +151,7 @@ export function FaviconGeneratorTool() {
         ...icons.map((i) => ({ filename: i.filename, blob: i.blob })),
         { filename: 'site.webmanifest', blob: manifestBlob },
       ],
-      'reliablzz-favicons.zip'
+      'reliablz-favicons.zip'
     );
   };
 
@@ -190,6 +202,7 @@ export function FaviconGeneratorTool() {
               <input
                 id="fav-site-name"
                 type="text"
+                placeholder="e.g. Reliablz Studio"
                 value={siteName}
                 onChange={(e) => setSiteName(e.target.value)}
                 className="rz-input mt-1.5"

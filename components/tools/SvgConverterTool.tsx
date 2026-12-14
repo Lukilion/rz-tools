@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Loader2, Package, RefreshCw, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -41,6 +43,7 @@ function parseSvgDimensions(svgText: string): { width: number; height: number } 
 }
 
 export function SvgConverterTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [files, setFiles] = useState<File[]>([]);
   const [format, setFormat] = useState<RasterFormat>('image/png');
@@ -119,6 +122,15 @@ export function SvgConverterTool() {
       }
 
       setResults(out);
+      void saveCachedFiles(
+        'svg-converter',
+        out.map((item) => ({
+          filename: item.filename,
+          blob: item.blob,
+          meta: `${item.width} × ${item.height} px`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not rasterize SVG.');
@@ -170,9 +182,9 @@ export function SvgConverterTool() {
                 onChange={(e) => setFormat(e.target.value as RasterFormat)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#2b313b]">PNG (.png)</option>
-                <option value="image/webp" className="bg-[#2b313b]">WebP (.webp)</option>
-                <option value="image/jpeg" className="bg-[#2b313b]">JPG (.jpg)</option>
+                <option value="image/png" className="bg-[#1A1B1E]">PNG (.png)</option>
+                <option value="image/webp" className="bg-[#1A1B1E]">WebP (.webp)</option>
+                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (.jpg)</option>
               </select>
             </div>
 

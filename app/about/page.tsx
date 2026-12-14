@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { MARKETPLACE_URL, buildCanonical } from '@/lib/siteConfig';
+import { BRAND_HUB_URL, MARKETPLACE_URL, buildCanonical } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
-  title: 'About Reliablzz Tools — Private Browser Suite',
+  title: 'About Reliablz Tools — Private Browser Suite',
   description:
-    'Learn how Reliablzz Tools powers fast, zero-upload image, PDF, and freelance workflows alongside the Reliablzz freelance marketplace.',
+    'Learn how Reliablz Tools powers fast, zero-upload image, PDF, and freelance workflows alongside the Reliablz freelance marketplace.',
   alternates: {
     canonical: buildCanonical('/about'),
   },
@@ -15,14 +15,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
-      <p className="font-editorial text-xl italic text-[#e1e4e6]">Our Philosophy</p>
-      <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-        About Reliablzz Tools
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#95979D]">
+        Bringing Visions to Life
+      </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        About Reliablz Tools
       </h1>
 
-      <div className="glass-card mt-8 space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-[#e1e4e6]">
+      <div className="glass-card mt-8 space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-[#E5E7EB]">
         <p>
-          <strong className="text-white">Reliablzz Tools</strong> (tools.reliablzz.com)
+          <strong className="text-white">Reliablz Tools</strong> (tools.reliablzz.com)
           is the browser-native productivity companion to the{' '}
           <a
             href={MARKETPLACE_URL}
@@ -30,23 +32,32 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="font-medium text-white underline underline-offset-4"
           >
-            Reliablzz freelance marketplace
+            Reliablz freelance marketplace
           </a>
           . Built for independent designers, engineers, writers, and agency founders,
-          it consolidates 21 daily file converters, PDF instruments, and business
-          utilities into a single serene workspace.
+          it brings 21 daily file converters, PDF instruments, and business utilities
+          together in one fast, distraction-free workspace.
         </p>
         <p>
-          Most online file converters upload your sensitive client contracts,
-          unreleased mockups, and invoices to opaque remote servers. Reliablzz Tools
-          takes the opposite approach: every image conversion, PDF merge/split,
-          favicon build, QR code, and cryptographic password executes strictly inside
-          your local browser memory.
+          Most online file converters upload sensitive client contracts, mockups, and
+          invoices to remote servers. Reliablz Tools takes the opposite approach: every
+          image conversion, PDF merge or split, favicon pack, QR code, and Web Crypto
+          password runs strictly inside your local browser memory—with converted files
+          retained in your local browser cache for 15 minutes so you can re-download
+          even after refreshing.
         </p>
         <p>
-          Eight daily freelance utilities—including our Print-to-PDF Invoice
-          Generator, Currency Converter, WCAG Contrast Lab, and SERP Preview—are
-          always free with no daily limits.
+          All 21 tools are currently open for unrestricted use with zero sign-up barriers,
+          styled with the official{' '}
+          <a
+            href={BRAND_HUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-white underline underline-offset-4"
+          >
+            Reliablz brand system
+          </a>
+          .
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -59,7 +70,7 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="btn-secondary"
           >
-            Visit Reliablzz Marketplace
+            Visit Reliablz Marketplace
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Loader2, Package, RefreshCw, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -20,6 +22,7 @@ interface GifResult {
 }
 
 export function GifConverterTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [direction, setDirection] = useState<GifMode>('to-gif');
   const [files, setFiles] = useState<File[]>([]);
@@ -181,6 +184,15 @@ export function GifConverterTool() {
       }
 
       setResults(out);
+      void saveCachedFiles(
+        'gif-converter',
+        out.map((item) => ({
+          filename: item.filename,
+          blob: item.blob,
+          meta: `${item.width} × ${item.height} px`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'GIF conversion failed.');
@@ -276,13 +288,13 @@ export function GifConverterTool() {
                   onChange={(e) => setMaxColors(Number(e.target.value))}
                   className="rz-input mt-1.5"
                 >
-                  <option value={256} className="bg-[#2b313b]">
+                  <option value={256} className="bg-[#1A1B1E]">
                     256 colors (Best fidelity)
                   </option>
-                  <option value={128} className="bg-[#2b313b]">
+                  <option value={128} className="bg-[#1A1B1E]">
                     128 colors (Balanced)
                   </option>
-                  <option value={64} className="bg-[#2b313b]">
+                  <option value={64} className="bg-[#1A1B1E]">
                     64 colors (Compact)
                   </option>
                 </select>
@@ -303,6 +315,7 @@ export function GifConverterTool() {
                       min={50}
                       max={3000}
                       step={50}
+                      placeholder="e.g. 350"
                       value={frameDelay}
                       onChange={(e) => setFrameDelay(Math.max(50, Number(e.target.value)))}
                       className="rz-input mt-1.5 tabular-nums"
@@ -336,13 +349,13 @@ export function GifConverterTool() {
                 onChange={(e) => setExtractFormat(e.target.value as ExtractFormat)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#2b313b]">
+                <option value="image/png" className="bg-[#1A1B1E]">
                   PNG (.png)
                 </option>
-                <option value="image/jpeg" className="bg-[#2b313b]">
+                <option value="image/jpeg" className="bg-[#1A1B1E]">
                   JPG (.jpg)
                 </option>
-                <option value="image/webp" className="bg-[#2b313b]">
+                <option value="image/webp" className="bg-[#1A1B1E]">
                   WebP (.webp)
                 </option>
               </select>

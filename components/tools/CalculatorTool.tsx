@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Delete, Lock } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Delete, Keyboard, Lock } from 'lucide-react';
 
 type CalcMode = 'standard' | 'scientific' | 'margin';
 
@@ -12,7 +12,10 @@ type CalcMode = 'standard' | 'scientific' | 'margin';
 function evaluateSafeExpression(expr: string, angleUnit: 'DEG' | 'RAD'): number {
   const tokens: string[] = [];
   let i = 0;
-  const s = expr.replace(/\s+/g, '');
+  const s = expr
+    .replace(/[×xX]/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/\s+/g, '');
 
   while (i < s.length) {
     const ch = s[i];
@@ -167,6 +170,7 @@ function evaluateSafeExpression(expr: string, angleUnit: 'DEG' | 'RAD'): number 
 }
 
 export function CalculatorTool() {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<CalcMode>('standard');
   const [expression, setExpression] = useState<string>('');
   const [result, setResult] = useState<string>('0');
@@ -182,12 +186,24 @@ export function CalculatorTool() {
   const [feeGross, setFeeGross] = useState<string>('1000');
   const [feeRate, setFeeRate] = useState<string>('10');
 
-  const append = (token: string) => {
+  const focusExpressionInput = useCallback(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const end = el.value.length;
+    try {
+      el.setSelectionRange(end, end);
+    } catch {
+      // Ignore selection range errors on unsupported input types
+    }
+  }, []);
+
+  const append = useCallback((token: string) => {
     setError(null);
     setExpression((prev) => prev + token);
-  };
+  }, []);
 
-  const handleEvaluate = () => {
+  const handleEvaluate = useCallback(() => {
     if (!expression.trim()) return;
     try {
       const value = evaluateSafeExpression(expression, angleUnit);
@@ -198,7 +214,72 @@ export function CalculatorTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Invalid expression');
     }
-  };
+  }, [angleUnit, expression]);
+
+  // Auto-focus the calculator input immediately when opened or when switching back to Standard/Scientific
+  useEffect(() => {
+    if (mode !== 'margin') {
+      const timer = window.setTimeout(() => {
+        focusExpressionInput();
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+  }, [mode, focusExpressionInput]);
+
+  // Global keyboard listener so desktop & external mobile keyboards always work even if focus moved
+  useEffect(() => {
+    if (mode === 'margin') return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      // If user is typing inside the calculator input itself, let native input handle characters
+      if (target === inputRef.current) {
+        if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          handleEvaluate();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          setExpression('');
+          setResult('0');
+          setError(null);
+        }
+        return;
+      }
+
+      // Skip if user is focused on another text field (e.g., navbar search)
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (/^[0-9+\-*/().%^]$/.test(e.key)) {
+        e.preventDefault();
+        append(e.key);
+        focusExpressionInput();
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        handleEvaluate();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        setError(null);
+        setExpression((prev) => prev.slice(0, -1));
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setExpression('');
+        setResult('0');
+        setError(null);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mode, append, handleEvaluate, focusExpressionInput]);
 
   const numCost = Number(cost) || 0;
   const numRev = Number(revenue) || 0;
@@ -229,47 +310,66 @@ export function CalculatorTool() {
   return (
     <div className="space-y-6">
       {/* Mode Selector */}
-      <div
-        role="tablist"
-        aria-label="Calculator modes"
-        className="inline-flex flex-wrap rounded-full border border-white/15 bg-black/20 p-1"
-      >
-        {(
-          [
-            ['standard', 'Standard'],
-            ['scientific', 'Scientific'],
-            ['margin', 'Percentage & Margin'],
-          ] as const
-        ).map(([id, label]) => (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="Calculator modes"
+          className="inline-flex flex-wrap rounded-full border border-[#2A2C30] bg-[#121317] p-1"
+        >
+          {(
+            [
+              ['standard', 'Standard'],
+              ['scientific', 'Scientific'],
+              ['margin', 'Percentage & Margin'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              type="button"
+              aria-selected={mode === id}
+              onClick={() => setMode(id)}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                mode === id
+                  ? 'bg-white text-[#0E0F12]'
+                  : 'text-[#E5E7EB] hover:text-white'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {mode !== 'margin' && (
           <button
-            key={id}
-            role="tab"
             type="button"
-            aria-selected={mode === id}
-            onClick={() => setMode(id)}
-            className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              mode === id
-                ? 'bg-white text-[#242a33]'
-                : 'text-[#e1e4e6] hover:text-white'
-            }`}
+            onClick={focusExpressionInput}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#2A2C30] bg-[#121317] px-3 py-1.5 text-xs text-[#95979D] hover:text-white cursor-pointer"
           >
-            {label}
+            <Keyboard className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+            Keyboard &amp; Mobile Keypad Active
           </button>
-        ))}
+        )}
       </div>
 
       {mode !== 'margin' ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
             {/* Display */}
-            <div className="rounded-2xl border border-white/15 bg-black/30 p-5">
-              <div className="flex items-center justify-between text-xs text-[#9da7b3]">
-                <span>Expression</span>
+            <div
+              onClick={focusExpressionInput}
+              className="cursor-text rounded-2xl border border-[#2A2C30] bg-[#121317] p-5"
+            >
+              <div className="flex items-center justify-between text-xs text-[#95979D]">
+                <span>Expression (start typing on your keyboard)</span>
                 {mode === 'scientific' && (
                   <button
                     type="button"
-                    onClick={() => setAngleUnit((prev) => (prev === 'DEG' ? 'RAD' : 'DEG'))}
-                    className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-white cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setAngleUnit((prev) => (prev === 'DEG' ? 'RAD' : 'DEG'));
+                    }}
+                    className="rounded-md border border-[#2A2C30] bg-[#1A1B1E] px-2 py-0.5 font-mono text-[11px] text-white cursor-pointer"
                   >
                     {angleUnit}
                   </button>
@@ -277,7 +377,15 @@ export function CalculatorTool() {
               </div>
 
               <input
+                ref={inputRef}
                 type="text"
+                autoFocus
+                inputMode={mode === 'standard' ? 'decimal' : 'text'}
+                enterKeyHint="done"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
                 aria-label="Calculator expression"
                 value={expression}
                 onChange={(e) => {
@@ -285,17 +393,17 @@ export function CalculatorTool() {
                   setExpression(e.target.value);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
+                  if (e.key === 'Enter' || e.key === '=') {
                     e.preventDefault();
                     handleEvaluate();
                   }
                 }}
-                placeholder="Type or click buttons (e.g. 240 * 1.15)"
-                className="mt-2 w-full bg-transparent font-mono text-base text-[#e1e4e6] placeholder-[#9da7b3]/60 focus:outline-none"
+                placeholder="Type numbers or math — e.g. (240 * 1.15) + 50"
+                className="mt-2 w-full bg-transparent font-mono text-lg text-white placeholder-[#62646A] focus:outline-none"
               />
 
-              <div className="mt-3 flex items-baseline justify-between border-t border-white/10 pt-3">
-                <span className="text-xs text-[#9da7b3]">Result</span>
+              <div className="mt-3 flex items-baseline justify-between border-t border-[#2A2C30] pt-3">
+                <span className="text-xs text-[#95979D]">Result</span>
                 <p
                   aria-live="polite"
                   className="font-mono text-3xl font-bold text-white tabular-nums"
@@ -313,7 +421,7 @@ export function CalculatorTool() {
                     key={k}
                     type="button"
                     onClick={() => append(k)}
-                    className="rounded-xl border border-white/12 bg-white/[0.06] py-2.5 font-mono text-xs font-medium text-[#e1e4e6] hover:bg-white/[0.14] hover:text-white cursor-pointer"
+                    className="rounded-xl border border-[#2A2C30] bg-[#1A1B1E] py-2.5 font-mono text-xs font-medium text-[#E5E7EB] hover:bg-white/10 hover:text-white cursor-pointer"
                   >
                     {k}
                   </button>
@@ -343,10 +451,10 @@ export function CalculatorTool() {
                     }}
                     className={`rounded-xl py-3.5 font-mono text-base font-semibold transition-colors cursor-pointer ${
                       isEquals
-                        ? 'bg-white text-[#242a33] hover:bg-white/90'
+                        ? 'bg-white text-[#0E0F12] hover:bg-[#F3F4F6]'
                         : isOp
-                          ? 'border border-white/15 bg-white/[0.1] text-white hover:bg-white/[0.18]'
-                          : 'border border-white/10 bg-black/25 text-[#e1e4e6] hover:bg-white/[0.1]'
+                          ? 'border border-[#2A2C30] bg-white/[0.08] text-white hover:bg-white/[0.15]'
+                          : 'border border-[#2A2C30] bg-[#121317] text-[#E5E7EB] hover:bg-white/[0.08]'
                     }`}
                   >
                     {key}
@@ -368,28 +476,29 @@ export function CalculatorTool() {
           </div>
 
           {/* History Tape */}
-          <div className="rounded-2xl border border-white/12 bg-black/20 p-4 lg:col-span-4">
+          <div className="rounded-2xl border border-[#2A2C30] bg-[#121317] p-4 lg:col-span-4">
             <h2 className="text-xs font-semibold text-white">Recent Calculations</h2>
             {history.length === 0 ? (
-              <p className="mt-3 text-xs text-[#9da7b3]">
-                Evaluated equations appear here for quick recall.
+              <p className="mt-3 text-xs text-[#95979D]">
+                Press Enter or = to evaluate. Your recent equations appear here for one-click recall.
               </p>
             ) : (
               <ul className="mt-3 space-y-2.5">
                 {history.map((item, idx) => (
                   <li
                     key={`${item.expr}-${idx}`}
-                    className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5"
+                    className="rounded-xl border border-[#2A2C30] bg-[#1A1B1E] p-2.5"
                   >
                     <button
                       type="button"
                       onClick={() => {
                         setExpression(item.expr);
                         setResult(item.res);
+                        focusExpressionInput();
                       }}
                       className="w-full text-left cursor-pointer"
                     >
-                      <p className="truncate font-mono text-xs text-[#9da7b3]">
+                      <p className="truncate font-mono text-xs text-[#95979D]">
                         {item.expr}
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
@@ -406,77 +515,85 @@ export function CalculatorTool() {
         /* Percentage & Freelance Margin Mode */
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Gross Margin & Markup */}
-          <div className="space-y-4 rounded-2xl border border-white/12 bg-black/20 p-5">
+          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#121317] p-5">
             <h2 className="text-sm font-semibold text-white">Profit Margin &amp; Markup</h2>
             <div>
-              <label htmlFor="m-cost" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="m-cost" className="block text-xs text-[#E5E7EB]">
                 Cost / Expense ($)
               </label>
               <input
                 id="m-cost"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 450"
                 value={cost}
                 onChange={(e) => setCost(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
             <div>
-              <label htmlFor="m-rev" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="m-rev" className="block text-xs text-[#E5E7EB]">
                 Selling Price / Revenue ($)
               </label>
               <input
                 id="m-rev"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 750"
                 value={revenue}
                 onChange={(e) => setRevenue(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
-            <div className="space-y-1.5 border-t border-white/10 pt-3 text-sm tabular-nums">
+            <div className="space-y-1.5 border-t border-[#2A2C30] pt-3 text-sm tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#9da7b3]">Gross Profit</span>
+                <span className="text-[#95979D]">Gross Profit</span>
                 <span className="font-semibold text-white">${profit.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9da7b3]">Profit Margin</span>
+                <span className="text-[#95979D]">Profit Margin</span>
                 <span className="font-semibold text-white">{marginPct.toFixed(2)}%</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9da7b3]">Markup</span>
+                <span className="text-[#95979D]">Markup</span>
                 <span className="font-semibold text-white">{markupPct.toFixed(2)}%</span>
               </div>
             </div>
           </div>
 
           {/* Percentage of Number */}
-          <div className="space-y-4 rounded-2xl border border-white/12 bg-black/20 p-5">
+          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#121317] p-5">
             <h2 className="text-sm font-semibold text-white">Percentage of Number</h2>
             <div>
-              <label htmlFor="p-a" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="p-a" className="block text-xs text-[#E5E7EB]">
                 Percentage (%)
               </label>
               <input
                 id="p-a"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 15"
                 value={pctOfA}
                 onChange={(e) => setPctOfA(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
             <div>
-              <label htmlFor="p-b" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="p-b" className="block text-xs text-[#E5E7EB]">
                 Of Value
               </label>
               <input
                 id="p-b"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 1200"
                 value={pctOfB}
                 onChange={(e) => setPctOfB(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
-            <div className="border-t border-white/10 pt-3 tabular-nums">
-              <p className="text-xs text-[#9da7b3]">
+            <div className="border-t border-[#2A2C30] pt-3 tabular-nums">
+              <p className="text-xs text-[#95979D]">
                 {pctOfA || 0}% of {pctOfB || 0} equals
               </p>
               <p className="mt-1 font-mono text-2xl font-bold text-white">
@@ -486,39 +603,43 @@ export function CalculatorTool() {
           </div>
 
           {/* Freelance Net Payout */}
-          <div className="space-y-4 rounded-2xl border border-white/12 bg-black/20 p-5">
+          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#121317] p-5">
             <h2 className="text-sm font-semibold text-white">Freelance Net Payout</h2>
             <div>
-              <label htmlFor="f-gross" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="f-gross" className="block text-xs text-[#E5E7EB]">
                 Contract Gross ($)
               </label>
               <input
                 id="f-gross"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 1000"
                 value={feeGross}
                 onChange={(e) => setFeeGross(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
             <div>
-              <label htmlFor="f-rate" className="block text-xs text-[#e1e4e6]">
+              <label htmlFor="f-rate" className="block text-xs text-[#E5E7EB]">
                 Platform / Payment Fee (%)
               </label>
               <input
                 id="f-rate"
                 type="number"
+                inputMode="decimal"
+                placeholder="e.g. 10"
                 value={feeRate}
                 onChange={(e) => setFeeRate(e.target.value)}
                 className="rz-input mt-1 tabular-nums"
               />
             </div>
-            <div className="space-y-1.5 border-t border-white/10 pt-3 text-sm tabular-nums">
+            <div className="space-y-1.5 border-t border-[#2A2C30] pt-3 text-sm tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#9da7b3]">Fee Deducted</span>
-                <span className="text-[#e1e4e6]">-${feeCut.toFixed(2)}</span>
+                <span className="text-[#95979D]">Fee Deducted</span>
+                <span className="text-[#E5E7EB]">-${feeCut.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9da7b3]">Net Take-Home</span>
+                <span className="text-[#95979D]">Net Take-Home</span>
                 <span className="font-bold text-white">${netPayout.toFixed(2)}</span>
               </div>
             </div>
@@ -526,9 +647,9 @@ export function CalculatorTool() {
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
-        Always free · Safe local expression parser with zero server calls.
+      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#E5E7EB]" aria-hidden="true" />
+        Auto-keyboard ready on desktop &amp; mobile · Safe local expression parser with zero server calls.
       </p>
     </div>
   );

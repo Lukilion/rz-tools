@@ -21,48 +21,93 @@ import { CalculatorTool } from '@/components/tools/CalculatorTool';
 import { QrCodeGeneratorTool } from '@/components/tools/QrCodeGeneratorTool';
 import { ColorContrastConverterTool } from '@/components/tools/ColorContrastConverterTool';
 import { DevSeoUtilitiesTool } from '@/components/tools/DevSeoUtilitiesTool';
+import { CachedDownloadsTray } from '@/components/tools/CachedDownloadsTray';
+
+const FILE_TOOL_KINDS = new Set<ToolKind>([
+  'jpg-to-png',
+  'png-to-jpg',
+  'webp-converter',
+  'gif-converter',
+  'svg-converter',
+  'image-to-pdf',
+  'pdf-to-image',
+  'merge-pdf',
+  'split-pdf',
+  'compress-pdf',
+  'compress-image',
+  'resize-image',
+  'favicon-generator',
+  'qr-code-generator',
+]);
 
 export function ToolRenderer({ kind }: { kind: ToolKind }) {
+  let toolNode: React.ReactNode;
   switch (kind) {
     case 'jpg-to-png':
     case 'png-to-jpg':
     case 'webp-converter':
-      return <ImageConverterTool mode={kind} />;
+      toolNode = <ImageConverterTool mode={kind} />;
+      break;
     case 'gif-converter':
-      return <GifConverterTool />;
+      toolNode = <GifConverterTool />;
+      break;
     case 'svg-converter':
-      return <SvgConverterTool />;
+      toolNode = <SvgConverterTool />;
+      break;
     case 'image-to-pdf':
-      return <ImageToPdfTool />;
+      toolNode = <ImageToPdfTool />;
+      break;
     case 'pdf-to-image':
-      return <PdfToImageTool />;
+      toolNode = <PdfToImageTool />;
+      break;
     case 'merge-pdf':
-      return <MergePdfTool />;
+      toolNode = <MergePdfTool />;
+      break;
     case 'split-pdf':
-      return <SplitPdfTool />;
+      toolNode = <SplitPdfTool />;
+      break;
     case 'compress-pdf':
-      return <CompressPdfTool />;
+      toolNode = <CompressPdfTool />;
+      break;
     case 'compress-image':
-      return <CompressImageTool />;
+      toolNode = <CompressImageTool />;
+      break;
     case 'resize-image':
-      return <ResizeImageTool />;
+      toolNode = <ResizeImageTool />;
+      break;
     case 'favicon-generator':
-      return <FaviconGeneratorTool />;
+      toolNode = <FaviconGeneratorTool />;
+      break;
     case 'invoice-generator':
-      return <InvoiceGeneratorTool />;
+      toolNode = <InvoiceGeneratorTool />;
+      break;
     case 'currency-converter':
-      return <CurrencyConverterTool />;
+      toolNode = <CurrencyConverterTool />;
+      break;
     case 'unit-converter':
-      return <UnitConverterTool />;
+      toolNode = <UnitConverterTool />;
+      break;
     case 'pixels-to-cm':
-      return <PixelsToCmTool />;
+      toolNode = <PixelsToCmTool />;
+      break;
     case 'calculator':
-      return <CalculatorTool />;
+      toolNode = <CalculatorTool />;
+      break;
     case 'qr-code-generator':
-      return <QrCodeGeneratorTool />;
+      toolNode = <QrCodeGeneratorTool />;
+      break;
     case 'color-contrast-converter':
-      return <ColorContrastConverterTool />;
+      toolNode = <ColorContrastConverterTool />;
+      break;
     case 'dev-seo-utilities':
-      return <DevSeoUtilitiesTool />;
+      toolNode = <DevSeoUtilitiesTool />;
+      break;
   }
+
+  return (
+    <>
+      {toolNode}
+      {FILE_TOOL_KINDS.has(kind) && <CachedDownloadsTray toolSlug={kind} />}
+    </>
+  );
 }

@@ -3,9 +3,13 @@ export const SITE_URL =
   'https://tools.reliablzz.com';
 
 export const MARKETPLACE_URL = 'https://reliablzz.com';
-export const BRAND_NAME = 'Reliablzz Tools';
-export const PARENT_BRAND = 'Reliablzz';
-export const CONTACT_EMAIL = 'support@reliablzz.com';
+export const BRAND_HUB_URL = 'https://brand.reliablzz.com';
+export const BRAND_NAME = 'Reliablz Tools';
+export const PARENT_BRAND = 'Reliablz';
+export const BRAND_TAGLINE = 'Bringing Visions to Life';
+export const BRAND_LOGO_SRC = '/brand/logo.png';
+export const BRAND_FAVICON_SRC = '/brand/favicon.png';
+export const CONTACT_EMAIL = 'contact@reliablzz.com';
 
 export function buildCanonical(pathname: string): string {
   const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;

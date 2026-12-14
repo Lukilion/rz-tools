@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { Download, Loader2, Package, Scissors, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { downloadFilesAsZip } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -46,6 +48,7 @@ function parsePageRange(input: string, maxPage: number): number[] {
 }
 
 export function SplitPdfTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState<number | null>(null);
@@ -111,11 +114,18 @@ export function SplitPdfTool() {
         );
         copied.forEach((page) => outDoc.addPage(page));
         const bytes = await outDoc.save();
+        const outBlob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+        const outFilename = `${baseName}-extracted.pdf`;
         setSingleResult({
-          blob: new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }),
-          filename: `${baseName}-extracted.pdf`,
+          blob: outBlob,
+          filename: outFilename,
           pages: pagesToExtract.length,
         });
+        void saveCachedFiles(
+          'split-pdf',
+          [{ filename: outFilename, blob: outBlob, meta: `${pagesToExtract.length} pages` }],
+          settings.fileCacheMinutes
+        );
       } else {
         const items: { filename: string; blob: Blob }[] = [];
         for (let i = 0; i < pageCount; i++) {
@@ -129,6 +139,11 @@ export function SplitPdfTool() {
           });
         }
         setSplitPages(items);
+        void saveCachedFiles(
+          'split-pdf',
+          items.map((item) => ({ filename: item.filename, blob: item.blob })),
+          settings.fileCacheMinutes
+        );
       }
 
       consumeSession('freemium');
@@ -214,7 +229,7 @@ export function SplitPdfTool() {
                 type="text"
                 value={rangeInput}
                 onChange={(e) => setRangeInput(e.target.value)}
-                placeholder="1-3, 5"
+                placeholder="e.g. 1-3, 5, 8-10"
                 className="rz-input mt-1.5 font-mono"
               />
             </div>

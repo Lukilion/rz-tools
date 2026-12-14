@@ -10,7 +10,9 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -23,6 +25,7 @@ const PAGE_DIMS: Record<'a4' | 'letter', [number, number]> = {
 };
 
 export function ImageToPdfTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [files, setFiles] = useState<File[]>([]);
   const [pageSize, setPageSize] = useState<PageSizeOption>('a4');
@@ -117,6 +120,11 @@ export function ImageToPdfTool() {
           : 'reliablzz-images.pdf';
 
       setOutputBlob({ blob, filename, pages: files.length });
+      void saveCachedFiles(
+        'image-to-pdf',
+        [{ filename, blob, meta: `${files.length} pages` }],
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to build PDF.');
@@ -212,9 +220,9 @@ export function ImageToPdfTool() {
                 onChange={(e) => setPageSize(e.target.value as PageSizeOption)}
                 className="rz-input mt-1.5"
               >
-                <option value="a4" className="bg-[#2b313b]">A4 (210 × 297 mm)</option>
-                <option value="letter" className="bg-[#2b313b]">US Letter (8.5 × 11 in)</option>
-                <option value="fit" className="bg-[#2b313b]">Fit to Image</option>
+                <option value="a4" className="bg-[#1A1B1E]">A4 (210 × 297 mm)</option>
+                <option value="letter" className="bg-[#1A1B1E]">US Letter (8.5 × 11 in)</option>
+                <option value="fit" className="bg-[#1A1B1E]">Fit to Image</option>
               </select>
             </div>
 
@@ -229,8 +237,8 @@ export function ImageToPdfTool() {
                 onChange={(e) => setOrientation(e.target.value as Orientation)}
                 className="rz-input mt-1.5 disabled:opacity-40"
               >
-                <option value="portrait" className="bg-[#2b313b]">Portrait</option>
-                <option value="landscape" className="bg-[#2b313b]">Landscape</option>
+                <option value="portrait" className="bg-[#1A1B1E]">Portrait</option>
+                <option value="landscape" className="bg-[#1A1B1E]">Landscape</option>
               </select>
             </div>
 
@@ -244,9 +252,9 @@ export function ImageToPdfTool() {
                 onChange={(e) => setMarginPt(Number(e.target.value))}
                 className="rz-input mt-1.5"
               >
-                <option value={0} className="bg-[#2b313b]">No Margin (0 pt)</option>
-                <option value={24} className="bg-[#2b313b]">Standard (24 pt)</option>
-                <option value={48} className="bg-[#2b313b]">Wide Editorial (48 pt)</option>
+                <option value={0} className="bg-[#1A1B1E]">No Margin (0 pt)</option>
+                <option value={24} className="bg-[#1A1B1E]">Standard (24 pt)</option>
+                <option value={48} className="bg-[#1A1B1E]">Wide Editorial (48 pt)</option>
               </select>
             </div>
           </div>

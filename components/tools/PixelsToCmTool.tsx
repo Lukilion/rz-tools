@@ -105,6 +105,7 @@ export function PixelsToCmTool() {
             type="number"
             min={8}
             max={64}
+            placeholder="e.g. 16"
             value={rootFontSize}
             onChange={(e) => setRootFontSize(Math.max(1, Number(e.target.value) || 16))}
             className="rz-input mt-1.5 tabular-nums"
@@ -138,7 +139,9 @@ export function PixelsToCmTool() {
               <input
                 id={`px-field-${u.id}`}
                 type="number"
+                inputMode="decimal"
                 step="any"
+                placeholder={`Enter ${u.abbr}`}
                 value={displayVal}
                 onChange={(e) => handleFieldChange(u.id, e.target.value)}
                 className="rz-input mt-2 font-mono text-lg font-semibold tabular-nums"

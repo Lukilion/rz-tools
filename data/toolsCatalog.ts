@@ -861,22 +861,22 @@ export const HUB_FAQS: ToolFaq[] = [
   {
     question: 'Do my images or PDFs ever leave my device?',
     answer:
-      'No. Every converter, compressor, PDF processor, and utility in Reliablzz Tools runs entirely inside your local browser memory using HTML5 Canvas, pdf-lib, PDF.js, gifenc, and Web Crypto. No files are ever uploaded to a server.',
+      'No. Every converter, compressor, PDF processor, and utility in Reliablz Tools runs entirely inside your local browser memory using HTML5 Canvas, pdf-lib, PDF.js, gifenc, and Web Crypto. No files are ever uploaded to a server.',
   },
   {
-    question: 'How does the daily Free quota work?',
+    question: 'Are there any daily usage limits or paywalls?',
     answer:
-      'Freemium file tools (Image Converters, PDF Suite, and Image Studio) include 3 free sessions per day, up to 5 MB per file (1 file per session; 2 PDFs for Merge PDF). A session is only counted when a conversion succeeds, and resets daily at midnight local time.',
+      'No. All 21 tools are completely free and unrestricted—including multi-file batch conversions, ZIP exports, and all PDF, image, and utility suites with no signup required.',
   },
   {
-    question: 'Which tools are always free with zero limits?',
+    question: 'What happens if I accidentally refresh the page before downloading?',
     answer:
-      'All 8 tools in Free Utilities—Invoice Generator, Currency Converter, Unit Converter, Pixels to CM, Scientific & Margin Calculator, QR Code Generator, Color & WCAG Contrast Lab, and Dev & SEO Utilities—are permanently unlimited.',
+      'Converted outputs are automatically saved locally in your browser cache and cookies for 15 minutes. If you refresh or return to the tool within 15 minutes, your files remain ready to download in the Saved Downloads tray.',
   },
   {
-    question: 'What does Reliablzz Tools Pro unlock?',
+    question: 'How are global currency exchange rates updated?',
     answer:
-      'Pro removes daily session caps completely, raises maximum file size from 5 MB to 100 MB, and enables batch processing of up to 20 files at once with instant ZIP export.',
+      'Our backend currency endpoint continuously fetches current global exchange rates from Google Finance and international rate feeds, covering every country’s official ISO 4217 currency with resilient caching.',
   },
 ];
 

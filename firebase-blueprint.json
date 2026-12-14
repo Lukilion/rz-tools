@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings and feature flags for Reliablz Tools",
+      "type": "object",
+      "properties": {
+        "usageLimitsEnabled": {
+          "type": "boolean",
+          "description": "Whether daily usage quotas are enforced on file tools"
+        },
+        "premiumEnabled": {
+          "type": "boolean",
+          "description": "Whether Pro pricing and checkout UI are shown"
+        },
+        "fileCacheMinutes": {
+          "type": "number",
+          "description": "Local download retention duration in minutes"
+        },
+        "currencyProvider": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Active currency rate provider identifier"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the admin who last updated settings"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last settings update"
+        }
+      },
+      "required": [
+        "usageLimitsEnabled",
+        "premiumEnabled",
+        "fileCacheMinutes",
+        "currencyProvider",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "CurrencyRateSnapshot": {
+      "title": "CurrencyRateSnapshot",
+      "description": "Cached world exchange rates snapshot keyed by base currency code",
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3,
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 base currency code"
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Rate feed source label"
+        },
+        "fetchedAtIso": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp when rates were retrieved"
+        },
+        "currencyCount": {
+          "type": "number",
+          "description": "Total number of currencies included"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of admin who refreshed the snapshot"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the snapshot write"
+        }
+      },
+      "required": [
+        "base",
+        "provider",
+        "fetchedAtIso",
+        "currencyCount",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ContactSubmission": {
+      "title": "ContactSubmission",
+      "description": "Authenticated user support inquiry stored with strict owner and admin isolation",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Authenticated Firebase UID of the sender"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Sender full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180,
+          "description": "Sender reply email address"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Support message content"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"],
+          "description": "Ticket lifecycle status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "authorUid",
+        "name",
+        "email",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Publicly readable feature flags and backend configuration writable only by verified admins"
+    },
+    "/currencyRates/{baseCurrency}": {
+      "schema": { "$ref": "#/entities/CurrencyRateSnapshot" },
+      "description": "Publicly readable currency rate metadata snapshot writable only by verified admins"
+    },
+    "/contactSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ContactSubmission" },
+      "description": "User support inquiries strictly readable only by the owning user or verified admins"
+    }
+  }
+}

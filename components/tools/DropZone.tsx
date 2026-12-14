@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { AlertCircle, Lock, Upload } from 'lucide-react';
+import { AlertCircle, Clock, Lock, Upload } from 'lucide-react';
 import type { QuotaTier, ToolKind } from '@/data/toolsCatalog';
 import { useQuota } from '@/context/QuotaContext';
-import { formatBytes } from '@/lib/siteConfig';
 
 interface DropZoneProps {
   accept: string;
@@ -28,13 +27,7 @@ export function DropZone({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const {
-    isPro,
-    maxFileBytes,
-    getMaxFilesForTool,
-    validateFiles,
-    openUpgradeModal,
-  } = useQuota();
+  const { getMaxFilesForTool, validateFiles } = useQuota();
 
   const maxFiles = getMaxFilesForTool(toolKind);
   const allowMultiple =
@@ -48,15 +41,6 @@ export function DropZone({
     const validation = validateFiles(files, quotaTier, toolKind);
     if (!validation.valid) {
       setError(validation.error || 'Selected files cannot be processed.');
-      if (
-        validation.limitType === 'session' ||
-        validation.limitType === 'file_count' ||
-        validation.limitType === 'file_size'
-      ) {
-        if (!isPro) {
-          openUpgradeModal(validation.error);
-        }
-      }
       return;
     }
 
@@ -98,32 +82,23 @@ export function DropZone({
         onDrop={handleDrop}
         className={`flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center transition-colors cursor-pointer ${
           dragActive
-            ? 'border-white/70 bg-white/[0.12]'
-            : 'border-white/25 bg-black/15 hover:border-white/45 hover:bg-white/[0.06]'
+            ? 'border-white/70 bg-[#222327]'
+            : 'border-[#2A2C30] bg-[#0E0F12] hover:border-white/40 hover:bg-[#14161A]'
         }`}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.08]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2A2C30] bg-[#1A1B1E]">
           <Upload className="h-5 w-5 text-white" aria-hidden="true" />
         </div>
 
-        <p className="mt-4 text-base font-medium text-white">
+        <p className="mt-4 text-base font-semibold text-white">
           Drop {allowMultiple ? 'files' : 'a file'} here, or click to browse
         </p>
-        <p className="mt-1.5 text-xs text-[#9da7b3]">
+        <p className="mt-1.5 text-xs text-[#95979D]">
           {acceptLabel}
-          {quotaTier === 'freemium' && (
-            <>
-              {' '}
-              · Max{' '}
-              <span className="tabular-nums">{formatBytes(maxFileBytes)}</span>{' '}
-              per file · Up to{' '}
-              <span className="tabular-nums">{maxFiles}</span>{' '}
-              {maxFiles === 1 ? 'file' : 'files'} ({isPro ? 'Pro' : 'Free'})
-            </>
-          )}
+          {allowMultiple && ' · Multi-file batch supported (ZIP download)'}
         </p>
         {helperText && (
-          <p className="mt-1 text-xs text-[#e1e4e6]/80">{helperText}</p>
+          <p className="mt-1 text-xs text-[#E4E5E7]">{helperText}</p>
         )}
 
         <input
@@ -145,25 +120,20 @@ export function DropZone({
           className="flex items-start gap-2.5 rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <div className="flex-1">
-            <p>{error}</p>
-            {!isPro && quotaTier === 'freemium' && (
-              <button
-                type="button"
-                onClick={() => openUpgradeModal(error)}
-                className="mt-2 text-xs font-semibold text-white underline underline-offset-4 cursor-pointer"
-              >
-                View Pro limits (Unlimited sessions · 20 files · 100 MB)
-              </button>
-            )}
-          </div>
+          <p className="flex-1">{error}</p>
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 shrink-0 text-[#e1e4e6]" aria-hidden="true" />
-        Private by design: your files are processed locally inside your browser and never leave your device.
-      </p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#95979D]">
+        <span className="inline-flex items-center gap-1.5">
+          <Lock className="h-3.5 w-3.5 shrink-0 text-white" aria-hidden="true" />
+          Files are processed locally inside your browser and never leave your device.
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-white" aria-hidden="true" />
+          Outputs stay cached locally for 15 minutes even if you refresh.
+        </span>
+      </div>
     </div>
   );
 }

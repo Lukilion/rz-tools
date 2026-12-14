@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'kashaff750@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: AppSettings
+    function isValidAppSettings(data) {
+      return data.keys().hasAll([
+          'usageLimitsEnabled',
+          'premiumEnabled',
+          'fileCacheMinutes',
+          'currencyProvider',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'usageLimitsEnabled',
+          'premiumEnabled',
+          'fileCacheMinutes',
+          'currencyProvider',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.usageLimitsEnabled is bool
+        && data.premiumEnabled is bool
+        && data.fileCacheMinutes is number
+        && data.fileCacheMinutes >= 1 && data.fileCacheMinutes <= 1440
+        && data.currencyProvider is string
+        && data.currencyProvider.size() >= 1 && data.currencyProvider.size() <= 64
+        && data.updatedBy is string
+        && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: CurrencyRateSnapshot
+    function isValidCurrencyRateSnapshot(data) {
+      return data.keys().hasAll([
+          'base',
+          'provider',
+          'fetchedAtIso',
+          'currencyCount',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'base',
+          'provider',
+          'fetchedAtIso',
+          'currencyCount',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.base is string
+        && data.base.size() == 3
+        && data.base.matches('^[A-Z]{3}$')
+        && data.provider is string
+        && data.provider.size() >= 1 && data.provider.size() <= 80
+        && data.fetchedAtIso is string
+        && data.fetchedAtIso.size() >= 1 && data.fetchedAtIso.size() <= 64
+        && data.currencyCount is number
+        && data.currencyCount >= 1 && data.currencyCount <= 500
+        && data.updatedBy is string
+        && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: ContactSubmission
+    function isValidContactSubmission(data) {
+      return data.keys().hasAll([
+          'authorUid',
+          'name',
+          'email',
+          'message',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid',
+          'name',
+          'email',
+          'message',
+          'status',
+          'createdAt'
+        ])
+        && data.authorUid is string
+        && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3 && data.email.size() <= 180
+        && data.message is string
+        && data.message.size() >= 5 && data.message.size() <= 2000
+        && data.status is string
+        && (data.status == 'open' || data.status == 'resolved')
+        && data.createdAt is timestamp;
+    }
+
+    // Admin registry (read-own only, no client writes)
+    match /admins/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Global App Settings (public single-doc get, admin-only writes)
+    match /appSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(settingId) && isValidAppSettings(incoming());
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidAppSettings(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'usageLimitsEnabled',
+          'premiumEnabled',
+          'fileCacheMinutes',
+          'currencyProvider',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Currency Rates Metadata Snapshot (public single-doc get, admin-only writes)
+    match /currencyRates/{baseCurrency} {
+      allow get: if isValidId(baseCurrency);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(baseCurrency) && isValidCurrencyRateSnapshot(incoming());
+      allow update: if isAdmin()
+        && isValidId(baseCurrency)
+        && isValidCurrencyRateSnapshot(incoming())
+        && incoming().base == existing().base
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'provider',
+          'fetchedAtIso',
+          'currencyCount',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Contact Submissions (strict PII isolation: owner or verified admin only)
+    match /contactSubmissions/{submissionId} {
+      allow get: if isVerifiedUser()
+        && isValidId(submissionId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser()
+        && (resource.data.authorUid == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(submissionId)
+        && isValidContactSubmission(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(submissionId)
+        && isValidContactSubmission(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && (existing().status != 'resolved' || isAdmin())
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(submissionId);
+    }
+  }
+}

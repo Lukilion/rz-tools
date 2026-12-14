@@ -3,13 +3,16 @@
 import React, { useState } from 'react';
 import { Download, FileMinus, Loader2, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
 type CompressionMode = 'structural' | 'balanced';
 
 export function CompressPdfTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [mode, setMode] = useState<CompressionMode>('structural');
@@ -96,13 +99,19 @@ export function CompressPdfTool() {
 
       const blob = new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' });
       const savedPct = Math.round(((pdfFile.size - blob.size) / pdfFile.size) * 100);
+      const outFilename = `${stripExtension(pdfFile.name)}-compressed.pdf`;
       setResult({
         blob,
-        filename: `${stripExtension(pdfFile.name)}-compressed.pdf`,
+        filename: outFilename,
         originalSize: pdfFile.size,
         compressedSize: blob.size,
         savedPct,
       });
+      void saveCachedFiles(
+        'compress-pdf',
+        [{ filename: outFilename, blob, meta: savedPct > 0 ? `Saved ${savedPct}%` : 'Optimized' }],
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(

@@ -31,12 +31,12 @@ export function DevSeoUtilitiesTool() {
 
   // Word Counter
   const [prose, setProse] = useState<string>(
-    'Reliablzz Tools runs entirely inside your browser so your client assets, contracts, and copy never touch a remote server.'
+    'Reliablz Tools runs entirely inside your browser so your client assets, contracts, and copy never touch a remote server.'
   );
 
   // JSON Formatter
   const [jsonInput, setJsonInput] = useState<string>(
-    '{"brand":"Reliablzz","domain":"tools.reliablzz.com","privacy":"client-side","toolsCount":21}'
+    '{"brand":"Reliablz","domain":"tools.reliablzz.com","privacy":"client-side","toolsCount":21}'
   );
   const [jsonError, setJsonError] = useState<string | null>(null);
 
@@ -52,7 +52,7 @@ export function DevSeoUtilitiesTool() {
 
   // SERP Preview
   const [serpTitle, setSerpTitle] = useState<string>(
-    'Reliablzz Tools — Private Browser Image & PDF Suite'
+    'Reliablz Tools — Private Browser Image & PDF Suite'
   );
   const [serpUrl, setSerpUrl] = useState<string>(
     'https://tools.reliablzz.com/tools/compress-image'
@@ -228,6 +228,7 @@ export function DevSeoUtilitiesTool() {
               setJsonInput(e.target.value);
               setJsonError(null);
             }}
+            placeholder='Paste JSON here — e.g. {"name": "Reliablz", "active": true}'
             spellCheck={false}
             className="rz-input font-mono text-xs leading-relaxed"
           />
@@ -357,6 +358,7 @@ export function DevSeoUtilitiesTool() {
               <input
                 id="serp-title"
                 type="text"
+                placeholder="e.g. Reliablz Tools — Free Browser Image & PDF Converters"
                 value={serpTitle}
                 onChange={(e) => setSerpTitle(e.target.value)}
                 className="rz-input mt-1.5"
@@ -370,6 +372,7 @@ export function DevSeoUtilitiesTool() {
               <input
                 id="serp-url"
                 type="text"
+                placeholder="e.g. https://tools.reliablzz.com/tools/compress-image"
                 value={serpUrl}
                 onChange={(e) => setSerpUrl(e.target.value)}
                 className="rz-input mt-1.5 font-mono text-xs"
@@ -392,6 +395,7 @@ export function DevSeoUtilitiesTool() {
               <textarea
                 id="serp-desc"
                 rows={3}
+                placeholder="Write a concise 140–160 character summary for Google search snippets…"
                 value={serpDesc}
                 onChange={(e) => setSerpDesc(e.target.value)}
                 className="rz-input mt-1.5 resize-none text-sm"

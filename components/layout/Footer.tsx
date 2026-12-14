@@ -2,43 +2,63 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { TOOL_CATEGORIES, TOOLS_CATALOG } from '@/data/toolsCatalog';
-import { MARKETPLACE_URL } from '@/lib/siteConfig';
+import {
+  BRAND_HUB_URL,
+  BRAND_LOGO_SRC,
+  BRAND_NAME,
+  BRAND_TAGLINE,
+  MARKETPLACE_URL,
+} from '@/lib/siteConfig';
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print mt-24 border-t border-white/12 bg-[#242a33]/80">
+    <footer className="no-print mt-24 border-t border-[#2A2C30] bg-[#0B0C0E]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/reliablzz-logo.png"
-                alt="Reliablzz circular logo"
+                src={BRAND_LOGO_SRC}
+                alt="Reliablz official logo"
                 width={32}
                 height={32}
-                className="h-8 w-8 rounded-full object-cover ring-1 ring-white/25"
+                className="h-8 w-8 rounded-full object-contain"
                 referrerPolicy="no-referrer"
               />
-              <span className="font-[family-name:var(--font-jakarta)] text-base font-semibold text-white">
-                Reliablzz Tools
+              <span className="font-[family-name:var(--font-jakarta)] text-base font-bold text-white">
+                {BRAND_NAME}
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-[#9da7b3]">
-              Browser-native image converters, PDF instruments, and always-free
-              freelance utilities. Files never leave your device.
+            <p className="mt-2 text-xs font-medium text-[#E4E5E7]">
+              {BRAND_TAGLINE}
             </p>
-            <a
-              href={MARKETPLACE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-white hover:underline underline-offset-4"
-            >
-              Visit reliablzz.com
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <p className="mt-3 text-sm leading-relaxed text-[#95979D]">
+              Unrestricted browser-native image converters, PDF instruments, and
+              everyday freelance utilities. Files never leave your device.
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              <a
+                href={MARKETPLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-white underline underline-offset-4 hover:opacity-80"
+              >
+                reliablzz.com
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={BRAND_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-[#95979D] hover:text-white transition-colors"
+              >
+                Brand System · brand.reliablzz.com
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* All Tool Categories for SEO Internal Linking */}
@@ -56,7 +76,7 @@ export function Footer() {
                     <li key={tool.slug}>
                       <Link
                         href={`/tools/${tool.slug}`}
-                        className="text-sm text-[#9da7b3] transition-colors hover:text-white"
+                        className="text-sm text-[#95979D] transition-colors hover:text-white"
                       >
                         {tool.shortTitle}
                       </Link>
@@ -68,14 +88,14 @@ export function Footer() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#9da7b3] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2A2C30] pt-8 text-xs text-[#95979D] sm:flex-row sm:items-center">
           <p>
-            &copy; {year} Reliablzz. All conversions execute locally in your browser.
+            &copy; {year} Reliablz. All file conversions run locally in your browser.
           </p>
-          <nav aria-label="Footer legal and utility links" className="flex flex-wrap items-center gap-5">
-            <Link href="/pricing" className="hover:text-white transition-colors">
-              Pricing
-            </Link>
+          <nav
+            aria-label="Footer legal and utility links"
+            className="flex flex-wrap items-center gap-5"
+          >
             <Link href="/about" className="hover:text-white transition-colors">
               About
             </Link>

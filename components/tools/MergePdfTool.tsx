@@ -11,12 +11,14 @@ import {
   X,
 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { formatBytes, triggerDownload } from '@/lib/siteConfig';
 
 export function MergePdfTool() {
+  const { settings } = useFirebase();
   const {
-    isPro,
     canRunSession,
     consumeSession,
     getMaxFilesForTool,
@@ -37,11 +39,8 @@ export function MergePdfTool() {
     setMergedResult(null);
     const combined = [...files, ...incoming];
     if (combined.length > maxAllowed) {
-      const msg = isPro
-        ? `Pro supports up to ${maxAllowed} PDFs per merge.`
-        : `Free plan allows merging up to ${maxAllowed} PDFs per session. Upgrade to Pro to merge up to 20 PDFs at once.`;
+      const msg = `You can combine up to ${maxAllowed} PDFs in a single merge.`;
       setError(msg);
-      if (!isPro) openUpgradeModal(msg);
       return;
     }
     setFiles(combined);
@@ -92,6 +91,11 @@ export function MergePdfTool() {
       const outBytes = await mergedPdf.save();
       const blob = new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' });
       setMergedResult({ blob, totalPages: mergedPdf.getPageCount() });
+      void saveCachedFiles(
+        'merge-pdf',
+        [{ filename: 'reliablz-merged.pdf', blob, meta: `${mergedPdf.getPageCount()} pages` }],
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(
@@ -111,11 +115,7 @@ export function MergePdfTool() {
         acceptLabel="PDF documents (.pdf)"
         quotaTier="freemium"
         toolKind="merge-pdf"
-        helperText={
-          isPro
-            ? 'Pro active: drop or append up to 20 PDFs and arrange order below.'
-            : 'Free plan: merge up to 2 PDFs per session (Pro unlocks up to 20 PDFs).'
-        }
+        helperText={`Drop or append up to ${maxAllowed} PDFs and reorder them below — all locally in your browser.`}
         onFilesAccepted={handleAddFiles}
       />
 
@@ -217,7 +217,7 @@ export function MergePdfTool() {
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-white">
-              reliablzz-merged.pdf
+              reliablz-merged.pdf
             </p>
             <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
               {mergedResult.totalPages} total pages ·{' '}
@@ -226,7 +226,7 @@ export function MergePdfTool() {
           </div>
           <button
             type="button"
-            onClick={() => triggerDownload(mergedResult.blob, 'reliablzz-merged.pdf')}
+            onClick={() => triggerDownload(mergedResult.blob, 'reliablz-merged.pdf')}
             className="btn-primary"
           >
             <Download className="h-4 w-4" aria-hidden="true" />

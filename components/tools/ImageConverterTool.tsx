@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Loader2, Package, RefreshCw, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -31,6 +33,7 @@ const FORMAT_EXT: Record<OutputFormat, string> = {
 };
 
 export function ImageConverterTool({ mode }: ImageConverterToolProps) {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [files, setFiles] = useState<File[]>([]);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>(
@@ -115,6 +118,15 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
       }
 
       setResults(converted);
+      void saveCachedFiles(
+        mode,
+        converted.map((item) => ({
+          filename: item.outputName,
+          blob: item.blob,
+          meta: `${item.width} × ${item.height} px`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(
@@ -191,13 +203,13 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
                   onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
                   className="rz-input mt-1.5"
                 >
-                  <option value="image/webp" className="bg-[#2b313b]">
+                  <option value="image/webp" className="bg-[#1A1B1E]">
                     WebP (.webp)
                   </option>
-                  <option value="image/png" className="bg-[#2b313b]">
+                  <option value="image/png" className="bg-[#1A1B1E]">
                     PNG (.png)
                   </option>
-                  <option value="image/jpeg" className="bg-[#2b313b]">
+                  <option value="image/jpeg" className="bg-[#1A1B1E]">
                     JPG (.jpg)
                   </option>
                 </select>
@@ -286,9 +298,9 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
           </div>
 
           {processing && (
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="rz-progress">
               <div
-                className="h-full bg-white transition-all duration-150"
+                className="rz-progress-fill transition-all duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>

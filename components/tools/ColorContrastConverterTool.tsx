@@ -80,12 +80,12 @@ function contrastRatio(fg: string, bg: string): number {
 }
 
 export function ColorContrastConverterTool() {
-  const [colorHex, setColorHex] = useState<string>('#353c47');
-  const [fgHex, setFgHex] = useState<string>('#ffffff');
-  const [bgHex, setBgHex] = useState<string>('#2b313b');
-  const [gradStart, setGradStart] = useState<string>('#48505d');
-  const [gradMid, setGradMid] = useState<string>('#353c47');
-  const [gradEnd, setGradEnd] = useState<string>('#2b313b');
+  const [colorHex, setColorHex] = useState<string>('#1A1B1E');
+  const [fgHex, setFgHex] = useState<string>('#FFFFFF');
+  const [bgHex, setBgHex] = useState<string>('#0E0F12');
+  const [gradStart, setGradStart] = useState<string>('#0E0F12');
+  const [gradMid, setGradMid] = useState<string>('#1A1B1E');
+  const [gradEnd, setGradEnd] = useState<string>('#2A2C30');
   const [gradAngle, setGradAngle] = useState<number>(135);
   const [gradType, setGradType] = useState<'linear' | 'radial'>('linear');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -219,6 +219,7 @@ export function ColorContrastConverterTool() {
                   <input
                     type="text"
                     aria-label="Foreground hex value"
+                    placeholder="#FFFFFF"
                     value={fgHex}
                     onChange={(e) => setFgHex(e.target.value)}
                     className="rz-input font-mono text-xs uppercase"
@@ -240,6 +241,7 @@ export function ColorContrastConverterTool() {
                   <input
                     type="text"
                     aria-label="Background hex value"
+                    placeholder="#0E0F12"
                     value={bgHex}
                     onChange={(e) => setBgHex(e.target.value)}
                     className="rz-input font-mono text-xs uppercase"

@@ -6,7 +6,7 @@ export const size = {
 };
 
 export const contentType = 'image/png';
-export const alt = 'Reliablzz Tools — Private Browser Image, PDF & Freelance Suite';
+export const alt = 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px',
-          background: 'linear-gradient(155deg, #48505d 0%, #353c47 52%, #2b313b 100%)',
-          color: '#ffffff',
+          background: '#0E0F12',
+          color: '#FFFFFF',
           fontFamily: 'sans-serif',
         }}
       >
@@ -36,37 +36,67 @@ export default function OpenGraphImage() {
               width: '56px',
               height: '56px',
               borderRadius: '9999px',
-              border: '2px solid rgba(255,255,255,0.4)',
-              background: 'rgba(255,255,255,0.08)',
+              background:
+                'linear-gradient(135deg, #E46CE7 0%, #9D25A3 50%, #590B67 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '28px',
-              fontWeight: 700,
-              fontFamily: 'serif',
+              fontWeight: 800,
+              color: '#FFFFFF',
             }}
           >
             R
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '24px', fontWeight: 700 }}>Reliablzz Tools</span>
-            <span style={{ fontSize: '15px', color: '#9da7b3' }}>tools.reliablzz.com</span>
+            <span style={{ fontSize: '24px', fontWeight: 700 }}>
+              Reliablz Tools
+            </span>
+            <span style={{ fontSize: '15px', color: '#95979D' }}>
+              Bringing Visions to Life · tools.reliablzz.com
+            </span>
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '940px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '20px',
+            maxWidth: '940px',
+          }}
+        >
           <div
             style={{
-              fontSize: '58px',
-              fontWeight: 700,
+              fontSize: '56px',
+              fontWeight: 800,
               lineHeight: 1.1,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.025em',
             }}
           >
             Private In-Browser Image, PDF &amp; Freelance Tools.
           </div>
-          <div style={{ fontSize: '24px', color: '#e1e4e6', lineHeight: 1.45 }}>
-            21 client-side instruments · Zero server uploads · 8 always-free utilities
+          <div style={{ fontSize: '24px', color: '#95979D', lineHeight: 1.45 }}>
+            21 unrestricted client-side tools · Zero uploads · 15-minute local download cache
+          </div>
+          <div
+            style={{
+              width: '280px',
+              height: '8px',
+              borderRadius: '9999px',
+              background: '#404145',
+              display: 'flex',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                background:
+                  'linear-gradient(135deg, #E46CE7 0%, #9D25A3 50%, #590B67 100%)',
+              }}
+            />
           </div>
         </div>
 
@@ -75,14 +105,14 @@ export default function OpenGraphImage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(255,255,255,0.16)',
+            borderTop: '1px solid #2A2C30',
             paddingTop: '24px',
             fontSize: '18px',
-            color: '#9da7b3',
+            color: '#95979D',
           }}
         >
-          <span>Image Converters · PDF Suite · Image Studio · Free Utilities</span>
-          <span style={{ color: '#ffffff' }}>By Reliablzz</span>
+          <span>Image Converters · PDF Suite · Image Studio · Utilities</span>
+          <span style={{ color: '#FFFFFF', fontWeight: 600 }}>Reliablz</span>
         </div>
       </div>
     ),

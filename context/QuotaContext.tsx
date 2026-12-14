@@ -9,6 +9,7 @@ import React, {
   useState,
 } from 'react';
 import type { QuotaTier, ToolKind } from '@/data/toolsCatalog';
+import { useFirebase } from '@/context/FirebaseContext';
 
 export const QUOTA_STORAGE_KEY = 'rz_tools_quota_v1';
 export const FREE_DAILY_SESSIONS = 3;
@@ -32,6 +33,8 @@ export interface FileValidationResult {
 
 interface QuotaContextValue {
   hydrated: boolean;
+  usageLimitsEnabled: boolean;
+  premiumEnabled: boolean;
   isPro: boolean;
   sessionsUsed: number;
   sessionsRemaining: number;
@@ -95,11 +98,14 @@ function writeStoredState(state: StoredQuotaState): void {
   try {
     window.localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore private-browsing storage quota exceptions gracefully
+    // Ignore private browsing storage exceptions
   }
 }
 
 export function QuotaProvider({ children }: { children: React.ReactNode }) {
+  const { settings } = useFirebase();
+  const { usageLimitsEnabled, premiumEnabled } = settings;
+
   const [state, setState] = useState<StoredQuotaState>(() => ({
     date: getTodayKey(),
     sessionsUsed: 0,
@@ -114,14 +120,11 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
     Promise.resolve().then(() => {
       if (cancelled) return;
       const initial = readStoredState();
-
-      // Check Stripe return query parameter (?upgraded=true)
       const params = new URLSearchParams(window.location.search);
       if (params.get('upgraded') === 'true') {
         initial.isPro = true;
         writeStoredState(initial);
       }
-
       setState(initial);
       setHydrated(true);
     });
@@ -149,25 +152,26 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
     return state;
   }, [persist, state]);
 
-  const maxFileBytes = state.isPro ? PRO_MAX_FILE_BYTES : FREE_MAX_FILE_BYTES;
+  const effectiveUnlimited = !usageLimitsEnabled || state.isPro;
+  const maxFileBytes = effectiveUnlimited ? PRO_MAX_FILE_BYTES : FREE_MAX_FILE_BYTES;
 
   const getMaxFilesForTool = useCallback(
     (kind?: ToolKind): number => {
-      if (state.isPro) return PRO_MAX_FILES;
+      if (!usageLimitsEnabled || state.isPro) return PRO_MAX_FILES;
       if (kind === 'merge-pdf') return FREE_MERGE_MAX_FILES;
       return FREE_MAX_FILES;
     },
-    [state.isPro]
+    [state.isPro, usageLimitsEnabled]
   );
 
   const canRunSession = useCallback(
     (tier: QuotaTier): boolean => {
-      if (tier === 'always_free') return true;
+      if (!usageLimitsEnabled || tier === 'always_free') return true;
       const current = syncDayIfNeeded();
       if (current.isPro) return true;
       return current.sessionsUsed < FREE_DAILY_SESSIONS;
     },
-    [syncDayIfNeeded]
+    [syncDayIfNeeded, usageLimitsEnabled]
   );
 
   const validateFiles = useCallback(
@@ -176,7 +180,21 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
         return { valid: false, error: 'Please select at least one file to continue.' };
       }
 
-      if (tier === 'always_free') {
+      // Unrestricted mode: no session limits, generous browser safety bounds only
+      if (!usageLimitsEnabled || tier === 'always_free') {
+        if (files.length > PRO_MAX_FILES) {
+          return {
+            valid: false,
+            error: `Please select up to ${PRO_MAX_FILES} files per batch so your browser stays fast.`,
+          };
+        }
+        const oversized = files.find((f) => f.size > PRO_MAX_FILE_BYTES);
+        if (oversized) {
+          return {
+            valid: false,
+            error: `"${oversized.name}" exceeds the 100 MB per-file browser memory limit.`,
+          };
+        }
         return { valid: true };
       }
 
@@ -185,7 +203,7 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
         return {
           valid: false,
           limitType: 'session',
-          error: `You have used all ${FREE_DAILY_SESSIONS} free sessions for today. Upgrade to Pro for unlimited conversions, or return tomorrow.`,
+          error: `You have used all ${FREE_DAILY_SESSIONS} free sessions for today.`,
         };
       }
 
@@ -194,31 +212,28 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
         return {
           valid: false,
           limitType: 'file_count',
-          error: current.isPro
-            ? `Pro batch limit is ${PRO_MAX_FILES} files per session.`
-            : `Free plan allows up to ${maxFiles} ${maxFiles === 1 ? 'file' : 'files'} per session. Upgrade to Pro to batch up to ${PRO_MAX_FILES} files at once.`,
+          error: `Maximum ${maxFiles} ${maxFiles === 1 ? 'file' : 'files'} per session.`,
         };
       }
 
       const maxBytes = current.isPro ? PRO_MAX_FILE_BYTES : FREE_MAX_FILE_BYTES;
       const oversized = files.find((f) => f.size > maxBytes);
       if (oversized) {
-        const limitLabel = current.isPro ? '100 MB' : '5 MB';
         return {
           valid: false,
           limitType: 'file_size',
-          error: `"${oversized.name}" exceeds the ${limitLabel} ${current.isPro ? 'Pro' : 'Free'} file size limit.${current.isPro ? '' : ' Upgrade to Pro for files up to 100 MB.'}`,
+          error: `"${oversized.name}" exceeds the ${current.isPro ? '100 MB' : '5 MB'} file size limit.`,
         };
       }
 
       return { valid: true };
     },
-    [getMaxFilesForTool, syncDayIfNeeded]
+    [getMaxFilesForTool, syncDayIfNeeded, usageLimitsEnabled]
   );
 
   const consumeSession = useCallback(
     (tier: QuotaTier) => {
-      if (tier === 'always_free') return;
+      if (!usageLimitsEnabled || tier === 'always_free') return;
       const today = getTodayKey();
       setState((prev) => {
         if (prev.isPro) return prev;
@@ -232,13 +247,17 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    []
+    [usageLimitsEnabled]
   );
 
-  const openUpgradeModal = useCallback((reason?: string) => {
-    setUpgradeReason(reason ?? null);
-    setUpgradeModalOpen(true);
-  }, []);
+  const openUpgradeModal = useCallback(
+    (reason?: string) => {
+      if (!premiumEnabled) return;
+      setUpgradeReason(reason ?? null);
+      setUpgradeModalOpen(true);
+    },
+    [premiumEnabled]
+  );
 
   const closeUpgradeModal = useCallback(() => {
     setUpgradeModalOpen(false);
@@ -267,6 +286,9 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
     async (
       returnPath = '/pricing'
     ): Promise<{ mode: 'stripe' | 'demo' | 'error'; message?: string }> => {
+      if (!premiumEnabled) {
+        return { mode: 'demo', message: 'All tools are currently free and unrestricted.' };
+      }
       try {
         const response = await fetch('/api/checkout', {
           method: 'POST',
@@ -283,38 +305,32 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
           window.location.assign(data.url);
           return { mode: 'stripe' };
         }
-
         if (response.ok && data.demo) {
           activateProDemo();
-          return {
-            mode: 'demo',
-            message: 'Pro demo activated locally in your browser.',
-          };
+          return { mode: 'demo', message: 'Pro demo activated locally.' };
         }
-
         return {
           mode: 'error',
-          message: data.error || 'Could not initiate checkout. Please try again.',
+          message: data.error || 'Could not initiate checkout.',
         };
       } catch {
         activateProDemo();
-        return {
-          mode: 'demo',
-          message: 'Pro demo activated locally in your browser.',
-        };
+        return { mode: 'demo', message: 'Pro demo activated locally.' };
       }
     },
-    [activateProDemo]
+    [activateProDemo, premiumEnabled]
   );
 
-  const sessionsRemaining = state.isPro
+  const sessionsRemaining = effectiveUnlimited
     ? Infinity
     : Math.max(0, FREE_DAILY_SESSIONS - state.sessionsUsed);
 
   const value = useMemo<QuotaContextValue>(
     () => ({
       hydrated,
-      isPro: state.isPro,
+      usageLimitsEnabled,
+      premiumEnabled,
+      isPro: effectiveUnlimited,
       sessionsUsed: state.sessionsUsed,
       sessionsRemaining,
       dailyLimit: FREE_DAILY_SESSIONS,
@@ -323,7 +339,7 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
       canRunSession,
       validateFiles,
       consumeSession,
-      upgradeModalOpen,
+      upgradeModalOpen: premiumEnabled && upgradeModalOpen,
       upgradeReason,
       openUpgradeModal,
       closeUpgradeModal,
@@ -333,7 +349,9 @@ export function QuotaProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       hydrated,
-      state.isPro,
+      usageLimitsEnabled,
+      premiumEnabled,
+      effectiveUnlimited,
       state.sessionsUsed,
       sessionsRemaining,
       maxFileBytes,

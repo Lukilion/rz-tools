@@ -1,32 +1,37 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+import { FirebaseProvider } from '@/context/FirebaseContext';
 import { QuotaProvider } from '@/context/QuotaContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { QuotaModal } from '@/components/QuotaModal';
 import { JsonLd } from '@/components/JsonLd';
-import { BRAND_NAME, SITE_URL } from '@/lib/siteConfig';
+import {
+  BRAND_FAVICON_SRC,
+  BRAND_NAME,
+  PARENT_BRAND,
+  SITE_URL,
+} from '@/lib/siteConfig';
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700', '800'],
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const cormorant = Cormorant_Garamond({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
@@ -34,7 +39,7 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const viewport: Viewport = {
-  themeColor: '#353c47',
+  themeColor: '#0E0F12',
   width: 'device-width',
   initialScale: 1,
 };
@@ -42,36 +47,36 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Reliablzz Tools — Private Browser Image, PDF & Freelance Tools',
+    default: 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite',
     template: '%s',
   },
   description:
-    'Convert JPG, PNG, WebP, GIF, SVG, and PDFs privately inside your browser—plus 8 always-free freelance utilities including Invoice, QR, and WCAG Contrast.',
+    'Convert JPG, PNG, WebP, GIF, SVG, and PDFs privately inside your browser with zero usage limits—plus world currency rates, invoice generator, calculator, and SEO utilities.',
   applicationName: BRAND_NAME,
-  authors: [{ name: 'Reliablzz', url: 'https://reliablzz.com' }],
-  creator: 'Reliablzz',
-  publisher: 'Reliablzz',
+  authors: [{ name: PARENT_BRAND, url: 'https://reliablzz.com' }],
+  creator: PARENT_BRAND,
+  publisher: PARENT_BRAND,
   alternates: {
     canonical: SITE_URL,
   },
   icons: {
-    icon: '/reliablzz-logo.png',
-    apple: '/reliablzz-logo.png',
+    icon: BRAND_FAVICON_SRC,
+    apple: '/brand/logo.png',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
     siteName: BRAND_NAME,
-    title: 'Reliablzz Tools — Private Browser Image, PDF & Freelance Tools',
+    title: 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite',
     description:
-      'Convert images, edit PDFs, and run everyday freelance utilities 100% client-side in your browser with zero uploads.',
+      '21 client-side image, PDF, and freelance utilities by Reliablz. Zero uploads, zero usage limits, and 15-minute local download caching.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reliablzz Tools — Private Browser Image, PDF & Freelance Tools',
+    title: 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite',
     description:
-      '21 browser-native image, PDF, and freelance utilities by Reliablzz. Files never leave your device.',
+      '21 browser-native image, PDF, and freelance utilities by Reliablz. Files never leave your device.',
   },
   robots: {
     index: true,
@@ -98,14 +103,14 @@ const websiteSchema = {
   name: BRAND_NAME,
   url: SITE_URL,
   description:
-    'Browser-based image converters, PDF tools, and always-free freelance utilities by Reliablzz.',
+    'Browser-based image converters, PDF tools, and unlimited freelance utilities by Reliablz.',
   publisher: {
     '@type': 'Organization',
-    name: 'Reliablzz',
+    name: PARENT_BRAND,
     url: 'https://reliablzz.com',
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}/reliablzz-logo.png`,
+      url: `${SITE_URL}/brand/logo.png`,
     },
   },
   potentialAction: {
@@ -126,16 +131,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${cormorant.variable}`}
+      className={`dark ${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://brand.reliablzz.com/v1/brand.css"
+        />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <JsonLd data={websiteSchema} />
-        <QuotaProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <QuotaModal />
-        </QuotaProvider>
+        <FirebaseProvider>
+          <QuotaProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </QuotaProvider>
+        </FirebaseProvider>
 
         {gaMeasurementId && (
           <>

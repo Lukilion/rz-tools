@@ -2,13 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import { Download, Lock } from 'lucide-react';
+import { useFirebase } from '@/context/FirebaseContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { triggerDownload } from '@/lib/siteConfig';
 
 type EcLevel = 'L' | 'M' | 'Q' | 'H';
 
 export function QrCodeGeneratorTool() {
+  const { settings } = useFirebase();
   const [content, setContent] = useState<string>('https://tools.reliablzz.com');
-  const [fgColor, setFgColor] = useState<string>('#242a33');
+  const [fgColor, setFgColor] = useState<string>('#0E0F12');
   const [bgColor, setBgColor] = useState<string>('#ffffff');
   const [size, setSize] = useState<number>(512);
   const [margin, setMargin] = useState<number>(2);
@@ -63,13 +66,23 @@ export function QrCodeGeneratorTool() {
     if (!activePngUrl) return;
     const res = await fetch(activePngUrl);
     const blob = await res.blob();
-    triggerDownload(blob, 'reliablzz-qrcode.png');
+    void saveCachedFiles(
+      'qr-code-generator',
+      [{ filename: 'reliablz-qrcode.png', blob, meta: `${size}×${size} PNG` }],
+      settings.fileCacheMinutes
+    );
+    triggerDownload(blob, 'reliablz-qrcode.png');
   };
 
   const downloadSvg = () => {
     if (!activeSvgMarkup) return;
     const blob = new Blob([activeSvgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-    triggerDownload(blob, 'reliablzz-qrcode.svg');
+    void saveCachedFiles(
+      'qr-code-generator',
+      [{ filename: 'reliablz-qrcode.svg', blob, meta: 'Vector SVG' }],
+      settings.fileCacheMinutes
+    );
+    triggerDownload(blob, 'reliablz-qrcode.svg');
   };
 
   return (
@@ -86,7 +99,7 @@ export function QrCodeGeneratorTool() {
               rows={3}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="https://reliablzz.com"
+              placeholder="Paste a website URL, email, text, or Wi-Fi string — e.g. https://reliablzz.com"
               className="rz-input mt-1.5 resize-none"
             />
           </div>
@@ -134,10 +147,10 @@ export function QrCodeGeneratorTool() {
                 onChange={(e) => setEcLevel(e.target.value as EcLevel)}
                 className="rz-input mt-1.5 text-sm"
               >
-                <option value="L" className="bg-[#2b313b]">Low (7%)</option>
-                <option value="M" className="bg-[#2b313b]">Medium (15%)</option>
-                <option value="Q" className="bg-[#2b313b]">Quartile (25%)</option>
-                <option value="H" className="bg-[#2b313b]">High (30%)</option>
+                <option value="L" className="bg-[#1A1B1E]">Low (7%)</option>
+                <option value="M" className="bg-[#1A1B1E]">Medium (15%)</option>
+                <option value="Q" className="bg-[#1A1B1E]">Quartile (25%)</option>
+                <option value="H" className="bg-[#1A1B1E]">High (30%)</option>
               </select>
             </div>
 
@@ -151,9 +164,9 @@ export function QrCodeGeneratorTool() {
                 onChange={(e) => setSize(Number(e.target.value))}
                 className="rz-input mt-1.5 text-sm tabular-nums"
               >
-                <option value={256} className="bg-[#2b313b]">256 × 256</option>
-                <option value={512} className="bg-[#2b313b]">512 × 512</option>
-                <option value={1024} className="bg-[#2b313b]">1024 × 1024</option>
+                <option value={256} className="bg-[#1A1B1E]">256 × 256</option>
+                <option value={512} className="bg-[#1A1B1E]">512 × 512</option>
+                <option value={1024} className="bg-[#1A1B1E]">1024 × 1024</option>
               </select>
             </div>
           </div>

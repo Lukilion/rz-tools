@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Loader2, Minimize2, Package, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -21,6 +23,7 @@ interface CompressedItem {
 }
 
 export function CompressImageTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [files, setFiles] = useState<File[]>([]);
   const [quality, setQuality] = useState<number>(74);
@@ -104,6 +107,15 @@ export function CompressImageTool() {
       }
 
       setResults(out);
+      void saveCachedFiles(
+        'compress-image',
+        out.map((item) => ({
+          filename: item.filename,
+          blob: item.blob,
+          meta: item.savedPercent > 0 ? `Saved ${item.savedPercent}%` : `${item.width}×${item.height}`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Compression failed.');
@@ -155,9 +167,9 @@ export function CompressImageTool() {
                 onChange={(e) => setOutputType(e.target.value as OutputType)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/webp" className="bg-[#2b313b]">WebP (Smallest)</option>
-                <option value="image/jpeg" className="bg-[#2b313b]">JPG (Universal)</option>
-                <option value="image/png" className="bg-[#2b313b]">PNG (Lossless)</option>
+                <option value="image/webp" className="bg-[#1A1B1E]">WebP (Smallest)</option>
+                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (Universal)</option>
+                <option value="image/png" className="bg-[#1A1B1E]">PNG (Lossless)</option>
               </select>
             </div>
 
@@ -188,7 +200,7 @@ export function CompressImageTool() {
                 id="compress-maxw"
                 type="number"
                 min={64}
-                placeholder="Keep original"
+                placeholder="e.g. 1920 (leave blank for original)"
                 value={maxWidth}
                 onChange={(e) => setMaxWidth(e.target.value)}
                 className="rz-input mt-1.5 tabular-nums"

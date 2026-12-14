@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Image as ImageIcon, Loader2, Package, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -17,6 +19,7 @@ interface RenderedPage {
 }
 
 export function PdfToImageTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [format, setFormat] = useState<'image/png' | 'image/jpeg'>('image/png');
@@ -100,6 +103,15 @@ export function PdfToImageTool() {
       }
 
       setPages(rendered);
+      void saveCachedFiles(
+        'pdf-to-image',
+        rendered.map((p) => ({
+          filename: p.filename,
+          blob: p.blob,
+          meta: `Page ${p.pageNumber}`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(
@@ -156,8 +168,8 @@ export function PdfToImageTool() {
                 onChange={(e) => setFormat(e.target.value as 'image/png' | 'image/jpeg')}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#2b313b]">PNG (Lossless sharp text)</option>
-                <option value="image/jpeg" className="bg-[#2b313b]">JPG (Compact shareable)</option>
+                <option value="image/png" className="bg-[#1A1B1E]">PNG (Lossless sharp text)</option>
+                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (Compact shareable)</option>
               </select>
             </div>
 
@@ -222,9 +234,9 @@ export function PdfToImageTool() {
           </div>
 
           {processing && (
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="rz-progress">
               <div
-                className="h-full bg-white transition-all duration-150"
+                className="rz-progress-fill transition-all duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>

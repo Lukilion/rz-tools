@@ -177,7 +177,9 @@ export function UnitConverterTool() {
           <input
             id="unit-val"
             type="number"
+            inputMode="decimal"
             step="any"
+            placeholder="e.g. 10"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             className="rz-input mt-1.5 text-lg font-semibold tabular-nums"
@@ -195,7 +197,7 @@ export function UnitConverterTool() {
             className="rz-input mt-1.5"
           >
             {activeCategory.units.map((u) => (
-              <option key={u.id} value={u.id} className="bg-[#2b313b]">
+              <option key={u.id} value={u.id} className="bg-[#1A1B1E]">
                 {u.label}
               </option>
             ))}
@@ -227,7 +229,7 @@ export function UnitConverterTool() {
             className="rz-input mt-1.5"
           >
             {activeCategory.units.map((u) => (
-              <option key={u.id} value={u.id} className="bg-[#2b313b]">
+              <option key={u.id} value={u.id} className="bg-[#1A1B1E]">
                 {u.label}
               </option>
             ))}

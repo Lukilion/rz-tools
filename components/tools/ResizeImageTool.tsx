@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Crop, Download, Link2, Link2Off, Loader2, Package, Trash2 } from 'lucide-react';
 import { DropZone } from '@/components/tools/DropZone';
+import { useFirebase } from '@/context/FirebaseContext';
 import { useQuota } from '@/context/QuotaContext';
+import { saveCachedFiles } from '@/lib/fileCache';
 import { canvasToBlob, downloadFilesAsZip, loadImageFromBlob } from '@/lib/imageUtils';
 import { formatBytes, stripExtension, triggerDownload } from '@/lib/siteConfig';
 
@@ -26,6 +28,7 @@ const PRESETS = [
 ];
 
 export function ResizeImageTool() {
+  const { settings } = useFirebase();
   const { canRunSession, consumeSession, openUpgradeModal } = useQuota();
   const [files, setFiles] = useState<File[]>([]);
   const [origDims, setOrigDims] = useState<{ w: number; h: number } | null>(null);
@@ -138,6 +141,15 @@ export function ResizeImageTool() {
       }
 
       setResults(out);
+      void saveCachedFiles(
+        'resize-image',
+        out.map((item) => ({
+          filename: item.filename,
+          blob: item.blob,
+          meta: `${item.width} × ${item.height} px`,
+        })),
+        settings.fileCacheMinutes
+      );
       consumeSession('freemium');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Resize failed.');
@@ -187,6 +199,7 @@ export function ResizeImageTool() {
                 type="number"
                 min={1}
                 max={10000}
+                placeholder="e.g. 1200"
                 value={width}
                 onChange={(e) => updateWidth(Number(e.target.value))}
                 className="rz-input mt-1.5 tabular-nums"
@@ -202,6 +215,7 @@ export function ResizeImageTool() {
                 type="number"
                 min={1}
                 max={10000}
+                placeholder="e.g. 800"
                 value={height}
                 onChange={(e) => updateHeight(Number(e.target.value))}
                 className="rz-input mt-1.5 tabular-nums"
@@ -238,9 +252,9 @@ export function ResizeImageTool() {
                 onChange={(e) => setFormat(e.target.value as ResizeFormat)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#2b313b]">PNG</option>
-                <option value="image/jpeg" className="bg-[#2b313b]">JPG</option>
-                <option value="image/webp" className="bg-[#2b313b]">WebP</option>
+                <option value="image/png" className="bg-[#1A1B1E]">PNG</option>
+                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG</option>
+                <option value="image/webp" className="bg-[#1A1B1E]">WebP</option>
               </select>
             </div>
           </div>

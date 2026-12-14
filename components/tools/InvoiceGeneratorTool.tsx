@@ -24,7 +24,7 @@ const CURRENCIES = [
 
 export function InvoiceGeneratorTool() {
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [businessName, setBusinessName] = useState('Reliablzz Studio');
+  const [businessName, setBusinessName] = useState('Reliablz Studio');
   const [businessDetails, setBusinessDetails] = useState(
     'billing@reliablzz.com\n120 Market St, Suite 400\nSan Francisco, CA'
   );
@@ -43,7 +43,7 @@ export function InvoiceGeneratorTool() {
   const [taxRate, setTaxRate] = useState<number>(0);
   const [discountRate, setDiscountRate] = useState<number>(0);
   const [notes, setNotes] = useState(
-    'Thank you for your business. Payment is due within 14 days via bank transfer or Reliablzz escrow.'
+    'Thank you for your business. Payment is due within 14 days via bank transfer or Reliablz escrow.'
   );
   const [items, setItems] = useState<LineItem[]>([
     {
@@ -152,7 +152,7 @@ export function InvoiceGeneratorTool() {
               aria-label="Business name"
               value={businessName}
               onChange={(e) => setBusinessName(e.target.value)}
-              placeholder="Your Business / Studio Name"
+              placeholder="e.g. Reliablz Studio"
               className="rz-input"
             />
             <textarea
@@ -160,6 +160,7 @@ export function InvoiceGeneratorTool() {
               aria-label="Business address and contact details"
               value={businessDetails}
               onChange={(e) => setBusinessDetails(e.target.value)}
+              placeholder="e.g. billing@yourstudio.com&#10;Street address, City, Country"
               className="rz-input resize-none text-sm"
             />
           </div>
@@ -171,7 +172,7 @@ export function InvoiceGeneratorTool() {
               aria-label="Client name"
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
-              placeholder="Client or Company Name"
+              placeholder="e.g. Acme Digital Inc."
               className="rz-input"
             />
             <textarea
@@ -179,6 +180,7 @@ export function InvoiceGeneratorTool() {
               aria-label="Client address and email"
               value={clientDetails}
               onChange={(e) => setClientDetails(e.target.value)}
+              placeholder="e.g. accounts@client.com&#10;Client billing address"
               className="rz-input resize-none text-sm"
             />
           </div>
@@ -192,6 +194,7 @@ export function InvoiceGeneratorTool() {
             <input
               id="inv-num"
               type="text"
+              placeholder="e.g. INV-2026-001"
               value={invoiceNumber}
               onChange={(e) => setInvoiceNumber(e.target.value)}
               className="rz-input mt-1.5 font-mono text-sm"
@@ -208,7 +211,7 @@ export function InvoiceGeneratorTool() {
               className="rz-input mt-1.5"
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code} className="bg-[#2b313b]">
+                <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
                   {c.code} ({c.symbol.trim()})
                 </option>
               ))}
@@ -275,6 +278,7 @@ export function InvoiceGeneratorTool() {
                   aria-label="Quantity"
                   min={0}
                   step="any"
+                  placeholder="Qty (e.g. 1)"
                   value={item.quantity}
                   onChange={(e) =>
                     updateItem(item.id, { quantity: Number(e.target.value) })
@@ -286,6 +290,7 @@ export function InvoiceGeneratorTool() {
                   aria-label="Unit rate"
                   min={0}
                   step="any"
+                  placeholder="Rate (e.g. 150)"
                   value={item.rate}
                   onChange={(e) =>
                     updateItem(item.id, { rate: Number(e.target.value) })
@@ -318,6 +323,7 @@ export function InvoiceGeneratorTool() {
                 min={0}
                 max={100}
                 step="0.1"
+                placeholder="e.g. 5"
                 value={taxRate}
                 onChange={(e) => setTaxRate(Number(e.target.value))}
                 className="rz-input mt-1.5 tabular-nums"
@@ -333,6 +339,7 @@ export function InvoiceGeneratorTool() {
                 min={0}
                 max={100}
                 step="0.1"
+                placeholder="e.g. 10"
                 value={discountRate}
                 onChange={(e) => setDiscountRate(Number(e.target.value))}
                 className="rz-input mt-1.5 tabular-nums"
@@ -345,6 +352,7 @@ export function InvoiceGeneratorTool() {
               <input
                 id="inv-notes"
                 type="text"
+                placeholder="e.g. Payment due within 14 days via bank transfer"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="rz-input mt-1.5 text-sm"
