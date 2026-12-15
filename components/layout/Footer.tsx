@@ -15,7 +15,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print mt-24 border-t border-[#E4E5E7] bg-white dark:border-[#2A2C30] dark:bg-[#0B0C0E]">
+    <footer className="no-print mt-24 border-t border-[#E4E5E7] bg-white dark:border-white/12 dark:bg-[#2b313b]/85 dark:backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
@@ -33,10 +33,10 @@ export function Footer() {
                 {BRAND_NAME}
               </span>
             </Link>
-            <p className="mt-2 text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
+            <p className="mt-2 text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
               {BRAND_TAGLINE}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#c2cbd4]">
               Unrestricted browser-native PDF instruments, AI image tools, OCR,
               and everyday utilities. Files never leave your device.
             </p>
@@ -54,7 +54,7 @@ export function Footer() {
                 href={BRAND_HUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#95979D] dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white transition-colors"
               >
                 Brand System · brand.reliablzz.com
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function Footer() {
                       <li key={tool.slug}>
                         <Link
                           href={`/tools/${tool.slug}`}
-                          className="text-xs text-[#5F6268] transition-colors hover:text-[#18191B] dark:text-[#95979D] dark:hover:text-white"
+                          className="text-xs text-[#5F6268] transition-colors hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white"
                         >
                           {tool.shortTitle}
                         </Link>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#E4E5E7] pt-8 text-xs text-[#5F6268] dark:border-[#2A2C30] dark:text-[#95979D] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#E4E5E7] pt-8 text-xs text-[#5F6268] dark:border-white/12 dark:text-[#c2cbd4] sm:flex-row sm:items-center">
           <p>
             &copy; {year} Reliablz. All file conversions run locally in your browser.
           </p>

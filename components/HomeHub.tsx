@@ -115,7 +115,7 @@ export function HomeHub() {
       <section className="rz-card relative overflow-hidden p-6 sm:p-9 lg:p-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-[#5F6268] dark:text-[#95979D]">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#5F6268] dark:text-[#c2cbd4]">
               <img
                 src={BRAND_LOGO_SRC}
                 alt=""
@@ -132,7 +132,7 @@ export function HomeHub() {
             <h1 className="mt-3.5 text-balance text-3xl font-extrabold tracking-tight text-[#18191B] dark:text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
               Browser-Native PDF, Image, OCR &amp; Utility Suite.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#95979D] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#d0d7df] sm:text-base">
               Choose a category from the sidebar or search all {TOOLS_CATALOG.length}{' '}
               tools. Every conversion runs locally on your device with zero uploads,
               zero limits, and 15-minute local download caching.
@@ -146,7 +146,7 @@ export function HomeHub() {
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5F6268] dark:text-[#95979D]"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5F6268] dark:text-[#c2cbd4]"
                 aria-hidden="true"
               />
               <input
@@ -155,21 +155,21 @@ export function HomeHub() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${TOOLS_CATALOG.length} tools — PDF, HEIC, OCR, EMI…`}
-                className="w-full rounded-full border border-[#E4E5E7] bg-[#F7F7F7] py-3 pl-11 pr-10 text-sm text-[#18191B] placeholder-[#7A7D85] transition-colors focus:border-[#222325]/45 focus:bg-white focus:outline-none dark:border-[#2A2C30] dark:bg-[#0E0F12] dark:text-white dark:placeholder-[#62646A] dark:focus:border-white/45 dark:focus:bg-[#0E0F12]"
+                className="w-full rounded-full border border-[#E4E5E7] bg-[#F7F7F7] py-3 pl-11 pr-10 text-sm text-[#18191B] placeholder-[#7A7D85] transition-colors focus:border-[#222325]/45 focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#2b313b]/70 dark:text-white dark:placeholder-[#9da7b3] dark:focus:border-white/45 dark:focus:bg-[#2b313b]/90"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#5F6268] hover:bg-black/5 hover:text-[#18191B] dark:text-[#95979D] dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
+                  className="absolute right-3 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#5F6268] hover:bg-black/5 hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5F6268] dark:text-[#95979D]">
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5F6268] dark:text-[#c2cbd4]">
               <span className="inline-flex items-center gap-1.5 text-[#18191B] dark:text-white">
                 <Shield className="h-3.5 w-3.5" aria-hidden="true" />
                 100% client-side
@@ -203,8 +203,8 @@ export function HomeHub() {
               onClick={() => handleSelectCategory(cat.id)}
               className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 isSelected
-                  ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
-                  : 'border border-[#E4E5E7] bg-white text-[#5F6268] hover:text-[#18191B] dark:border-[#2A2C30] dark:bg-[#1A1B1E] dark:text-[#95979D] dark:hover:text-white'
+                  ? 'bg-[#222325] text-white dark:bg-white dark:text-[#2b313b]'
+                  : 'border border-[#E4E5E7] bg-white text-[#5F6268] hover:text-[#18191B] dark:border-white/14 dark:bg-white/[0.06] dark:text-[#d0d7df] dark:hover:text-white'
               }`}
             >
               <CategoryThinIcon category={cat.id} className="h-3.5 w-3.5" />
@@ -222,8 +222,8 @@ export function HomeHub() {
           onClick={() => handleSelectCategory('All')}
           className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
             !isSearching && activeCategory === 'All'
-              ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
-              : 'border border-[#E4E5E7] bg-white text-[#5F6268] hover:text-[#18191B] dark:border-[#2A2C30] dark:bg-[#1A1B1E] dark:text-[#95979D] dark:hover:text-white'
+              ? 'bg-[#222325] text-white dark:bg-white dark:text-[#2b313b]'
+              : 'border border-[#E4E5E7] bg-white text-[#5F6268] hover:text-[#18191B] dark:border-white/14 dark:bg-white/[0.06] dark:text-[#d0d7df] dark:hover:text-white'
           }`}
         >
           <CategoryThinIcon category="All" className="h-3.5 w-3.5" />
@@ -252,8 +252,8 @@ export function HomeHub() {
           aria-label="Tool categories sidebar"
           className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:gap-4 lg:sticky lg:top-24"
         >
-          <div className="rounded-2xl border border-[#E4E5E7] bg-white p-3 dark:border-[#2A2C30] dark:bg-[#141519]">
-            <p className="px-3 pb-2 pt-1 text-xs font-semibold text-[#5F6268] dark:text-[#95979D]">
+          <div className="rounded-2xl border border-[#E4E5E7] bg-white p-3 dark:border-white/13 dark:bg-white/[0.06] dark:backdrop-blur-md">
+            <p className="px-3 pb-2 pt-1 text-xs font-semibold text-[#5F6268] dark:text-[#c2cbd4]">
               Categories
             </p>
             <nav
@@ -273,8 +273,8 @@ export function HomeHub() {
                     onClick={() => handleSelectCategory(cat.id)}
                     className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#222325] font-semibold text-white dark:bg-white dark:text-[#0E0F12]'
-                        : 'font-medium text-[#2E3035] hover:bg-[#F3F4F6] hover:text-[#18191B] dark:text-[#E4E5E7] dark:hover:bg-[#1E2025] dark:hover:text-white'
+                        ? 'bg-[#222325] font-semibold text-white dark:bg-white dark:text-[#2b313b]'
+                        : 'font-medium text-[#2E3035] hover:bg-[#F3F4F6] hover:text-[#18191B] dark:text-[#e1e4e6] dark:hover:bg-white/10 dark:hover:text-white'
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
@@ -282,8 +282,8 @@ export function HomeHub() {
                         category={cat.id}
                         className={`h-4 w-4 shrink-0 ${
                           isSelected
-                            ? 'text-white dark:text-[#0E0F12]'
-                            : 'text-[#5F6268] dark:text-[#95979D]'
+                            ? 'text-white dark:text-[#2b313b]'
+                            : 'text-[#5F6268] dark:text-[#c2cbd4]'
                         }`}
                       />
                       <span className="truncate">{cat.title}</span>
@@ -291,8 +291,8 @@ export function HomeHub() {
                     <span
                       className={`text-xs tabular-nums shrink-0 ${
                         isSelected
-                          ? 'text-white/75 dark:text-[#0E0F12]/70'
-                          : 'text-[#7A7D85] dark:text-[#62646A]'
+                          ? 'text-white/75 dark:text-[#2b313b]/75'
+                          : 'text-[#7A7D85] dark:text-[#9da7b3]'
                       }`}
                     >
                       {categoryCounts[cat.id]}
@@ -301,7 +301,7 @@ export function HomeHub() {
                 );
               })}
 
-              <div className="my-2 border-t border-[#E4E5E7] dark:border-[#2A2C30]" />
+              <div className="my-2 border-t border-[#E4E5E7] dark:border-white/12" />
 
               <button
                 role="tab"
@@ -310,8 +310,8 @@ export function HomeHub() {
                 onClick={() => handleSelectCategory('All')}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                   !isSearching && activeCategory === 'All'
-                    ? 'bg-[#222325] font-semibold text-white dark:bg-white dark:text-[#0E0F12]'
-                    : 'font-medium text-[#5F6268] hover:bg-[#F3F4F6] hover:text-[#18191B] dark:text-[#95979D] dark:hover:bg-[#1E2025] dark:hover:text-white'
+                    ? 'bg-[#222325] font-semibold text-white dark:bg-white dark:text-[#2b313b]'
+                    : 'font-medium text-[#5F6268] hover:bg-[#F3F4F6] hover:text-[#18191B] dark:text-[#d0d7df] dark:hover:bg-white/10 dark:hover:text-white'
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
@@ -319,8 +319,8 @@ export function HomeHub() {
                     category="All"
                     className={`h-4 w-4 shrink-0 ${
                       !isSearching && activeCategory === 'All'
-                        ? 'text-white dark:text-[#0E0F12]'
-                        : 'text-[#5F6268] dark:text-[#95979D]'
+                        ? 'text-white dark:text-[#2b313b]'
+                        : 'text-[#5F6268] dark:text-[#c2cbd4]'
                     }`}
                   />
                   <span className="truncate">All Tools</span>
@@ -328,8 +328,8 @@ export function HomeHub() {
                 <span
                   className={`text-xs tabular-nums shrink-0 ${
                     !isSearching && activeCategory === 'All'
-                      ? 'text-white/75 dark:text-[#0E0F12]/70'
-                      : 'text-[#7A7D85] dark:text-[#62646A]'
+                      ? 'text-white/75 dark:text-[#2b313b]/75'
+                      : 'text-[#7A7D85] dark:text-[#9da7b3]'
                   }`}
                 >
                   {categoryCounts.All}
@@ -339,11 +339,11 @@ export function HomeHub() {
           </div>
 
           {/* Sidebar Expert Marketplace Card */}
-          <div className="rounded-2xl border border-[#E4E5E7] bg-white p-4 dark:border-[#2A2C30] dark:bg-[#141519]">
+          <div className="rounded-2xl border border-[#E4E5E7] bg-white p-4 dark:border-white/13 dark:bg-white/[0.06] dark:backdrop-blur-md">
             <p className="text-sm font-bold text-[#18191B] dark:text-white">
               {MARKETPLACE_CTA_LONG}
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5F6268] dark:text-[#c2cbd4]">
               Need custom design, web engineering, or complex document work?
               Hire vetted specialists directly on Reliablz Marketplace.
             </p>
@@ -365,14 +365,14 @@ export function HomeHub() {
           className="min-w-0 flex-1"
         >
           {/* Active Category / Search Header */}
-          <div className="flex flex-col justify-between gap-3 border-b border-[#E4E5E7] pb-4 dark:border-[#2A2C30] sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#E4E5E7] pb-4 dark:border-white/13 sm:flex-row sm:items-end">
             <div>
               {isSearching ? (
                 <>
                   <h2 className="text-2xl font-bold tracking-tight text-[#18191B] dark:text-white">
                     Search results for &ldquo;{query.trim()}&rdquo;
                   </h2>
-                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#95979D]">
+                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
                     Searching across all {TOOLS_CATALOG.length} tools in 5 categories.
                   </p>
                 </>
@@ -381,13 +381,13 @@ export function HomeHub() {
                   <div className="flex items-center gap-2.5">
                     <CategoryThinIcon
                       category={activeCategoryMeta.id}
-                      className="h-5 w-5 text-[#5F6268] dark:text-[#95979D]"
+                      className="h-5 w-5 text-[#5F6268] dark:text-[#c2cbd4]"
                     />
                     <h2 className="text-2xl font-bold tracking-tight text-[#18191B] dark:text-white">
                       {activeCategoryMeta.title}
                     </h2>
                   </div>
-                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#95979D]">
+                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
                     {activeCategoryMeta.subtitle}
                   </p>
                 </>
@@ -396,7 +396,7 @@ export function HomeHub() {
                   <h2 className="text-2xl font-bold tracking-tight text-[#18191B] dark:text-white">
                     All Tools
                   </h2>
-                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#95979D]">
+                  <p className="mt-1 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
                     Complete suite of {TOOLS_CATALOG.length} private, browser-native utilities.
                   </p>
                 </>
@@ -404,7 +404,7 @@ export function HomeHub() {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums whitespace-nowrap">
+              <span className="text-xs text-[#5F6268] dark:text-[#c2cbd4] tabular-nums whitespace-nowrap">
                 {displayedTools.length}{' '}
                 {displayedTools.length === 1 ? 'tool' : 'tools'}
               </span>
@@ -426,7 +426,7 @@ export function HomeHub() {
               <p className="text-lg font-semibold text-[#18191B] dark:text-white">
                 No tools matched &ldquo;{query}&rdquo;
               </p>
-              <p className="mt-2 text-sm text-[#5F6268] dark:text-[#95979D]">
+              <p className="mt-2 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
                 Try searching for PDF, HEIC, OCR, Background, Barcode, EMI, ZIP, or Currency.
               </p>
               <button
@@ -455,7 +455,7 @@ export function HomeHub() {
                         size="md"
                         className="transition-transform duration-150 group-hover:scale-[1.05]"
                       />
-                      <span className="text-xs text-[#5F6268] dark:text-[#95979D] text-right">
+                      <span className="text-xs text-[#5F6268] dark:text-[#c2cbd4] text-right">
                         {tool.badge}
                       </span>
                     </div>
@@ -463,12 +463,12 @@ export function HomeHub() {
                     <h3 className="mt-4 text-base font-bold text-[#18191B] dark:text-white">
                       {tool.name}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5F6268] dark:text-[#c2cbd4]">
                       {tool.tagline}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#E4E5E7] pt-3.5 text-xs font-semibold text-[#18191B] dark:border-[#2A2C30] dark:text-white">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#E4E5E7] pt-3.5 text-xs font-semibold text-[#18191B] dark:border-white/12 dark:text-white">
                     <span>Open tool</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -481,13 +481,13 @@ export function HomeHub() {
           )}
 
           {/* Mobile Expert Marketplace Banner */}
-          <div className="mt-8 rounded-2xl border border-[#E4E5E7] bg-white p-5 dark:border-[#2A2C30] dark:bg-[#141519] lg:hidden">
+          <div className="mt-8 rounded-2xl border border-[#E4E5E7] bg-white p-5 dark:border-white/13 dark:bg-white/[0.06] dark:backdrop-blur-md lg:hidden">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <h3 className="text-base font-bold text-[#18191B] dark:text-white">
                   {MARKETPLACE_CTA_LONG}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5F6268] dark:text-[#c2cbd4]">
                   Hire vetted specialists for custom design, development, or complex workflows on Reliablz Marketplace.
                 </p>
               </div>
@@ -514,12 +514,12 @@ export function HomeHub() {
           >
             Frequently Asked Questions
           </h2>
-          <p className="mt-1.5 text-sm text-[#5F6268] dark:text-[#95979D]">
+          <p className="mt-1.5 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
             Privacy, browser processing, and 15-minute local download caching at a glance.
           </p>
         </div>
 
-        <div className="mt-6 divide-y divide-[#E4E5E7] rounded-2xl border border-[#E4E5E7] bg-white dark:divide-[#2A2C30] dark:border-[#2A2C30] dark:bg-[#1A1B1E]">
+        <div className="mt-6 divide-y divide-[#E4E5E7] rounded-2xl border border-[#E4E5E7] bg-white dark:divide-white/12 dark:border-white/13 dark:bg-white/[0.06] dark:backdrop-blur-md">
           {HUB_FAQS.map((item, idx) => {
             const expanded = openFaq === idx;
             return (
@@ -532,14 +532,14 @@ export function HomeHub() {
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#5F6268] dark:text-[#95979D] transition-transform duration-150 ${
+                    className={`h-4 w-4 shrink-0 text-[#5F6268] dark:text-[#c2cbd4] transition-transform duration-150 ${
                       expanded ? 'rotate-180 text-[#18191B] dark:text-white' : ''
                     }`}
                     aria-hidden="true"
                   />
                 </button>
                 {expanded && (
-                  <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#d0d7df]">
                     {item.answer}
                   </p>
                 )}

@@ -139,7 +139,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]"
+          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#c2cbd4]"
         >
           <Link href="/" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
             Tools Hub
@@ -160,7 +160,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <div className="flex items-start gap-4">
             <ToolEmblemIcon kind={tool.kind} size="lg" />
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6268] dark:text-[#95979D]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6268] dark:text-[#c2cbd4]">
                 <span>{tool.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>Free &amp; Unlimited</span>
@@ -172,7 +172,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
               </h1>
             </div>
           </div>
-          <p className="mt-3 text-base leading-relaxed text-[#5F6268] dark:text-[#95979D]">
+          <p className="mt-3 text-base leading-relaxed text-[#5F6268] dark:text-[#d0d7df]">
             {tool.tagline}
           </p>
         </header>
@@ -285,13 +285,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
         </section>
 
         {/* Expert Marketplace Banner */}
-        <section className="no-print mt-12 rounded-2xl border border-[#E4E5E7] bg-white p-6 dark:border-[#2A2C30] dark:bg-[#141519]">
+        <section className="no-print mt-12 rounded-2xl border border-[#E4E5E7] bg-white p-6 dark:border-white/13 dark:bg-white/[0.06] dark:backdrop-blur-md">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-base font-bold text-[#18191B] dark:text-white">
                 {MARKETPLACE_CTA_LONG}
               </h2>
-              <p className="mt-1 text-sm text-[#5F6268] dark:text-[#95979D]">
+              <p className="mt-1 text-sm text-[#5F6268] dark:text-[#c2cbd4]">
                 Need bespoke editing, engineering, or hands-on support? Hire vetted freelancers on Reliablz Marketplace.
               </p>
             </div>

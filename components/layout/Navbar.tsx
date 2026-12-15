@@ -77,7 +77,7 @@ export function Navbar() {
   const isDark = theme === 'dark';
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E4E5E7] bg-white/94 backdrop-blur-xl dark:border-[#2A2C30] dark:bg-[#0E0F12]/94">
+    <header className="no-print sticky top-0 z-40 border-b border-[#E4E5E7] bg-white/94 backdrop-blur-xl dark:border-white/12 dark:bg-[#353c47]/88">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Official Reliablz circular mark + wordmark */}
         <Link
@@ -134,8 +134,8 @@ export function Navbar() {
                   }
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     isOpen || hasActiveTool
-                      ? 'bg-[#F1F2F4] text-[#18191B] dark:bg-[#1A1B1E] dark:text-white'
-                      : 'text-[#5F6268] hover:bg-[#F5F6F8] hover:text-[#18191B] dark:text-[#95979D] dark:hover:bg-[#1A1B1E]/60 dark:hover:text-white'
+                      ? 'bg-[#F1F2F4] text-[#18191B] dark:bg-white/12 dark:text-white'
+                      : 'text-[#5F6268] hover:bg-[#F5F6F8] hover:text-[#18191B] dark:text-[#d0d7df] dark:hover:bg-white/8 dark:hover:text-white'
                   }`}
                 >
                   <span>{group.title}</span>
@@ -143,7 +143,7 @@ export function Navbar() {
                     className={`h-3.5 w-3.5 transition-transform duration-150 ${
                       isOpen
                         ? 'rotate-180 text-[#18191B] dark:text-white'
-                        : 'text-[#7A7D85] dark:text-[#62646A]'
+                        : 'text-[#7A7D85] dark:text-[#9da7b3]'
                     }`}
                     aria-hidden="true"
                   />
@@ -160,28 +160,28 @@ export function Navbar() {
                     }`}
                   >
                     <div
-                      className={`rounded-2xl border border-[#E4E5E7] bg-white shadow-xl shadow-black/10 dark:border-[#2A2C30] dark:bg-[#141519] dark:shadow-2xl dark:shadow-black/70 overflow-hidden ${
+                      className={`rounded-2xl border border-[#E4E5E7] bg-white shadow-xl shadow-black/10 dark:border-white/15 dark:bg-[#2b313b]/98 dark:backdrop-blur-xl dark:shadow-2xl dark:shadow-black/45 overflow-hidden ${
                         isTwoColumn ? 'w-[560px]' : 'w-[320px]'
                       }`}
                     >
                       {/* Dropdown Header */}
-                      <div className="flex items-center justify-between border-b border-[#E4E5E7] bg-[#F7F7F7] px-4 py-3 dark:border-[#2A2C30] dark:bg-[#1A1B1E]/60">
+                      <div className="flex items-center justify-between border-b border-[#E4E5E7] bg-[#F7F7F7] px-4 py-3 dark:border-white/12 dark:bg-white/[0.04]">
                         <div className="flex items-center gap-2">
                           <CategoryThinIcon
                             category={group.id}
-                            className="h-4 w-4 text-[#5F6268] dark:text-[#95979D]"
+                            className="h-4 w-4 text-[#5F6268] dark:text-[#c2cbd4]"
                           />
                           <span className="text-xs font-semibold text-[#18191B] dark:text-white">
                             {group.title}
                           </span>
-                          <span className="text-xs text-[#7A7D85] dark:text-[#62646A] tabular-nums">
+                          <span className="text-xs text-[#7A7D85] dark:text-[#9da7b3] tabular-nums">
                             · {group.tools.length} tools
                           </span>
                         </div>
                         <Link
                           href={`/#${group.slug}`}
                           onClick={() => setOpenDropdown(null)}
-                          className="text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#95979D] dark:hover:text-white transition-colors"
+                          className="text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white transition-colors"
                         >
                           View all
                         </Link>
@@ -203,8 +203,8 @@ export function Navbar() {
                               onClick={() => setOpenDropdown(null)}
                               className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors ${
                                 isCurrent
-                                  ? 'bg-[#F1F2F4] text-[#18191B] dark:bg-[#222429] dark:text-white'
-                                  : 'hover:bg-[#F5F6F8] dark:hover:bg-[#1E2025]'
+                                  ? 'bg-[#F1F2F4] text-[#18191B] dark:bg-white/12 dark:text-white'
+                                  : 'hover:bg-[#F5F6F8] dark:hover:bg-white/[0.08]'
                               }`}
                             >
                               <ToolEmblemIcon
@@ -216,7 +216,7 @@ export function Navbar() {
                                 <p className="truncate text-xs font-semibold text-[#18191B] dark:text-white">
                                   {tool.shortTitle}
                                 </p>
-                                <p className="truncate text-[11px] text-[#5F6268] dark:text-[#95979D]">
+                                <p className="truncate text-[11px] text-[#5F6268] dark:text-[#c2cbd4]">
                                   {tool.badge}
                                 </p>
                               </div>
@@ -226,8 +226,8 @@ export function Navbar() {
                       </div>
 
                       {/* Dropdown Expert CTA Footer */}
-                      <div className="flex items-center justify-between border-t border-[#E4E5E7] bg-[#F7F7F7] px-4 py-2.5 dark:border-[#2A2C30] dark:bg-[#0E0F12]/90">
-                        <span className="text-[11px] text-[#5F6268] dark:text-[#95979D]">
+                      <div className="flex items-center justify-between border-t border-[#E4E5E7] bg-[#F7F7F7] px-4 py-2.5 dark:border-white/12 dark:bg-black/20">
+                        <span className="text-[11px] text-[#5F6268] dark:text-[#c2cbd4]">
                           {MARKETPLACE_CTA_LONG}
                         </span>
                         <a
@@ -255,7 +255,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] transition-colors hover:bg-[#EFEFF2] dark:border-[#2A2C30] dark:bg-[#1A1B1E] dark:text-white dark:hover:bg-[#222429] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] transition-colors hover:bg-[#EFEFF2] dark:border-white/16 dark:bg-white/[0.08] dark:text-white dark:hover:bg-white/15 cursor-pointer"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -283,7 +283,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] dark:border-[#2A2C30] dark:bg-[#1A1B1E] dark:text-white cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] dark:border-white/16 dark:bg-white/[0.08] dark:text-white cursor-pointer"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -305,7 +305,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] dark:border-[#2A2C30] dark:bg-[#1A1B1E] dark:text-white cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E5E7] bg-[#F7F7F7] text-[#18191B] dark:border-white/16 dark:bg-white/[0.08] dark:text-white cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -319,7 +319,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="max-h-[82vh] overflow-y-auto border-t border-[#E4E5E7] bg-[#F7F7F7] px-4 py-4 dark:border-[#2A2C30] dark:bg-[#141519] lg:hidden"
+          className="max-h-[82vh] overflow-y-auto border-t border-[#E4E5E7] bg-[#F7F7F7] px-4 py-4 dark:border-white/12 dark:bg-[#2f3641] lg:hidden"
         >
           <div className="space-y-2">
             {CATEGORY_TOOL_GROUPS.map((group) => {
@@ -327,7 +327,7 @@ export function Navbar() {
               return (
                 <div
                   key={group.id}
-                  className="rounded-xl border border-[#E4E5E7] bg-white dark:border-[#2A2C30] dark:bg-[#1A1B1E]/70 overflow-hidden"
+                  className="rounded-xl border border-[#E4E5E7] bg-white dark:border-white/13 dark:bg-white/[0.06] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -342,15 +342,15 @@ export function Navbar() {
                     <span className="flex items-center gap-2.5">
                       <CategoryThinIcon
                         category={group.id}
-                        className="h-4 w-4 text-[#5F6268] dark:text-[#95979D]"
+                        className="h-4 w-4 text-[#5F6268] dark:text-[#c2cbd4]"
                       />
                       <span>{group.title}</span>
-                      <span className="text-xs font-normal text-[#7A7D85] dark:text-[#62646A] tabular-nums">
+                      <span className="text-xs font-normal text-[#7A7D85] dark:text-[#9da7b3] tabular-nums">
                         ({group.tools.length})
                       </span>
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-[#5F6268] dark:text-[#95979D] transition-transform duration-150 ${
+                      className={`h-4 w-4 text-[#5F6268] dark:text-[#c2cbd4] transition-transform duration-150 ${
                         expanded ? 'rotate-180 text-[#18191B] dark:text-white' : ''
                       }`}
                       aria-hidden="true"
@@ -358,13 +358,13 @@ export function Navbar() {
                   </button>
 
                   {expanded && (
-                    <div className="grid grid-cols-1 gap-1 border-t border-[#E4E5E7] bg-[#F9F9FB] p-2 dark:border-[#2A2C30] dark:bg-[#0E0F12]/60 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-1 border-t border-[#E4E5E7] bg-[#F9F9FB] p-2 dark:border-white/12 dark:bg-black/20 sm:grid-cols-2">
                       {group.tools.map((tool) => (
                         <Link
                           key={tool.slug}
                           href={`/tools/${tool.slug}`}
                           onClick={() => setMobileOpen(false)}
-                          className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs text-[#2E3035] hover:bg-[#EFEFF2] hover:text-[#18191B] dark:text-[#E4E5E7] dark:hover:bg-[#1A1B1E] dark:hover:text-white"
+                          className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs text-[#2E3035] hover:bg-[#EFEFF2] hover:text-[#18191B] dark:text-[#e1e4e6] dark:hover:bg-white/10 dark:hover:text-white"
                         >
                           <ToolEmblemIcon kind={tool.kind} size="sm" />
                           <span className="truncate font-medium">
@@ -379,11 +379,11 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="mt-4 rounded-xl border border-[#E4E5E7] bg-white p-4 dark:border-[#2A2C30] dark:bg-[#0E0F12]">
+          <div className="mt-4 rounded-xl border border-[#E4E5E7] bg-white p-4 dark:border-white/13 dark:bg-white/[0.06]">
             <p className="text-xs font-semibold text-[#18191B] dark:text-white">
               {MARKETPLACE_CTA_LONG}
             </p>
-            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#c2cbd4]">
               Hire vetted freelancers for custom design, development, or complex workflows.
             </p>
             <a

@@ -448,7 +448,7 @@ export function ToolEmblemIcon({
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center border border-[#E4E5E7] bg-[#F5F5F8] dark:border-[#2A2C30] dark:bg-[#141519] overflow-hidden ${dims.box} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center border border-[#E4E5E7] bg-[#F5F5F8] dark:border-white/15 dark:bg-[#2b313b]/80 overflow-hidden ${dims.box} ${className}`}
       aria-hidden="true"
     >
       {/* Subtle layered architectural background sheen inside icon tile */}

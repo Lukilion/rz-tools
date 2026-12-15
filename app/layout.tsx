@@ -42,7 +42,7 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#F7F7F7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0E0F12' },
+    { media: '(prefers-color-scheme: dark)', color: '#48505d' },
   ],
   width: 'device-width',
   initialScale: 1,
