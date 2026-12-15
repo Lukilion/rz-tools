@@ -313,7 +313,7 @@ export function ResizeImageTool() {
                 onClick={() =>
                   downloadFilesAsZip(
                     results.map((r) => ({ filename: r.filename, blob: r.blob })),
-                    'reliablzz-resized-images.zip'
+                    'reliablz-resized-images.zip'
                   )
                 }
                 className="btn-secondary"

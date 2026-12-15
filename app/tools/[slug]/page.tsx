@@ -26,7 +26,7 @@ export async function generateMetadata({
   const tool = getToolBySlug(slug);
   if (!tool) {
     return {
-      title: 'Tool Not Found | Reliablzz Tools',
+      title: 'Tool Not Found | Reliablz Tools',
     };
   }
 
@@ -78,7 +78,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Reliablzz',
+      name: 'Reliablz',
       url: 'https://reliablzz.com',
     },
   };
@@ -103,7 +103,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Reliablzz Tools',
+        name: 'Reliablz Tools',
         item: SITE_URL,
       },
       {

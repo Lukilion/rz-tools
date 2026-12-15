@@ -84,7 +84,10 @@ export function SvgConverterTool() {
       const out: SvgResult[] = [];
 
       for (const file of files) {
-        const text = await file.text();
+        const rawText = await file.text();
+        const text = rawText.includes('xmlns=')
+          ? rawText
+          : rawText.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
         const dims = parseSvgDimensions(text);
         const safeBlob = new Blob([text], { type: 'image/svg+xml;charset=utf-8' });
         const img = await loadImageFromBlob(safeBlob);
@@ -264,7 +267,7 @@ export function SvgConverterTool() {
                 onClick={() =>
                   downloadFilesAsZip(
                     results.map((r) => ({ filename: r.filename, blob: r.blob })),
-                    `reliablzz-svg-${scale}x.zip`
+                    `reliablz-svg-${scale}x.zip`
                   )
                 }
                 className="btn-secondary"

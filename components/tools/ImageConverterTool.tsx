@@ -286,7 +286,7 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
                 onClick={() =>
                   downloadFilesAsZip(
                     results.map((r) => ({ filename: r.outputName, blob: r.blob })),
-                    `reliablzz-${mode}-batch.zip`
+                    `reliablz-${mode}-batch.zip`
                   )
                 }
                 className="btn-secondary"

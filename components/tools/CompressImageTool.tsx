@@ -233,7 +233,7 @@ export function CompressImageTool() {
                 onClick={() =>
                   downloadFilesAsZip(
                     results.map((r) => ({ filename: r.filename, blob: r.blob })),
-                    'reliablzz-compressed-images.zip'
+                    'reliablz-compressed-images.zip'
                   )
                 }
                 className="btn-secondary"

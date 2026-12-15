@@ -387,7 +387,7 @@ export function GifConverterTool() {
                 onClick={() =>
                   downloadFilesAsZip(
                     results.map((r) => ({ filename: r.filename, blob: r.blob })),
-                    'reliablzz-gif-batch.zip'
+                    'reliablz-gif-batch.zip'
                   )
                 }
                 className="btn-secondary"

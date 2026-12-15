@@ -88,9 +88,9 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'jpg-to-png',
     badge: 'Lossless PNG',
     tagline: 'Convert JPEG photos into crisp lossless PNG images locally in your browser.',
-    seoTitle: 'JPG to PNG Converter Online — Private & Free | Reliablzz',
+    seoTitle: 'JPG to PNG Converter Online — Private & Free | Reliablz',
     seoDescription:
-      'Convert JPG images to lossless PNG instantly in your browser. Zero uploads, full privacy, and batch ZIP export for Pro users.',
+      'Convert JPG images to lossless PNG instantly in your browser. Zero uploads, full privacy, and batch ZIP export.',
     keywords: ['jpg to png', 'jpeg to png converter', 'browser image converter', 'lossless png'],
     steps: [
       'Drop one JPG/JPEG file (or up to 20 files with Pro) into the upload zone.',
@@ -111,7 +111,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Can I convert multiple JPG files at once?',
         answer:
-          'Free accounts include 3 single-file sessions per day (up to 5 MB). Reliablzz Tools Pro unlocks unlimited batch conversions of up to 20 files (100 MB each) exported as a ZIP.',
+          'Yes. You can convert up to 20 JPG files at once (up to 100 MB each) and download them together as a ZIP archive—completely free with zero daily limits.',
       },
     ],
   },
@@ -124,7 +124,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'png-to-jpg',
     badge: 'Custom Matte',
     tagline: 'Turn heavy PNGs into lightweight JPGs with adjustable quality and custom background fill.',
-    seoTitle: 'PNG to JPG Converter — Fast & Private | Reliablzz Tools',
+    seoTitle: 'PNG to JPG Converter — Fast & Private | Reliablz Tools',
     seoDescription:
       'Convert PNG to compact JPG in seconds directly inside your browser. Choose background matte color and JPEG quality with zero server uploads.',
     keywords: ['png to jpg', 'png to jpeg', 'reduce png size', 'transparent png background fill'],
@@ -137,7 +137,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'What happens to transparent areas in my PNG?',
         answer:
-          'Because JPG does not support transparency, Reliablzz Tools lets you select any custom matte color (defaulting to crisp white) to fill transparent regions cleanly.',
+          'Because JPG does not support transparency, Reliablz Tools lets you select any custom matte color (defaulting to crisp white) to fill transparent regions cleanly.',
       },
       {
         question: 'What JPEG quality setting should I pick?',
@@ -147,7 +147,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Is there a file size limit?',
         answer:
-          'Free users can convert files up to 5 MB (3 sessions/day). Pro removes daily limits and increases the maximum file size to 100 MB.',
+          'Reliablz Tools supports files up to 100 MB each and up to 20 files per batch with zero daily limits.',
       },
     ],
   },
@@ -160,7 +160,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'webp-converter',
     badge: 'PNG / JPG / WebP',
     tagline: 'Convert PNG, JPG, and WebP images seamlessly in any direction with quality control.',
-    seoTitle: 'WebP Converter — PNG, JPG & WebP Online | Reliablzz',
+    seoTitle: 'WebP Converter — PNG, JPG & WebP Online | Reliablz',
     seoDescription:
       'Convert images to WebP for faster websites or convert WebP back to PNG and JPG right in your browser. Private, instant, and no uploads.',
     keywords: ['webp converter', 'webp to png', 'webp to jpg', 'jpg to webp', 'png to webp'],
@@ -196,13 +196,13 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'gif-converter',
     badge: 'GIF ↔ PNG/JPG',
     tagline: 'Encode PNG, JPG, or WebP into GIF—or extract crisp PNG/JPG/WebP frames from GIFs.',
-    seoTitle: 'GIF Converter — PNG, JPG & WebP to GIF | Reliablzz Tools',
+    seoTitle: 'GIF Converter — PNG, JPG & WebP to GIF | Reliablz Tools',
     seoDescription:
       'Convert PNG, JPG, and WebP images to GIF or turn GIF files into PNG, JPG, or WebP completely in-browser with zero file uploads.',
     keywords: ['gif converter', 'png to gif', 'jpg to gif', 'gif to png', 'gif to jpg'],
     steps: [
       'Select your conversion mode: Image to GIF or GIF to PNG/JPG/WebP.',
-      'Drop your file (or multiple images in Pro mode to build an animated GIF sequence).',
+      'Drop your file (or multiple images to build an animated GIF sequence).',
       'Customize frame delay or output format, convert, and download locally.',
     ],
     faqs: [
@@ -214,7 +214,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Can I combine multiple images into an animated GIF?',
         answer:
-          'Yes—Pro members can drop up to 20 images at once, set the frame delay in milliseconds, and export a smooth animated GIF.',
+          'Yes—you can drop up to 20 images at once, set the frame delay in milliseconds, and export a smooth animated GIF.',
       },
       {
         question: 'Do my GIF files stay private?',
@@ -232,7 +232,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'svg-converter',
     badge: '1× – 4× Retina',
     tagline: 'Rasterize vector SVG artwork into crisp 1×, 2×, 3×, or 4× PNG, JPG, or WebP assets.',
-    seoTitle: 'SVG Converter — SVG to PNG, JPG & WebP (1x–4x) | Reliablzz',
+    seoTitle: 'SVG Converter — SVG to PNG, JPG & WebP (1x–4x) | Reliablz',
     seoDescription:
       'Convert SVG vector files to high-resolution PNG, JPG, or WebP at 1x to 4x retina scale directly in your browser. 100% private.',
     keywords: ['svg to png', 'svg converter', 'svg to jpg', 'svg to webp', 'retina svg export'],
@@ -270,12 +270,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'image-to-pdf',
     badge: 'A4 / Letter / Fit',
     tagline: 'Package JPG, PNG, or WebP visuals into clean, print-ready PDF documents in-browser.',
-    seoTitle: 'Image to PDF Converter — Private Browser Tool | Reliablzz',
+    seoTitle: 'Image to PDF Converter — Private Browser Tool | Reliablz',
     seoDescription:
       'Convert JPG, PNG, and WebP images into a clean PDF document in your browser. Choose A4, Letter, or Fit-to-Image sizing with zero uploads.',
     keywords: ['image to pdf', 'jpg to pdf', 'png to pdf', 'convert photos to pdf'],
     steps: [
-      'Drop your image (or up to 20 images in Pro to create a multi-page PDF).',
+      'Drop your image (or up to 20 images to create a multi-page PDF).',
       'Select page format (A4, US Letter, or Fit to Image), orientation, and margin.',
       'Generate and download your print-ready PDF locally.',
     ],
@@ -293,7 +293,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Can I combine multiple scans into a single PDF?',
         answer:
-          'Yes—with Pro you can drop up to 20 images, reorder pages, and export one consolidated PDF file.',
+          'Yes—you can drop up to 20 images, reorder pages, and export one consolidated PDF file.',
       },
     ],
   },
@@ -306,7 +306,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'pdf-to-image',
     badge: 'High-DPI PNG/JPG',
     tagline: 'Render every page of a PDF document into sharp PNG or JPG images completely locally.',
-    seoTitle: 'PDF to Image Converter — PDF to PNG & JPG | Reliablzz',
+    seoTitle: 'PDF to Image Converter — PDF to PNG & JPG | Reliablz',
     seoDescription:
       'Convert PDF pages to sharp PNG or JPG images inside your browser using a self-hosted PDF engine. Download individual pages or a ZIP bundle.',
     keywords: ['pdf to image', 'pdf to png', 'pdf to jpg', 'export pdf pages'],
@@ -342,12 +342,12 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'merge-pdf',
     badge: 'Reorder Pages',
     tagline: 'Combine multiple PDF contracts, briefs, or invoices into one ordered file privately.',
-    seoTitle: 'Merge PDF Online — Private Client-Side Combiner | Reliablzz',
+    seoTitle: 'Merge PDF Online — Private Client-Side Combiner | Reliablz',
     seoDescription:
       'Combine and reorder multiple PDF files into a single document directly in your browser. Zero uploads, instant download.',
     keywords: ['merge pdf', 'combine pdf files', 'join pdf online', 'private pdf merger'],
     steps: [
-      'Add two PDF files on Free (or up to 20 PDFs on Pro).',
+      'Add two or more PDF files (up to 20 PDFs per merge).',
       'Use the up/down controls to arrange documents in your preferred sequence.',
       'Click Merge PDFs to assemble and download the unified file immediately.',
     ],
@@ -360,7 +360,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'How many PDFs can I merge?',
         answer:
-          'Free users can merge 2 PDFs per session (up to 5 MB each, 3 sessions/day). Pro unlocks up to 20 PDFs per merge up to 100 MB each.',
+          'You can merge up to 20 PDFs per session (up to 100 MB each) completely free with no daily limits.',
       },
       {
         question: 'Can I merge password-protected PDFs?',
@@ -378,7 +378,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'split-pdf',
     badge: 'Ranges or All',
     tagline: 'Extract specific page ranges or burst every page into individual PDFs inside a ZIP.',
-    seoTitle: 'Split PDF Online — Extract Pages Privately | Reliablzz',
+    seoTitle: 'Split PDF Online — Extract Pages Privately | Reliablz',
     seoDescription:
       'Extract exact page ranges or split every page of a PDF into separate documents locally in your browser. Zero server uploads.',
     keywords: ['split pdf', 'extract pdf pages', 'pdf page splitter', 'separate pdf pages'],
@@ -414,7 +414,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'compress-pdf',
     badge: 'Smart Optimize',
     tagline: 'Strip redundant metadata and optimize PDF structure—or downscale heavy scanned pages.',
-    seoTitle: 'Compress PDF Online — Reduce Size Privately | Reliablzz',
+    seoTitle: 'Compress PDF Online — Reduce Size Privately | Reliablz',
     seoDescription:
       'Reduce PDF file size right in your browser with structural object-stream optimization or optional raster compression. No uploads.',
     keywords: ['compress pdf', 'reduce pdf size', 'shrink pdf', 'optimize pdf in browser'],
@@ -452,7 +452,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'compress-image',
     badge: 'Live Savings',
     tagline: 'Shrink JPG, WebP, and PNG image weights with live quality tuning and savings metrics.',
-    seoTitle: 'Compress Image Online — JPG, WebP & PNG | Reliablzz Tools',
+    seoTitle: 'Compress Image Online — JPG, WebP & PNG | Reliablz Tools',
     seoDescription:
       'Compress JPG, PNG, and WebP images right in your browser with instant before/after file size savings. Zero uploads, private by default.',
     keywords: ['compress image', 'image optimizer', 'reduce image file size', 'shrink jpg'],
@@ -470,7 +470,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Can I compress multiple portfolio images at once?',
         answer:
-          'Yes. Upgrade to Pro to compress up to 20 images per batch and download them together in one ZIP file.',
+          'Yes. You can compress up to 20 images per batch and download them together in one ZIP file.',
       },
       {
         question: 'Does compression strip EXIF location data?',
@@ -488,7 +488,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'resize-image',
     badge: 'Aspect Lock',
     tagline: 'Scale images to exact pixel dimensions, percentages, or social media presets locally.',
-    seoTitle: 'Resize Image Online — Exact Pixels & Presets | Reliablzz',
+    seoTitle: 'Resize Image Online — Exact Pixels & Presets | Reliablz',
     seoDescription:
       'Resize PNG, JPG, and WebP images by exact pixels, percentage, or social presets directly in your browser with aspect-ratio locking.',
     keywords: ['resize image', 'image resizer', 'change image dimensions', 'pixel resizer'],
@@ -524,7 +524,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'favicon-generator',
     badge: '16–512px ZIP',
     tagline: 'Generate 16, 32, 180, 192, and 512px PNG icons, manifest, and HTML tags in one ZIP.',
-    seoTitle: 'Favicon Generator — 16/32/180/512 PNG + ZIP | Reliablzz',
+    seoTitle: 'Favicon Generator — 16/32/180/512 PNG + ZIP | Reliablz',
     seoDescription:
       'Generate a complete website favicon package (16px, 32px, 180px Apple Touch, 512px PWA) plus site.webmanifest and HTML code in your browser.',
     keywords: ['favicon generator', 'apple touch icon', 'png favicon zip', 'website icon maker'],
@@ -562,7 +562,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'invoice-generator',
     badge: 'Always Free',
     tagline: 'Craft neoclassical print-ready PDF invoices with logo, tax, discounts, and multi-currency.',
-    seoTitle: 'Free Invoice Generator — Print to PDF | Reliablzz Tools',
+    seoTitle: 'Free Invoice Generator — Print to PDF | Reliablz Tools',
     seoDescription:
       'Create polished freelance and agency invoices with custom logo, line items, tax, discounts, and instant print-to-PDF export. 100% free.',
     keywords: ['invoice generator', 'free freelance invoice', 'pdf invoice maker', 'print invoice'],
@@ -575,7 +575,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
       {
         question: 'Is the Invoice Generator completely free with no watermarks?',
         answer:
-          'Yes. Invoice Generator is an always-free Reliablzz utility with unlimited exports and zero watermarks.',
+          'Yes. Invoice Generator is an always-free Reliablz utility with unlimited exports and zero watermarks.',
       },
       {
         question: 'Is my client or billing data stored anywhere?',
@@ -598,7 +598,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'currency-converter',
     badge: 'Always Free',
     tagline: 'Convert global currencies with live exchange rates and resilient offline fallback tables.',
-    seoTitle: 'Currency Converter — Live Exchange Rates | Reliablzz',
+    seoTitle: 'Currency Converter — Live Exchange Rates | Reliablz',
     seoDescription:
       'Convert USD, EUR, GBP, AED, PKR, INR, and 25+ global currencies using live exchange rates with instant offline fallback.',
     keywords: ['currency converter', 'exchange rate calculator', 'usd to eur', 'freelance currency'],
@@ -634,7 +634,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'unit-converter',
     badge: 'Always Free',
     tagline: 'Convert length, weight, temperature, speed, area, and digital storage instantaneously.',
-    seoTitle: 'Unit Converter — Length, Weight, Temp & Storage | Reliablzz',
+    seoTitle: 'Unit Converter — Length, Weight, Temp & Storage | Reliablz',
     seoDescription:
       'Fast, accurate online unit converter for length, weight, temperature, speed, area, and digital storage. Free and works offline.',
     keywords: ['unit converter', 'length converter', 'temperature converter', 'storage converter'],
@@ -670,7 +670,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'pixels-to-cm',
     badge: 'Always Free',
     tagline: 'Translate PX ↔ CM, MM, IN, PT, and REM accurately across 72, 96, 150, and 300 DPI.',
-    seoTitle: 'Pixels to CM Converter — PX to MM, IN, PT & REM | Reliablzz',
+    seoTitle: 'Pixels to CM Converter — PX to MM, IN, PT & REM | Reliablz',
     seoDescription:
       'Convert pixels to centimeters, millimeters, inches, points, and CSS REM at 72, 96, 150, or 300 DPI. Built for designers and print prep.',
     keywords: ['pixels to cm', 'px to cm', 'px to inches', 'dpi converter', 'px to rem'],
@@ -706,7 +706,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'calculator',
     badge: 'Always Free',
     tagline: 'Switch seamlessly between Standard, Scientific, and Freelance Percentage/Margin modes.',
-    seoTitle: 'Online Calculator — Standard, Scientific & Margin | Reliablzz',
+    seoTitle: 'Online Calculator — Standard, Scientific & Margin | Reliablz',
     seoDescription:
       'Free online calculator with Standard, Scientific (trig, logs, powers), and Percentage/Profit Margin calculators built for freelancers.',
     keywords: ['online calculator', 'scientific calculator', 'margin calculator', 'percentage calculator'],
@@ -742,7 +742,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'qr-code-generator',
     badge: 'Always Free',
     tagline: 'Design scannable custom-colored QR codes with crisp vector SVG and high-res PNG export.',
-    seoTitle: 'Free QR Code Generator — Custom Colors, SVG & PNG | Reliablzz',
+    seoTitle: 'Free QR Code Generator — Custom Colors, SVG & PNG | Reliablz',
     seoDescription:
       'Generate custom-colored QR codes for URLs, Wi-Fi, email, or business cards. Download lossless SVG and high-resolution PNG for free.',
     keywords: ['qr code generator', 'svg qr code', 'png qr code', 'custom color qr maker'],
@@ -753,7 +753,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'Do Reliablzz QR codes ever expire?',
+        question: 'Do Reliablz QR codes ever expire?',
         answer:
           'Never. Every QR code is statically encoded directly from your text or URL—there are no tracking redirects or subscription expiry timers.',
       },
@@ -778,7 +778,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'color-contrast-converter',
     badge: 'Always Free',
     tagline: 'Convert HEX/RGB/HSL/CMYK, verify WCAG AA/AAA contrast ratios, and build CSS gradients.',
-    seoTitle: 'Color Converter, WCAG Contrast & CSS Gradient | Reliablzz',
+    seoTitle: 'Color Converter, WCAG Contrast & CSS Gradient | Reliablz',
     seoDescription:
       'Convert HEX, RGB, HSL, and CMYK colors, check WCAG 2.1 AA/AAA text contrast ratios, and generate production CSS gradients in one free tool.',
     keywords: ['color converter', 'wcag contrast checker', 'hex to rgb hsl cmyk', 'css gradient generator'],
@@ -814,7 +814,7 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     kind: 'dev-seo-utilities',
     badge: 'Always Free',
     tagline: 'Word counter, JSON formatter/validator, Web Crypto password generator, and Google SERP preview.',
-    seoTitle: 'Dev & SEO Utilities — JSON, SERP, Passwords & Words | Reliablzz',
+    seoTitle: 'Dev & SEO Utilities — JSON, SERP, Passwords & Words | Reliablz',
     seoDescription:
       'All-in-one free utility suite: word counter, JSON formatter, Web Crypto password generator, and live Google SERP snippet preview.',
     keywords: ['word counter', 'json formatter', 'password generator', 'google serp preview', 'seo tools'],

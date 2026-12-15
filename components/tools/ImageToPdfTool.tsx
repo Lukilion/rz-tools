@@ -64,14 +64,18 @@ export function ImageToPdfTool() {
 
       for (const file of files) {
         let embeddedImage;
-        if (file.type === 'image/jpeg') {
-          const bytes = new Uint8Array(await file.arrayBuffer());
-          embeddedImage = await pdfDoc.embedJpg(bytes);
-        } else if (file.type === 'image/png') {
-          const bytes = new Uint8Array(await file.arrayBuffer());
-          embeddedImage = await pdfDoc.embedPng(bytes);
-        } else {
-          // Transcode WebP / other image formats to PNG via Canvas
+        try {
+          if (file.type === 'image/jpeg') {
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            embeddedImage = await pdfDoc.embedJpg(bytes);
+          } else if (file.type === 'image/png') {
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            embeddedImage = await pdfDoc.embedPng(bytes);
+          } else {
+            throw new Error('Use canvas transcode');
+          }
+        } catch {
+          // Transcode WebP, mislabeled, or progressive/non-standard images to PNG via Canvas
           const img = await loadImageFromBlob(file);
           const canvas = document.createElement('canvas');
           canvas.width = img.naturalWidth;
@@ -117,7 +121,7 @@ export function ImageToPdfTool() {
       const filename =
         files.length === 1
           ? `${stripExtension(files[0].name)}.pdf`
-          : 'reliablzz-images.pdf';
+          : 'reliablz-images.pdf';
 
       setOutputBlob({ blob, filename, pages: files.length });
       void saveCachedFiles(
