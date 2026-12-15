@@ -1,15 +1,24 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
 import {
   TOOLS_CATALOG,
   getRelatedTools,
   getToolBySlug,
+  slugifyCategory,
 } from '@/data/toolsCatalog';
 import { ToolRenderer } from '@/components/tools/ToolRenderer';
+import { ToolEmblemIcon } from '@/components/icons/ToolIcons';
 import { JsonLd } from '@/components/JsonLd';
-import { BRAND_NAME, SITE_URL, buildCanonical } from '@/lib/siteConfig';
+import {
+  BRAND_NAME,
+  MARKETPLACE_CTA_LONG,
+  MARKETPLACE_CTA_SHORT,
+  MARKETPLACE_URL,
+  SITE_URL,
+  buildCanonical,
+} from '@/lib/siteConfig';
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>;
@@ -61,6 +70,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   }
 
   const canonical = buildCanonical(`/tools/${tool.slug}`);
+  const categorySlug = slugifyCategory(tool.category);
   const related = getRelatedTools(tool, 4);
 
   const softwareSchema = {
@@ -79,7 +89,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     publisher: {
       '@type': 'Organization',
       name: 'Reliablz',
-      url: 'https://reliablzz.com',
+      url: MARKETPLACE_URL,
     },
   };
 
@@ -110,7 +120,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         '@type': 'ListItem',
         position: 2,
         name: tool.category,
-        item: `${SITE_URL}/#${tool.category.toLowerCase().replace(/\s+/g, '-')}`,
+        item: `${SITE_URL}/#${categorySlug}`,
       },
       {
         '@type': 'ListItem',
@@ -136,7 +146,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <Link
-            href={`/#${tool.category.toLowerCase().replace(/\s+/g, '-')}`}
+            href={`/#${categorySlug}`}
             className="hover:text-white transition-colors"
           >
             {tool.category}
@@ -147,16 +157,21 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
         {/* Tool Header */}
         <header className="no-print mt-5 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#95979D]">
-            <span>{tool.category}</span>
-            <span aria-hidden="true">·</span>
-            <span>Free &amp; Unlimited</span>
-            <span aria-hidden="true">·</span>
-            <span>Zero Server Uploads</span>
+          <div className="flex items-start gap-4">
+            <ToolEmblemIcon kind={tool.kind} size="lg" />
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#95979D]">
+                <span>{tool.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>Free &amp; Unlimited</span>
+                <span aria-hidden="true">·</span>
+                <span>Zero Server Uploads</span>
+              </div>
+              <h1 className="mt-1.5 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {tool.name}
+              </h1>
+            </div>
           </div>
-          <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {tool.name}
-          </h1>
           <p className="mt-3 text-base leading-relaxed text-[#95979D]">
             {tool.tagline}
           </p>
@@ -187,10 +202,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 key={step}
                 className="glass-card p-5"
               >
-                <span className="font-editorial text-2xl font-semibold text-white/90 tabular-nums">
+                <span className="font-mono text-xl font-bold text-white/90 tabular-nums">
                   0{idx + 1}.
                 </span>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#e1e4e6]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#E4E5E7]">
                   {step}
                 </p>
               </li>
@@ -215,7 +230,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 <summary className="cursor-pointer list-none font-medium text-white">
                   {faq.question}
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[#e1e4e6]">
+                <p className="mt-3 text-sm leading-relaxed text-[#E4E5E7]">
                   {faq.answer}
                 </p>
               </details>
@@ -237,9 +252,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
             </h2>
             <Link
               href="/"
-              className="text-xs font-medium text-[#e1e4e6] hover:text-white hover:underline underline-offset-4"
+              className="text-xs font-medium text-[#E4E5E7] hover:text-white hover:underline underline-offset-4"
             >
-              Browse all 21 tools
+              Browse all {TOOLS_CATALOG.length} tools
             </Link>
           </div>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -249,20 +264,46 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 href={`/tools/${item.slug}`}
                 className="glass-card glass-card-hover group flex items-center justify-between gap-4 p-4"
               >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">
-                    {item.name}
-                  </p>
-                  <p className="mt-1 truncate text-xs text-[#9da7b3]">
-                    {item.tagline}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <ToolEmblemIcon kind={item.kind} size="sm" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-white">
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-[#95979D]">
+                      {item.tagline}
+                    </p>
+                  </div>
                 </div>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#9da7b3] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                  className="h-4 w-4 shrink-0 text-[#95979D] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
                   aria-hidden="true"
                 />
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* Expert Marketplace Banner */}
+        <section className="no-print mt-12 rounded-2xl border border-[#2A2C30] bg-[#141519] p-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-base font-bold text-white">
+                {MARKETPLACE_CTA_LONG}
+              </h2>
+              <p className="mt-1 text-sm text-[#95979D]">
+                Need bespoke editing, engineering, or hands-on support? Hire vetted freelancers on Reliablz Marketplace.
+              </p>
+            </div>
+            <a
+              href={MARKETPLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary shrink-0 !px-5 !py-2.5 !text-xs"
+            >
+              {MARKETPLACE_CTA_SHORT}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </section>
       </div>

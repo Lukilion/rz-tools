@@ -32,11 +32,11 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="font-medium text-white underline underline-offset-4"
           >
-            Reliablz freelance marketplace
+            Reliablz Expert Marketplace
           </a>
           . Built for independent designers, engineers, writers, and agency founders,
-          it brings 21 daily file converters, PDF instruments, and business utilities
-          together in one fast, distraction-free workspace.
+          it brings 43 daily file converters, PDF instruments, OCR engines, and business
+          utilities together in one fast, distraction-free workspace.
         </p>
         <p>
           Most online file converters upload sensitive client contracts, mockups, and
@@ -47,7 +47,7 @@ export default function AboutPage() {
           even after refreshing.
         </p>
         <p>
-          All 21 tools are currently open for unrestricted use with zero sign-up barriers,
+          All 43 tools are currently open for unrestricted use with zero sign-up barriers,
           styled with the official{' '}
           <a
             href={BRAND_HUB_URL}
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
         <div className="flex flex-wrap gap-3 pt-2">
           <Link href="/" className="btn-primary">
-            Explore All 21 Tools
+            Explore All 43 Tools
           </Link>
           <a
             href={MARKETPLACE_URL}
@@ -70,7 +70,7 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="btn-secondary"
           >
-            Visit Reliablz Marketplace
+            Got a Complicated Task? Hire an Expert
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

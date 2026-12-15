@@ -1,154 +1,146 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Calculator,
+  ArrowUpRight,
   ChevronDown,
   Clock,
-  Code2,
-  Coins,
-  Crop,
-  FileImage,
-  FileMinus,
-  FilePlus2,
-  FileText,
-  Film,
-  Image as ImageIcon,
-  Layers,
-  Minimize2,
-  Palette,
-  QrCode,
-  Receipt,
-  Ruler,
-  Scale,
-  Scissors,
   Search,
   Shield,
-  Sparkles,
   X,
 } from 'lucide-react';
 import {
   HUB_FAQS,
   TOOL_CATEGORIES,
   TOOLS_CATALOG,
+  slugifyCategory,
   type ToolCategory,
-  type ToolKind,
 } from '@/data/toolsCatalog';
-import { BRAND_LOGO_SRC, BRAND_TAGLINE } from '@/lib/siteConfig';
+import { CategoryThinIcon, ToolEmblemIcon } from '@/components/icons/ToolIcons';
+import {
+  BRAND_LOGO_SRC,
+  BRAND_TAGLINE,
+  MARKETPLACE_CTA_LONG,
+  MARKETPLACE_CTA_SHORT,
+  MARKETPLACE_URL,
+} from '@/lib/siteConfig';
 
-function ToolIcon({ kind }: { kind: ToolKind }) {
-  const cls = 'h-5 w-5 text-white';
-  switch (kind) {
-    case 'jpg-to-png':
-    case 'png-to-jpg':
-    case 'webp-converter':
-      return <ImageIcon className={cls} aria-hidden="true" />;
-    case 'gif-converter':
-      return <Film className={cls} aria-hidden="true" />;
-    case 'svg-converter':
-      return <Layers className={cls} aria-hidden="true" />;
-    case 'image-to-pdf':
-    case 'pdf-to-image':
-      return <FileImage className={cls} aria-hidden="true" />;
-    case 'merge-pdf':
-      return <FilePlus2 className={cls} aria-hidden="true" />;
-    case 'split-pdf':
-      return <Scissors className={cls} aria-hidden="true" />;
-    case 'compress-pdf':
-      return <FileMinus className={cls} aria-hidden="true" />;
-    case 'compress-image':
-      return <Minimize2 className={cls} aria-hidden="true" />;
-    case 'resize-image':
-      return <Crop className={cls} aria-hidden="true" />;
-    case 'favicon-generator':
-      return <Sparkles className={cls} aria-hidden="true" />;
-    case 'invoice-generator':
-      return <Receipt className={cls} aria-hidden="true" />;
-    case 'currency-converter':
-      return <Coins className={cls} aria-hidden="true" />;
-    case 'unit-converter':
-      return <Scale className={cls} aria-hidden="true" />;
-    case 'pixels-to-cm':
-      return <Ruler className={cls} aria-hidden="true" />;
-    case 'calculator':
-      return <Calculator className={cls} aria-hidden="true" />;
-    case 'qr-code-generator':
-      return <QrCode className={cls} aria-hidden="true" />;
-    case 'color-contrast-converter':
-      return <Palette className={cls} aria-hidden="true" />;
-    case 'dev-seo-utilities':
-      return <Code2 className={cls} aria-hidden="true" />;
-    default:
-      return <FileText className={cls} aria-hidden="true" />;
-  }
-}
+type SidebarSelection = ToolCategory | 'All';
 
-function slugifyCategory(cat: ToolCategory): string {
-  return cat.toLowerCase().replace(/\s+/g, '-');
-}
+const HASH_TO_CATEGORY: Record<string, ToolCategory> = TOOL_CATEGORIES.reduce(
+  (acc, cat) => {
+    acc[slugifyCategory(cat.id)] = cat.id;
+    return acc;
+  },
+  {} as Record<string, ToolCategory>
+);
 
 export function HomeHub() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<'All' | ToolCategory>('All');
+  const [activeCategory, setActiveCategory] = useState<SidebarSelection>(
+    TOOL_CATEGORIES[0].id
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
+
+  // Sync active sidebar category when user navigates via URL hash (e.g. /#image-tools)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash && HASH_TO_CATEGORY[hash]) {
+        setActiveCategory(HASH_TO_CATEGORY[hash]);
+        setQuery('');
+      }
+    };
+
+    const timer = window.setTimeout(syncFromHash, 0);
+    window.addEventListener('hashchange', syncFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('hashchange', syncFromHash);
+    };
+  }, []);
 
   const normalizedQuery = query.trim().toLowerCase();
+  const isSearching = normalizedQuery.length > 0;
 
-  const filteredTools = useMemo(() => {
-    return TOOLS_CATALOG.filter((tool) => {
-      const matchesCategory =
-        activeCategory === 'All' || tool.category === activeCategory;
-      if (!matchesCategory) return false;
-      if (!normalizedQuery) return true;
-      return (
-        tool.name.toLowerCase().includes(normalizedQuery) ||
-        tool.shortTitle.toLowerCase().includes(normalizedQuery) ||
-        tool.tagline.toLowerCase().includes(normalizedQuery) ||
-        tool.category.toLowerCase().includes(normalizedQuery) ||
-        tool.keywords.some((kw) => kw.toLowerCase().includes(normalizedQuery))
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = { All: TOOLS_CATALOG.length };
+    for (const cat of TOOL_CATEGORIES) {
+      map[cat.id] = TOOLS_CATALOG.filter((t) => t.category === cat.id).length;
+    }
+    return map;
+  }, []);
+
+  const displayedTools = useMemo(() => {
+    if (isSearching) {
+      return TOOLS_CATALOG.filter(
+        (tool) =>
+          tool.name.toLowerCase().includes(normalizedQuery) ||
+          tool.shortTitle.toLowerCase().includes(normalizedQuery) ||
+          tool.tagline.toLowerCase().includes(normalizedQuery) ||
+          tool.category.toLowerCase().includes(normalizedQuery) ||
+          tool.keywords.some((kw) => kw.toLowerCase().includes(normalizedQuery))
       );
-    });
-  }, [activeCategory, normalizedQuery]);
+    }
 
-  const visibleCategories = useMemo(() => {
-    return TOOL_CATEGORIES.map((cat) => ({
-      ...cat,
-      tools: filteredTools.filter((t) => t.category === cat.id),
-    })).filter((cat) => cat.tools.length > 0);
-  }, [filteredTools]);
+    if (activeCategory === 'All') {
+      return TOOLS_CATALOG;
+    }
+
+    return TOOLS_CATALOG.filter((tool) => tool.category === activeCategory);
+  }, [activeCategory, isSearching, normalizedQuery]);
+
+  const activeCategoryMeta = useMemo(
+    () => TOOL_CATEGORIES.find((cat) => cat.id === activeCategory) ?? null,
+    [activeCategory]
+  );
+
+  const handleSelectCategory = (cat: SidebarSelection) => {
+    setActiveCategory(cat);
+    if (isSearching) {
+      setQuery('');
+    }
+    if (typeof window !== 'undefined') {
+      const nextHash = cat === 'All' ? '' : `#${slugifyCategory(cat)}`;
+      window.history.replaceState(null, '', nextHash || '/');
+    }
+  };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
-      {/* Hero Section — 97/3 Reliablz Monochrome Discipline */}
-      <section className="rz-card relative overflow-hidden p-6 sm:p-10 lg:p-12">
-        <div className="relative z-10 max-w-3xl">
-          <div className="flex items-center gap-2.5 text-xs font-medium text-[#95979D]">
-            <img
-              src={BRAND_LOGO_SRC}
-              alt=""
-              width={20}
-              height={20}
-              className="h-5 w-5 rounded-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-            <span className="text-white">Reliablz</span>
-            <span aria-hidden="true">·</span>
-            <span>{BRAND_TAGLINE}</span>
+    <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+      {/* Compact Authoritative Hero */}
+      <section className="rz-card relative overflow-hidden p-6 sm:p-9 lg:p-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#95979D]">
+              <img
+                src={BRAND_LOGO_SRC}
+                alt=""
+                width={20}
+                height={20}
+                className="h-5 w-5 rounded-full object-contain"
+                referrerPolicy="no-referrer"
+              />
+              <span className="text-white">Reliablz</span>
+              <span aria-hidden="true">·</span>
+              <span>{BRAND_TAGLINE}</span>
+            </div>
+
+            <h1 className="mt-3.5 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+              Browser-Native PDF, Image, OCR &amp; Utility Suite.
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[#95979D] sm:text-base">
+              Choose a category from the sidebar or search all {TOOLS_CATALOG.length}{' '}
+              tools. Every conversion runs locally on your device with zero uploads,
+              zero limits, and 15-minute local download caching.
+            </p>
           </div>
 
-          <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
-            Unlimited Browser-Native Image, PDF &amp; Utility Tools.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#95979D] sm:text-lg">
-            Convert images, merge or split PDFs, calculate live global currency
-            rates, and generate invoices locally in your browser. Zero uploads,
-            zero daily limits, and 15-minute local download caching.
-          </p>
-
-          {/* Instant Search Bar */}
-          <div className="mt-7 max-w-xl">
+          {/* Search & Trust Metadata */}
+          <div className="w-full max-w-md lg:shrink-0">
             <label htmlFor="tool-search" className="sr-only">
               Search Reliablz tools
             </label>
@@ -162,8 +154,8 @@ export function HomeHub() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 21 tools — e.g. PNG to JPG, Merge PDF, Currency, Calculator…"
-                className="w-full rounded-full border border-[#2A2C30] bg-[#0E0F12] py-3.5 pl-11 pr-11 text-sm text-white placeholder-[#62646A] transition-colors focus:border-white/45 focus:outline-none"
+                placeholder={`Search ${TOOLS_CATALOG.length} tools — PDF, HEIC, OCR, EMI…`}
+                className="w-full rounded-full border border-[#2A2C30] bg-[#0E0F12] py-3 pl-11 pr-10 text-sm text-white placeholder-[#62646A] transition-colors focus:border-white/45 focus:outline-none"
               />
               {query && (
                 <button
@@ -176,144 +168,338 @@ export function HomeHub() {
                 </button>
               )}
             </div>
-          </div>
 
-          {/* Quiet Unboxed Trust Metadata */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#95979D]">
-            <span className="inline-flex items-center gap-1.5 text-white">
-              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
-              100% client-side privacy
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">21 unrestricted tools</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              15-min download persistence
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>No signup required</span>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#95979D]">
+              <span className="inline-flex items-center gap-1.5 text-white">
+                <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                100% client-side
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                15-min cache
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>Free &amp; unlimited</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Category Filter Bar */}
+      {/* Mobile Horizontal Category Strip (< lg) */}
       <div
         role="tablist"
-        aria-label="Filter tools by category"
-        className="mt-10 flex flex-wrap items-center gap-2"
+        aria-label="Tool categories"
+        className="mt-6 flex items-center gap-2 overflow-x-auto pb-1 lg:hidden"
       >
-        {(['All', ...TOOL_CATEGORIES.map((c) => c.id)] as const).map((cat) => {
-          const isSelected = activeCategory === cat;
-          const count =
-            cat === 'All'
-              ? TOOLS_CATALOG.length
-              : TOOLS_CATALOG.filter((t) => t.category === cat).length;
+        {TOOL_CATEGORIES.map((cat) => {
+          const isSelected = !isSearching && activeCategory === cat.id;
           return (
             <button
-              key={cat}
+              key={cat.id}
               role="tab"
               type="button"
               aria-selected={isSelected}
-              onClick={() => setActiveCategory(cat)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              onClick={() => handleSelectCategory(cat.id)}
+              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-white text-[#0E0F12]'
-                  : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#95979D] hover:border-white/25 hover:text-white'
+                  : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#95979D] hover:text-white'
               }`}
             >
-              {cat} <span className="tabular-nums opacity-75">({count})</span>
+              <CategoryThinIcon category={cat.id} className="h-3.5 w-3.5" />
+              <span>{cat.title}</span>
+              <span className="tabular-nums opacity-70">
+                {categoryCounts[cat.id]}
+              </span>
             </button>
           );
         })}
+        <button
+          role="tab"
+          type="button"
+          aria-selected={!isSearching && activeCategory === 'All'}
+          onClick={() => handleSelectCategory('All')}
+          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            !isSearching && activeCategory === 'All'
+              ? 'bg-white text-[#0E0F12]'
+              : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#95979D] hover:text-white'
+          }`}
+        >
+          <CategoryThinIcon category="All" className="h-3.5 w-3.5" />
+          <span>All Tools</span>
+          <span className="tabular-nums opacity-70">{categoryCounts.All}</span>
+        </button>
       </div>
 
-      {/* Categorized Tool Sections */}
-      {visibleCategories.length === 0 ? (
-        <div className="rz-card mt-8 p-10 text-center">
-          <p className="text-lg font-semibold text-white">
-            No tools matched &ldquo;{query}&rdquo;
-          </p>
-          <p className="mt-2 text-sm text-[#95979D]">
-            Try searching for PDF, WebP, SVG, Currency, Calculator, QR, or Color.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery('');
-              setActiveCategory('All');
-            }}
-            className="btn-secondary mt-5"
-          >
-            Reset filters
-          </button>
-        </div>
-      ) : (
-        <div className="mt-10 space-y-14">
-          {visibleCategories.map((section) => (
-            <section
-              key={section.id}
-              id={slugifyCategory(section.id)}
-              aria-labelledby={`heading-${slugifyCategory(section.id)}`}
-              className="scroll-mt-24"
+      {/* Hidden anchor targets for deep hash links */}
+      {TOOL_CATEGORIES.map((cat) => (
+        <span
+          key={cat.id}
+          id={slugifyCategory(cat.id)}
+          className="scroll-mt-24"
+          aria-hidden="true"
+        />
+      ))}
+
+      {/* 2-Column Sidebar + Active Category Tools Workspace */}
+      <div
+        ref={workspaceRef}
+        className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start"
+      >
+        {/* Left Sticky Sidebar */}
+        <aside
+          aria-label="Tool categories sidebar"
+          className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:gap-4 lg:sticky lg:top-24"
+        >
+          <div className="rounded-2xl border border-[#2A2C30] bg-[#141519] p-3">
+            <p className="px-3 pb-2 pt-1 text-xs font-semibold text-[#95979D]">
+              Categories
+            </p>
+            <nav
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="Select tool category"
+              className="space-y-1"
             >
-              <div className="flex flex-col justify-between gap-2 border-b border-[#2A2C30] pb-4 sm:flex-row sm:items-end">
-                <div>
-                  <h2
-                    id={`heading-${slugifyCategory(section.id)}`}
-                    className="text-2xl font-bold tracking-tight text-white"
+              {TOOL_CATEGORIES.map((cat) => {
+                const isSelected = !isSearching && activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectCategory(cat.id)}
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-white font-semibold text-[#0E0F12]'
+                        : 'font-medium text-[#E4E5E7] hover:bg-[#1E2025] hover:text-white'
+                    }`}
                   >
-                    {section.title}
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <CategoryThinIcon
+                        category={cat.id}
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-[#0E0F12]' : 'text-[#95979D]'
+                        }`}
+                      />
+                      <span className="truncate">{cat.title}</span>
+                    </span>
+                    <span
+                      className={`text-xs tabular-nums shrink-0 ${
+                        isSelected ? 'text-[#0E0F12]/70' : 'text-[#62646A]'
+                      }`}
+                    >
+                      {categoryCounts[cat.id]}
+                    </span>
+                  </button>
+                );
+              })}
+
+              <div className="my-2 border-t border-[#2A2C30]" />
+
+              <button
+                role="tab"
+                type="button"
+                aria-selected={!isSearching && activeCategory === 'All'}
+                onClick={() => handleSelectCategory('All')}
+                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                  !isSearching && activeCategory === 'All'
+                    ? 'bg-white font-semibold text-[#0E0F12]'
+                    : 'font-medium text-[#95979D] hover:bg-[#1E2025] hover:text-white'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <CategoryThinIcon
+                    category="All"
+                    className={`h-4 w-4 shrink-0 ${
+                      !isSearching && activeCategory === 'All'
+                        ? 'text-[#0E0F12]'
+                        : 'text-[#95979D]'
+                    }`}
+                  />
+                  <span className="truncate">All Tools</span>
+                </span>
+                <span
+                  className={`text-xs tabular-nums shrink-0 ${
+                    !isSearching && activeCategory === 'All'
+                      ? 'text-[#0E0F12]/70'
+                      : 'text-[#62646A]'
+                  }`}
+                >
+                  {categoryCounts.All}
+                </span>
+              </button>
+            </nav>
+          </div>
+
+          {/* Sidebar Expert Marketplace Card */}
+          <div className="rounded-2xl border border-[#2A2C30] bg-[#141519] p-4">
+            <p className="text-sm font-bold text-white">
+              {MARKETPLACE_CTA_LONG}
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#95979D]">
+              Need custom design, web engineering, or complex document work?
+              Hire vetted specialists directly on Reliablz Marketplace.
+            </p>
+            <a
+              href={MARKETPLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary mt-4 w-full !py-2 !text-xs"
+            >
+              {MARKETPLACE_CTA_SHORT}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
+
+        {/* Right Main Content: Active Category Tools Grid */}
+        <section
+          aria-live="polite"
+          className="min-w-0 flex-1"
+        >
+          {/* Active Category / Search Header */}
+          <div className="flex flex-col justify-between gap-3 border-b border-[#2A2C30] pb-4 sm:flex-row sm:items-end">
+            <div>
+              {isSearching ? (
+                <>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">
+                    Search results for &ldquo;{query.trim()}&rdquo;
                   </h2>
                   <p className="mt-1 text-sm text-[#95979D]">
-                    {section.subtitle}
+                    Searching across all {TOOLS_CATALOG.length} tools in 5 categories.
                   </p>
-                </div>
-                <span className="text-xs text-[#62646A] tabular-nums whitespace-nowrap">
-                  {section.tools.length}{' '}
-                  {section.tools.length === 1 ? 'tool' : 'tools'} · Free &amp; Unlimited
-                </span>
-              </div>
+                </>
+              ) : activeCategoryMeta ? (
+                <>
+                  <div className="flex items-center gap-2.5">
+                    <CategoryThinIcon
+                      category={activeCategoryMeta.id}
+                      className="h-5 w-5 text-[#95979D]"
+                    />
+                    <h2 className="text-2xl font-bold tracking-tight text-white">
+                      {activeCategoryMeta.title}
+                    </h2>
+                  </div>
+                  <p className="mt-1 text-sm text-[#95979D]">
+                    {activeCategoryMeta.subtitle}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">
+                    All Tools
+                  </h2>
+                  <p className="mt-1 text-sm text-[#95979D]">
+                    Complete suite of {TOOLS_CATALOG.length} private, browser-native utilities.
+                  </p>
+                </>
+              )}
+            </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {section.tools.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    className="glass-card glass-card-hover group flex flex-col justify-between p-5"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2A2C30] bg-[#0E0F12]">
-                          <ToolIcon kind={tool.kind} />
-                        </div>
-                        <span className="text-xs text-[#95979D] whitespace-nowrap">
-                          {tool.badge}
-                        </span>
-                      </div>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-[#95979D] tabular-nums whitespace-nowrap">
+                {displayedTools.length}{' '}
+                {displayedTools.length === 1 ? 'tool' : 'tools'}
+              </span>
+              {isSearching && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="text-xs font-semibold text-white underline underline-offset-4 hover:opacity-80 cursor-pointer"
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
+          </div>
 
-                      <h3 className="mt-4 text-base font-bold text-white">
-                        {tool.name}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#95979D]">
-                        {tool.tagline}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-[#2A2C30] pt-3.5 text-xs font-semibold text-white">
-                      <span>Open tool</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                        aria-hidden="true"
+          {/* Tool Cards Grid or Empty State */}
+          {displayedTools.length === 0 ? (
+            <div className="rz-card mt-6 p-10 text-center">
+              <p className="text-lg font-semibold text-white">
+                No tools matched &ldquo;{query}&rdquo;
+              </p>
+              <p className="mt-2 text-sm text-[#95979D]">
+                Try searching for PDF, HEIC, OCR, Background, Barcode, EMI, ZIP, or Currency.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setActiveCategory(TOOL_CATEGORIES[0].id);
+                }}
+                className="btn-secondary mt-5"
+              >
+                Reset search
+              </button>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {displayedTools.map((tool) => (
+                <Link
+                  key={tool.slug}
+                  href={`/tools/${tool.slug}`}
+                  className="glass-card glass-card-hover group flex flex-col justify-between p-5"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <ToolEmblemIcon
+                        kind={tool.kind}
+                        size="md"
+                        className="transition-transform duration-150 group-hover:scale-[1.05]"
                       />
+                      <span className="text-xs text-[#95979D] text-right">
+                        {tool.badge}
+                      </span>
                     </div>
-                  </Link>
-                ))}
+
+                    <h3 className="mt-4 text-base font-bold text-white">
+                      {tool.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#95979D]">
+                      {tool.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-[#2A2C30] pt-3.5 text-xs font-semibold text-white">
+                    <span>Open tool</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {/* Mobile Expert Marketplace Banner */}
+          <div className="mt-8 rounded-2xl border border-[#2A2C30] bg-[#141519] p-5 lg:hidden">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-base font-bold text-white">
+                  {MARKETPLACE_CTA_LONG}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#95979D]">
+                  Hire vetted specialists for custom design, development, or complex workflows on Reliablz Marketplace.
+                </p>
               </div>
-            </section>
-          ))}
-        </div>
-      )}
+              <a
+                href={MARKETPLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary shrink-0 !px-5 !py-2.5 !text-xs"
+              >
+                {MARKETPLACE_CTA_SHORT}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* Hub FAQ Section */}
       <section aria-labelledby="hub-faq-heading" className="mt-20">

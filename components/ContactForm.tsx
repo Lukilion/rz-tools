@@ -210,7 +210,7 @@ export function ContactForm() {
             rel="noopener noreferrer"
             className="text-white hover:underline"
           >
-            reliablzz.com
+            Need an Expert? Visit Marketplace
           </a>
         </p>
         <button type="submit" disabled={submitting} className="btn-primary">

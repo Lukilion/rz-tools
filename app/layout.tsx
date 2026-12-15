@@ -68,15 +68,15 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: BRAND_NAME,
-    title: 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite',
+    title: 'Reliablz Tools — Free Unlimited Browser PDF, Image, OCR & Utility Suite',
     description:
-      '21 client-side image, PDF, and freelance utilities by Reliablz. Zero uploads, zero usage limits, and 15-minute local download caching.',
+      '43 client-side PDF, AI image, OCR, QR/barcode, calculator, and freelance utilities by Reliablz. Zero uploads, zero limits, and 15-minute local download caching.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reliablz Tools — Free Unlimited Browser Image, PDF & Utility Suite',
+    title: 'Reliablz Tools — Free Unlimited Browser PDF, Image, OCR & Utility Suite',
     description:
-      '21 browser-native image, PDF, and freelance utilities by Reliablz. Files never leave your device.',
+      '43 browser-native PDF, AI image, OCR, and utility tools by Reliablz. Files never leave your device.',
   },
   robots: {
     index: true,

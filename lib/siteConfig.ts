@@ -2,7 +2,9 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '') ||
   'https://tools.reliablzz.com';
 
-export const MARKETPLACE_URL = 'https://reliablzz.com';
+export const MARKETPLACE_URL = 'https://marketplace.reliablzz.com';
+export const MARKETPLACE_CTA_SHORT = 'Need an Expert?';
+export const MARKETPLACE_CTA_LONG = 'Got a Complicated Task?';
 export const BRAND_HUB_URL = 'https://brand.reliablzz.com';
 export const BRAND_NAME = 'Reliablz Tools';
 export const PARENT_BRAND = 'Reliablz';

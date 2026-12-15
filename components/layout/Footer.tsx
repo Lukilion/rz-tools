@@ -7,6 +7,7 @@ import {
   BRAND_LOGO_SRC,
   BRAND_NAME,
   BRAND_TAGLINE,
+  MARKETPLACE_CTA_LONG,
   MARKETPLACE_URL,
 } from '@/lib/siteConfig';
 
@@ -15,10 +16,10 @@ export function Footer() {
 
   return (
     <footer className="no-print mt-24 border-t border-[#2A2C30] bg-[#0B0C0E]">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-3">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src={BRAND_LOGO_SRC}
@@ -36,8 +37,8 @@ export function Footer() {
               {BRAND_TAGLINE}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#95979D]">
-              Unrestricted browser-native image converters, PDF instruments, and
-              everyday freelance utilities. Files never leave your device.
+              Unrestricted browser-native PDF instruments, AI image tools, OCR,
+              and everyday utilities. Files never leave your device.
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <a
@@ -46,7 +47,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-white underline underline-offset-4 hover:opacity-80"
               >
-                reliablzz.com
+                {MARKETPLACE_CTA_LONG} Hire an Expert
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
@@ -61,31 +62,33 @@ export function Footer() {
             </div>
           </div>
 
-          {/* All Tool Categories for SEO Internal Linking */}
-          {TOOL_CATEGORIES.map((category) => {
-            const tools = TOOLS_CATALOG.filter(
-              (item) => item.category === category.id
-            );
-            return (
-              <div key={category.id}>
-                <h2 className="text-sm font-semibold text-white">
-                  {category.title}
-                </h2>
-                <ul className="mt-3.5 space-y-2">
-                  {tools.map((tool) => (
-                    <li key={tool.slug}>
-                      <Link
-                        href={`/tools/${tool.slug}`}
-                        className="text-sm text-[#95979D] transition-colors hover:text-white"
-                      >
-                        {tool.shortTitle}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+          {/* All 5 Tool Categories for SEO Internal Linking */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
+            {TOOL_CATEGORIES.map((category) => {
+              const tools = TOOLS_CATALOG.filter(
+                (item) => item.category === category.id
+              );
+              return (
+                <div key={category.id}>
+                  <h2 className="text-sm font-semibold text-white">
+                    {category.title}
+                  </h2>
+                  <ul className="mt-3 space-y-1.5">
+                    {tools.map((tool) => (
+                      <li key={tool.slug}>
+                        <Link
+                          href={`/tools/${tool.slug}`}
+                          className="text-xs text-[#95979D] transition-colors hover:text-white"
+                        >
+                          {tool.shortTitle}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2A2C30] pt-8 text-xs text-[#95979D] sm:flex-row sm:items-center">
