@@ -164,13 +164,13 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
       />
 
       {files.length > 0 && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-white tabular-nums">
+              <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
                 {files.length} {files.length === 1 ? 'file' : 'files'} queued
               </p>
-              <p className="text-xs text-[#9da7b3] truncate max-w-md">
+              <p className="text-xs text-[#5F6268] dark:text-[#9da7b3] truncate max-w-md">
                 {files.map((f) => f.name).join(', ')}
               </p>
             </div>
@@ -193,7 +193,7 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
               <div>
                 <label
                   htmlFor="webp-target-format"
-                  className="block text-xs font-medium text-[#e1e4e6]"
+                  className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]"
                 >
                   Output Format
                 </label>
@@ -203,13 +203,13 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
                   onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
                   className="rz-input mt-1.5"
                 >
-                  <option value="image/webp" className="bg-[#1A1B1E]">
+                  <option value="image/webp" className="bg-white dark:bg-[#1A1B1E]">
                     WebP (.webp)
                   </option>
-                  <option value="image/png" className="bg-[#1A1B1E]">
+                  <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">
                     PNG (.png)
                   </option>
-                  <option value="image/jpeg" className="bg-[#1A1B1E]">
+                  <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">
                     JPG (.jpg)
                   </option>
                 </select>
@@ -219,10 +219,10 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
             {outputFormat !== 'image/png' && (
               <div>
                 <div className="flex items-center justify-between text-xs">
-                  <label htmlFor="img-quality" className="font-medium text-[#e1e4e6]">
+                  <label htmlFor="img-quality" className="font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                     Quality
                   </label>
-                  <span className="tabular-nums text-white">{quality}%</span>
+                  <span className="tabular-nums text-[#18191B] dark:text-white">{quality}%</span>
                 </div>
                 <input
                   id="img-quality"
@@ -240,7 +240,7 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
               <div>
                 <label
                   htmlFor="jpg-matte-color"
-                  className="block text-xs font-medium text-[#e1e4e6]"
+                  className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]"
                 >
                   Transparency Matte
                 </label>
@@ -250,9 +250,9 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
                     type="color"
                     value={matteColor}
                     onChange={(e) => setMatteColor(e.target.value)}
-                    className="h-10 w-12 cursor-pointer rounded-lg border border-white/20 bg-transparent"
+                    className="h-10 w-12 cursor-pointer rounded-lg border border-[#D0D2D6] dark:border-white/20 bg-transparent"
                   />
-                  <span className="font-mono text-xs text-[#e1e4e6] uppercase">
+                  <span className="font-mono text-xs text-[#2E3035] dark:text-[#e1e4e6] uppercase">
                     {matteColor}
                   </span>
                 </div>
@@ -307,7 +307,7 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
           )}
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -316,29 +316,29 @@ export function ImageConverterTool({ mode }: ImageConverterToolProps) {
 
       {/* Results Grid */}
       {results.length > 0 && (
-        <div className="space-y-3 border-t border-white/12 pt-5">
-          <h2 className="text-sm font-semibold text-white">
+        <div className="space-y-3 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
+          <h2 className="text-sm font-semibold text-[#18191B] dark:text-white">
             Converted Output ({results.length})
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {results.map((item) => (
               <div
                 key={item.outputName}
-                className="flex flex-col justify-between rounded-2xl border border-white/12 bg-black/20 p-4"
+                className="flex flex-col justify-between rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4"
               >
                 <div className="flex items-center gap-4">
                   <img
                     src={item.previewUrl}
                     alt={`Preview of ${item.outputName}`}
-                    className="h-16 w-16 rounded-xl border border-white/15 bg-black/30 object-contain"
+                    className="h-16 w-16 rounded-xl border border-[#D8DAE0] dark:border-white/15 bg-[#E8E9ED] dark:bg-black/30 object-contain"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-white">
+                    <p className="truncate text-sm font-medium text-[#18191B] dark:text-white">
                       {item.outputName}
                     </p>
-                    <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+                    <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                       {item.width} × {item.height} px · {formatBytes(item.originalSize)}{' '}
-                      → <span className="text-white">{formatBytes(item.outputSize)}</span>
+                      → <span className="text-[#18191B] dark:text-white">{formatBytes(item.outputSize)}</span>
                     </p>
                   </div>
                 </div>

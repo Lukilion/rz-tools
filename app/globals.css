@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -7,9 +8,40 @@
 }
 
 /* Official Reliablz Brand System (brand.reliablzz.com) — 97/3 Monochrome Discipline */
+/* Light Mode Tokens (Default :root) */
 :root {
+  --brand-bg: #F7F7F7;
+  --brand-bg-subtle: #F1F2F4;
+  --brand-surface: #FFFFFF;
+  --brand-surface-muted: #F5F6F8;
+  --brand-surface-hover: #F3F4F6;
+  --brand-border: #E4E5E7;
+  --brand-border-strong: #C9CCD2;
+  --brand-track: #E4E5E7;
+  --brand-text: #18191B;
+  --brand-text-body: #2E3035;
+  --brand-text-muted: #5F6268;
+  --brand-text-subtle: #7A7D85;
+  --brand-input-bg: #FFFFFF;
+  --brand-input-focus-bg: #FFFFFF;
+  --brand-btn-primary-bg: #222325;
+  --brand-btn-primary-text: #FFFFFF;
+  --brand-btn-secondary-bg: rgba(17, 18, 22, 0.04);
+  --brand-btn-secondary-hover: rgba(17, 18, 22, 0.08);
+  --brand-btn-secondary-border: #D8DAE0;
+  --brand-focus-ring: #222325;
+  --brand-gradient: linear-gradient(135deg, #E46CE7 0%, #9D25A3 50%, #590B67 100%);
+  --brand-radius-card: 16px;
+  --brand-radius-pill: 9999px;
+  --brand-blur: 16px;
+}
+
+/* Dark Mode Tokens (.dark on <html>) */
+.dark {
   --brand-bg: #0E0F12;
+  --brand-bg-subtle: #0B0C0E;
   --brand-surface: #1A1B1E;
+  --brand-surface-muted: #141519;
   --brand-surface-hover: #222327;
   --brand-border: #2A2C30;
   --brand-border-strong: rgba(255, 255, 255, 0.22);
@@ -18,18 +50,22 @@
   --brand-text-body: #E4E5E7;
   --brand-text-muted: #95979D;
   --brand-text-subtle: #62646A;
+  --brand-input-bg: #121317;
+  --brand-input-focus-bg: #16181D;
   --brand-btn-primary-bg: #FFFFFF;
   --brand-btn-primary-text: #0E0F12;
   --brand-btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --brand-btn-secondary-hover: rgba(255, 255, 255, 0.13);
   --brand-btn-secondary-border: rgba(255, 255, 255, 0.16);
-  --brand-gradient: linear-gradient(135deg, #E46CE7 0%, #9D25A3 50%, #590B67 100%);
-  --brand-radius-card: 16px;
-  --brand-radius-pill: 9999px;
-  --brand-blur: 16px;
+  --brand-focus-ring: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 
@@ -40,6 +76,7 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   letter-spacing: 0.005em;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -131,7 +168,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.13);
+  background: var(--brand-btn-secondary-hover);
   border-color: var(--brand-border-strong);
   transform: translateY(-1px);
 }
@@ -161,27 +198,27 @@ h1, h2, h3, h4, h5, h6 {
 .rz-input {
   width: 100%;
   border-radius: 12px;
-  background-color: #121317;
-  border: 1px solid #2A2C30;
-  color: #FFFFFF;
+  background-color: var(--brand-input-bg);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-text);
   padding: 0.625rem 0.875rem;
   font-size: 0.9375rem;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .rz-input::placeholder {
-  color: #62646A;
+  color: var(--brand-text-subtle);
 }
 
 .rz-input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.45);
-  background-color: #16181D;
+  border-color: var(--brand-border-strong);
+  background-color: var(--brand-input-focus-bg);
 }
 
 /* Accessible focus rings */
 :focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--brand-focus-ring);
   outline-offset: 2px;
 }
 

@@ -57,39 +57,39 @@ export function QuotaModal() {
       onClick={handleClose}
     >
       <div
-        className="glass-card relative w-full max-w-lg bg-[#2f3641]/95 p-6 sm:p-8 shadow-2xl"
+        className="glass-card relative w-full max-w-lg bg-white dark:bg-[#1A1B1E] p-6 sm:p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close upgrade dialog"
-          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#9da7b3] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5F6268] dark:text-[#9da7b3] transition-colors hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#18191B] dark:hover:text-white cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="mb-5">
-          <p className="font-editorial text-lg italic text-[#e1e4e6]">
+          <p className="font-editorial text-lg italic text-[#2E3035] dark:text-[#e1e4e6]">
             Reliablzz Tools Pro
           </p>
           <h2
             id="upgrade-modal-title"
-            className="mt-1 text-2xl font-semibold tracking-tight text-white"
+            className="mt-1 text-2xl font-semibold tracking-tight text-[#18191B] dark:text-white"
           >
             Unlock Unlimited Batch Conversions
           </h2>
           {upgradeReason && (
-            <p className="mt-2.5 text-sm leading-relaxed text-[#e1e4e6]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#2E3035] dark:text-[#e1e4e6]">
               {upgradeReason}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 border-y border-white/12 py-4 text-sm">
+        <div className="grid grid-cols-2 gap-3 border-y border-[#E4E5E7] dark:border-white/12 py-4 text-sm">
           <div>
-            <p className="text-xs font-medium text-[#9da7b3]">Free Plan</p>
-            <ul className="mt-2 space-y-1.5 text-[#e1e4e6]">
+            <p className="text-xs font-medium text-[#5F6268] dark:text-[#9da7b3]">Free Plan</p>
+            <ul className="mt-2 space-y-1.5 text-[#2E3035] dark:text-[#e1e4e6]">
               <li className="tabular-nums">3 sessions / day</li>
               <li>1 file per session</li>
               <li className="tabular-nums">Up to 5 MB / file</li>
@@ -97,25 +97,25 @@ export function QuotaModal() {
             </ul>
           </div>
           <div>
-            <p className="text-xs font-medium text-white flex items-center gap-1.5">
+            <p className="text-xs font-medium text-[#18191B] dark:text-white flex items-center gap-1.5">
               <Crown className="h-3.5 w-3.5" aria-hidden="true" />
               Pro Plan · $9/mo
             </p>
-            <ul className="mt-2 space-y-1.5 text-white">
+            <ul className="mt-2 space-y-1.5 text-[#18191B] dark:text-white">
               <li className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 shrink-0 text-white/80" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#2E3035] dark:text-white/80" />
                 Unlimited sessions
               </li>
               <li className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 shrink-0 text-white/80" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#2E3035] dark:text-white/80" />
                 20 files / batch (ZIP)
               </li>
               <li className="flex items-center gap-1.5 tabular-nums">
-                <Check className="h-3.5 w-3.5 shrink-0 text-white/80" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#2E3035] dark:text-white/80" />
                 Up to 100 MB / file
               </li>
               <li className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 shrink-0 text-white/80" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#2E3035] dark:text-white/80" />
                 100% private in-browser
               </li>
             </ul>
@@ -123,7 +123,7 @@ export function QuotaModal() {
         </div>
 
         {feedback && (
-          <p className="mt-3 text-sm text-amber-200" role="alert">
+          <p className="mt-3 text-sm text-amber-900 dark:text-amber-200" role="alert">
             {feedback}
           </p>
         )}
@@ -146,7 +146,7 @@ export function QuotaModal() {
           </button>
         </div>
 
-        <p className="mt-4 flex items-center gap-1.5 text-xs text-[#9da7b3]">
+        <p className="mt-4 flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Stripe Checkout launches when configured; otherwise activates Pro demo mode instantly.
         </p>

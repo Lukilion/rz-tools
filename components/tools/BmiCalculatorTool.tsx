@@ -76,11 +76,11 @@ export function BmiCalculatorTool() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
           {system === 'metric' ? (
             <>
               <div>
-                <label htmlFor="bmi-cm" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="bmi-cm" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Height (cm)
                 </label>
                 <input
@@ -95,7 +95,7 @@ export function BmiCalculatorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="bmi-kg" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="bmi-kg" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Weight (kg)
                 </label>
                 <input
@@ -115,7 +115,7 @@ export function BmiCalculatorTool() {
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="bmi-ft" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="bmi-ft" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Height (ft)
                   </label>
                   <input
@@ -130,7 +130,7 @@ export function BmiCalculatorTool() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="bmi-in" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="bmi-in" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Inches (in)
                   </label>
                   <input
@@ -146,7 +146,7 @@ export function BmiCalculatorTool() {
                 </div>
               </div>
               <div>
-                <label htmlFor="bmi-lbs" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="bmi-lbs" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Weight (lbs)
                 </label>
                 <input
@@ -164,17 +164,17 @@ export function BmiCalculatorTool() {
           )}
         </div>
 
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-7">
-          <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-[#2A2C30] bg-[#141519] p-5">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-7">
+          <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-5">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#95979D]">Body Mass Index</p>
-              <p className="mt-1 font-mono text-4xl font-bold text-white tabular-nums">
+              <p className="text-xs uppercase tracking-wider text-[#5F6268] dark:text-[#95979D]">Body Mass Index</p>
+              <p className="mt-1 font-mono text-4xl font-bold text-[#18191B] dark:text-white tabular-nums">
                 {calc.bmi > 0 ? calc.bmi.toFixed(1) : '—'}
               </p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-[#95979D]">WHO Category</p>
-              <p className="mt-1 font-heading text-lg font-bold text-white">{calc.category}</p>
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D]">WHO Category</p>
+              <p className="mt-1 font-heading text-lg font-bold text-[#18191B] dark:text-white">{calc.category}</p>
             </div>
           </div>
 
@@ -182,7 +182,7 @@ export function BmiCalculatorTool() {
             <div className="rz-progress">
               <div className="rz-progress-fill" style={{ width: `${calc.scalePct}%` }} />
             </div>
-            <div className="flex justify-between text-[11px] text-[#95979D] tabular-nums">
+            <div className="flex justify-between text-[11px] text-[#5F6268] dark:text-[#95979D] tabular-nums">
               <span>Under &lt;18.5</span>
               <span>Healthy 18.5–24.9</span>
               <span>Over 25–29.9</span>
@@ -190,9 +190,9 @@ export function BmiCalculatorTool() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-4 text-xs text-[#E4E5E7]">
-            <p className="text-[#95979D]">Healthy Weight Range for Your Height</p>
-            <p className="mt-1 font-mono text-sm font-semibold text-white tabular-nums">
+          <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-4 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
+            <p className="text-[#5F6268] dark:text-[#95979D]">Healthy Weight Range for Your Height</p>
+            <p className="mt-1 font-mono text-sm font-semibold text-[#18191B] dark:text-white tabular-nums">
               {system === 'metric'
                 ? `${calc.minHealthyKg.toFixed(1)} kg – ${calc.maxHealthyKg.toFixed(1)} kg`
                 : `${calc.minHealthyLbs.toFixed(1)} lbs – ${calc.maxHealthyLbs.toFixed(1)} lbs`}

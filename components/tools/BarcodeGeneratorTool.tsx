@@ -158,7 +158,7 @@ export function BarcodeGeneratorTool() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-6">
           <div>
-            <label htmlFor="bc-format" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="bc-format" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Barcode Symbology
             </label>
             <select
@@ -168,7 +168,7 @@ export function BarcodeGeneratorTool() {
               className="rz-input mt-1.5 text-sm"
             >
               {(Object.keys(FORMAT_META) as BarcodeFormat[]).map((key) => (
-                <option key={key} value={key} className="bg-[#1A1B1E]">
+                <option key={key} value={key} className="bg-white dark:bg-[#1A1B1E]">
                   {FORMAT_META[key].label}
                 </option>
               ))}
@@ -176,7 +176,7 @@ export function BarcodeGeneratorTool() {
           </div>
 
           <div>
-            <label htmlFor="bc-value" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="bc-value" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Barcode Value
             </label>
             <input
@@ -187,14 +187,14 @@ export function BarcodeGeneratorTool() {
               placeholder={`e.g. ${FORMAT_META[format].sample}`}
               className="rz-input mt-1.5 font-mono"
             />
-            <p className="mt-1 text-xs text-[#95979D]">{FORMAT_META[format].hint}</p>
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">{FORMAT_META[format].hint}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <label htmlFor="bc-width">Bar Width</label>
-                <span className="tabular-nums text-white">{barWidth}px</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{barWidth}px</span>
               </div>
               <input
                 id="bc-width"
@@ -209,9 +209,9 @@ export function BarcodeGeneratorTool() {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <label htmlFor="bc-height">Bar Height</label>
-                <span className="tabular-nums text-white">{barHeight}px</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{barHeight}px</span>
               </div>
               <input
                 id="bc-height"
@@ -227,25 +227,25 @@ export function BarcodeGeneratorTool() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 pt-1">
-            <label className="flex items-center gap-2 text-xs text-[#E4E5E7]">
+            <label className="flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
               <span>Bars</span>
               <input
                 type="color"
                 value={lineColor}
                 onChange={(e) => setLineColor(e.target.value)}
-                className="h-8 w-10 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                className="h-8 w-10 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
               />
             </label>
-            <label className="flex items-center gap-2 text-xs text-[#E4E5E7]">
+            <label className="flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
               <span>Background</span>
               <input
                 type="color"
                 value={bgColor}
                 onChange={(e) => setBgColor(e.target.value)}
-                className="h-8 w-10 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                className="h-8 w-10 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
               />
             </label>
-            <label className="inline-flex items-center gap-2 text-xs text-[#E4E5E7] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7] cursor-pointer">
               <input
                 type="checkbox"
                 checked={displayValue}
@@ -257,15 +257,15 @@ export function BarcodeGeneratorTool() {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-100">
               {error}
             </p>
           )}
         </div>
 
         {/* Live Preview & Export */}
-        <div className="flex flex-col items-center justify-between rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-6 lg:col-span-6">
-          <div className="flex min-h-[190px] w-full items-center justify-center overflow-x-auto rounded-xl border border-[#2A2C30] bg-white p-4">
+        <div className="flex flex-col items-center justify-between rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-6 lg:col-span-6">
+          <div className="flex min-h-[190px] w-full items-center justify-center overflow-x-auto rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white p-4">
             <svg ref={svgRef} className="max-w-full" />
           </div>
 
@@ -292,8 +292,8 @@ export function BarcodeGeneratorTool() {
         </div>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
-        <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
         Print-ready retail and warehouse barcodes rendered locally as crisp SVG &amp; 2× PNG.
       </p>
     </div>

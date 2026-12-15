@@ -248,13 +248,13 @@ export function ImageCropRotateTool() {
       {imgEl && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Interactive Crop Canvas Stage */}
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4 lg:col-span-8">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4 lg:col-span-8">
             <div
               ref={stageRef}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              className="relative inline-block max-w-full select-none overflow-hidden rounded-lg border border-[#2A2C30]"
+              className="relative inline-block max-w-full select-none overflow-hidden rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30]"
             >
               <canvas
                 ref={previewCanvasRef}
@@ -275,14 +275,14 @@ export function ImageCropRotateTool() {
               >
                 {/* Rule-of-thirds gridlines */}
                 <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
-                  <div className="border-r border-b border-white/30" />
-                  <div className="border-r border-b border-white/30" />
-                  <div className="border-b border-white/30" />
-                  <div className="border-r border-b border-white/30" />
-                  <div className="border-r border-b border-white/30" />
-                  <div className="border-b border-white/30" />
-                  <div className="border-r border-white/30" />
-                  <div className="border-r border-white/30" />
+                  <div className="border-r border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-r border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-r border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-r border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-b border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-r border-[#C4C7CE] dark:border-white/30" />
+                  <div className="border-r border-[#C4C7CE] dark:border-white/30" />
                   <div />
                 </div>
 
@@ -295,15 +295,15 @@ export function ImageCropRotateTool() {
                 />
               </div>
             </div>
-            <p className="mt-3 text-xs text-[#95979D]">
+            <p className="mt-3 text-xs text-[#5F6268] dark:text-[#95979D]">
               Drag inside the white frame to reposition, or drag the bottom-right corner dot to resize.
             </p>
           </div>
 
           {/* Transform Controls */}
-          <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-4">
+          <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-4">
             <div>
-              <p className="text-xs font-medium text-[#E4E5E7]">Aspect Ratio</p>
+              <p className="text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">Aspect Ratio</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {(['free', '1:1', '16:9', '4:3', '4:5', '9:16'] as AspectPreset[]).map((preset) => (
                   <button
@@ -312,8 +312,8 @@ export function ImageCropRotateTool() {
                     onClick={() => applyAspectPreset(preset)}
                     className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       aspect === preset
-                        ? 'border-white bg-white text-[#0E0F12]'
-                        : 'border-[#2A2C30] bg-[#1A1B1E] text-[#E4E5E7] hover:border-white/40'
+                        ? 'border-[#222325] bg-[#222325] text-white dark:border-white dark:bg-white dark:text-[#0E0F12]'
+                        : 'border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] text-[#2E3035] dark:text-[#E4E5E7] hover:border-[#18191B]/40 dark:hover:border-white/40'
                     }`}
                   >
                     {preset === 'free' ? 'Free' : preset}
@@ -323,7 +323,7 @@ export function ImageCropRotateTool() {
             </div>
 
             <div>
-              <p className="text-xs font-medium text-[#E4E5E7]">Rotate &amp; Flip</p>
+              <p className="text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">Rotate &amp; Flip</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -362,10 +362,10 @@ export function ImageCropRotateTool() {
 
             <div>
               <div className="flex justify-between text-xs">
-                <label htmlFor="crop-fine-angle" className="font-medium text-[#E4E5E7]">
+                <label htmlFor="crop-fine-angle" className="font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Straighten / Free Angle
                 </label>
-                <span className="tabular-nums text-white">{fineAngle}°</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{fineAngle}°</span>
               </div>
               <input
                 id="crop-fine-angle"
@@ -381,7 +381,7 @@ export function ImageCropRotateTool() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="crop-fmt" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="crop-fmt" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Format
                 </label>
                 <select
@@ -390,15 +390,15 @@ export function ImageCropRotateTool() {
                   onChange={(e) => setExportFormat(e.target.value as ExportFormat)}
                   className="rz-input mt-1.5 text-xs"
                 >
-                  <option value="image/png" className="bg-[#1A1B1E]">PNG</option>
-                  <option value="image/jpeg" className="bg-[#1A1B1E]">JPG</option>
-                  <option value="image/webp" className="bg-[#1A1B1E]">WebP</option>
+                  <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">PNG</option>
+                  <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">JPG</option>
+                  <option value="image/webp" className="bg-white dark:bg-[#1A1B1E]">WebP</option>
                 </select>
               </div>
 
               {exportFormat !== 'image/png' && (
                 <div>
-                  <label htmlFor="crop-qual" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="crop-qual" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Quality ({quality}%)
                   </label>
                   <input
@@ -437,8 +437,8 @@ export function ImageCropRotateTool() {
             </div>
 
             {lastExport && (
-              <p className="flex items-center gap-1.5 text-xs text-[#E4E5E7]">
-                <Download className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+              <p className="flex items-center gap-1.5 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
+                <Download className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
                 Saved {lastExport.filename} ({lastExport.dims} · {formatBytes(lastExport.size)})
               </p>
             )}

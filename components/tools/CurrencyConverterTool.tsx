@@ -146,7 +146,7 @@ export function CurrencyConverterTool() {
       {/* Global Country / Currency Quick Filter */}
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#95979D]"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5F6268] dark:text-[#95979D]"
           aria-hidden="true"
         />
         <input
@@ -162,7 +162,7 @@ export function CurrencyConverterTool() {
       {/* Converter Inputs */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
         <div className="md:col-span-3">
-          <label htmlFor="curr-amount" className="block text-xs font-medium text-[#E5E7EB]">
+          <label htmlFor="curr-amount" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
             Amount
           </label>
           <input
@@ -178,7 +178,7 @@ export function CurrencyConverterTool() {
         </div>
 
         <div className="md:col-span-4">
-          <label htmlFor="curr-from" className="block text-xs font-medium text-[#E5E7EB]">
+          <label htmlFor="curr-from" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
             From ({fromOptions.length} listed)
           </label>
           <select
@@ -191,7 +191,7 @@ export function CurrencyConverterTool() {
             className="rz-input mt-1.5"
           >
             {fromOptions.map((c) => (
-              <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+              <option key={c.code} value={c.code} className="bg-white dark:bg-[#1A1B1E]">
                 {c.code} — {c.name} ({c.country})
               </option>
             ))}
@@ -216,7 +216,7 @@ export function CurrencyConverterTool() {
         </div>
 
         <div className="md:col-span-4">
-          <label htmlFor="curr-to" className="block text-xs font-medium text-[#E5E7EB]">
+          <label htmlFor="curr-to" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
             To ({toOptions.length} listed)
           </label>
           <select
@@ -229,7 +229,7 @@ export function CurrencyConverterTool() {
             className="rz-input mt-1.5"
           >
             {toOptions.map((c) => (
-              <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+              <option key={c.code} value={c.code} className="bg-white dark:bg-[#1A1B1E]">
                 {c.code} — {c.name} ({c.country})
               </option>
             ))}
@@ -238,22 +238,22 @@ export function CurrencyConverterTool() {
       </div>
 
       {/* Primary Result Display */}
-      <div className="rounded-2xl border border-[#2A2C30] bg-[#121317] p-6">
-        <p className="text-xs text-[#95979D] tabular-nums">
+      <div className="rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#121317] p-6">
+        <p className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">
           {safeAmount.toLocaleString()} {from} ({fromInfo?.name ?? from} · {fromInfo?.country}) equals
         </p>
-        <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl tabular-nums">
+        <p className="mt-2 text-3xl font-bold tracking-tight text-[#18191B] dark:text-white sm:text-4xl tabular-nums">
           {convertedValue.toLocaleString(undefined, {
             minimumFractionDigits: 2,
             maximumFractionDigits: 4,
           })}{' '}
-          <span className="text-xl font-medium text-[#E5E7EB]">{to}</span>
+          <span className="text-xl font-medium text-[#2E3035] dark:text-[#E5E7EB]">{to}</span>
         </p>
-        <p className="mt-1 text-xs text-[#95979D]">
+        <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">
           {toInfo?.name} · {toInfo?.country}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2C30] pt-3.5 text-xs text-[#95979D]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E5E7] dark:border-[#2A2C30] pt-3.5 text-xs text-[#5F6268] dark:text-[#95979D]">
           <span className="font-mono tabular-nums">
             1 {from} = {unitRate.toFixed(4)} {to} · 1 {to} ={' '}
             {unitRate > 0 ? (1 / unitRate).toFixed(4) : '0.0000'} {from}
@@ -261,7 +261,7 @@ export function CurrencyConverterTool() {
           <button
             type="button"
             onClick={handleManualRefresh}
-            className="inline-flex items-center gap-1.5 text-white hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[#18191B] dark:text-white hover:underline cursor-pointer"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -281,7 +281,7 @@ export function CurrencyConverterTool() {
             key={val}
             type="button"
             onClick={() => setAmount(String(val))}
-            className="rounded-full border border-[#2A2C30] bg-[#121317] px-3.5 py-1.5 text-xs text-[#E5E7EB] tabular-nums hover:border-white/30 hover:text-white cursor-pointer"
+            className="rounded-full border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#121317] px-3.5 py-1.5 text-xs text-[#2E3035] dark:text-[#E5E7EB] tabular-nums hover:border-[#18191B]/30 dark:hover:border-white/30 hover:text-[#18191B] dark:hover:text-white cursor-pointer"
           >
             {val.toLocaleString()} {from}
           </button>
@@ -289,10 +289,10 @@ export function CurrencyConverterTool() {
       </div>
 
       {/* World Currencies Comparison Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[#2A2C30] bg-[#121317]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2C30] px-4 py-3 text-xs text-[#95979D]">
-          <span className="inline-flex items-center gap-1.5 font-medium text-white">
-            <Globe className="h-3.5 w-3.5 text-[#95979D]" aria-hidden="true" />
+      <div className="overflow-x-auto rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#121317]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E5E7] dark:border-[#2A2C30] px-4 py-3 text-xs text-[#5F6268] dark:text-[#95979D]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#18191B] dark:text-white">
+            <Globe className="h-3.5 w-3.5 text-[#5F6268] dark:text-[#95979D]" aria-hidden="true" />
             {searchQuery.trim()
               ? `Matching Countries (${tableCurrencies.length})`
               : `Popular World Currencies (Search above for all ${WORLD_CURRENCIES.length} countries)`}
@@ -301,14 +301,14 @@ export function CurrencyConverterTool() {
         </div>
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#2A2C30] text-xs text-[#95979D]">
+            <tr className="border-b border-[#E4E5E7] dark:border-[#2A2C30] text-xs text-[#5F6268] dark:text-[#95979D]">
               <th className="px-4 py-2.5 font-medium">Currency &amp; Country</th>
               <th className="px-4 py-2.5 text-right font-medium">
                 Equivalent ({safeAmount.toLocaleString()} {from})
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#2A2C30]/60">
+          <tbody className="divide-y divide-[#E4E5E7] dark:divide-[#2A2C30]/60">
             {tableCurrencies.map((c) => {
               const val = (safeAmount / (rates[from] || 1)) * (rates[c.code] || 1);
               return (
@@ -318,14 +318,14 @@ export function CurrencyConverterTool() {
                     setLoading(true);
                     setTo(c.code);
                   }}
-                  className="cursor-pointer hover:bg-white/[0.04]"
+                  className="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
                 >
-                  <td className="px-4 py-2.5 text-[#E5E7EB]">
-                    <span className="font-mono font-semibold text-white">{c.code}</span> ·{' '}
+                  <td className="px-4 py-2.5 text-[#2E3035] dark:text-[#E5E7EB]">
+                    <span className="font-mono font-semibold text-[#18191B] dark:text-white">{c.code}</span> ·{' '}
                     <span>{c.name}</span>
-                    <span className="ml-1.5 text-xs text-[#95979D]">({c.country})</span>
+                    <span className="ml-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">({c.country})</span>
                   </td>
-                  <td className="px-4 py-2.5 text-right font-mono text-white tabular-nums">
+                  <td className="px-4 py-2.5 text-right font-mono text-[#18191B] dark:text-white tabular-nums">
                     {val.toLocaleString(undefined, {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
@@ -336,7 +336,7 @@ export function CurrencyConverterTool() {
             })}
             {tableCurrencies.length === 0 && (
               <tr>
-                <td colSpan={2} className="px-4 py-6 text-center text-xs text-[#95979D]">
+                <td colSpan={2} className="px-4 py-6 text-center text-xs text-[#5F6268] dark:text-[#95979D]">
                   No countries match &ldquo;{searchQuery}&rdquo;. Try searching a country name like &ldquo;Pakistan&rdquo;, &ldquo;Japan&rdquo;, or &ldquo;UK&rdquo;.
                 </td>
               </tr>
@@ -345,8 +345,8 @@ export function CurrencyConverterTool() {
         </table>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
-        <Lock className="h-3.5 w-3.5 text-[#E5E7EB]" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#E5E7EB]" aria-hidden="true" />
         Live Google Finance backend feed with all {WORLD_CURRENCIES.length} official ISO 4217 world currencies and instant offline fallback.
       </p>
     </div>

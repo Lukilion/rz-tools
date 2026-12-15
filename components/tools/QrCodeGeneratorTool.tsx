@@ -200,7 +200,7 @@ export function QrCodeGeneratorTool() {
         <div className="space-y-4 lg:col-span-7">
           {preset === 'url' && (
             <div>
-              <label htmlFor="qr-text" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-text" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Website URL or Plain Text
               </label>
               <textarea
@@ -217,7 +217,7 @@ export function QrCodeGeneratorTool() {
           {preset === 'wifi' && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="qr-wifi-ssid" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="qr-wifi-ssid" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Wi-Fi Network Name (SSID)
                 </label>
                 <input
@@ -230,7 +230,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="qr-wifi-sec" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="qr-wifi-sec" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Security
                 </label>
                 <select
@@ -239,14 +239,14 @@ export function QrCodeGeneratorTool() {
                   onChange={(e) => setWifiSec(e.target.value as WifiSecurity)}
                   className="rz-input mt-1 text-sm"
                 >
-                  <option value="WPA" className="bg-[#1A1B1E]">WPA / WPA2 / WPA3</option>
-                  <option value="WEP" className="bg-[#1A1B1E]">WEP</option>
-                  <option value="nopass" className="bg-[#1A1B1E]">Open (No Password)</option>
+                  <option value="WPA" className="bg-white dark:bg-[#1A1B1E]">WPA / WPA2 / WPA3</option>
+                  <option value="WEP" className="bg-white dark:bg-[#1A1B1E]">WEP</option>
+                  <option value="nopass" className="bg-white dark:bg-[#1A1B1E]">Open (No Password)</option>
                 </select>
               </div>
               {wifiSec !== 'nopass' && (
                 <div>
-                  <label htmlFor="qr-wifi-pass" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="qr-wifi-pass" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Wi-Fi Password
                   </label>
                   <input
@@ -260,7 +260,7 @@ export function QrCodeGeneratorTool() {
                 </div>
               )}
               <div className="flex items-end pb-2">
-                <label className="inline-flex items-center gap-2 text-xs text-[#E4E5E7] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={wifiHidden}
@@ -276,7 +276,7 @@ export function QrCodeGeneratorTool() {
           {preset === 'vcard' && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="vc-name" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="vc-name" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Full Name
                 </label>
                 <input
@@ -289,7 +289,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="vc-org" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="vc-org" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Company / Organization
                 </label>
                 <input
@@ -302,7 +302,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="vc-phone" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="vc-phone" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Mobile / Phone
                 </label>
                 <input
@@ -315,7 +315,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="vc-email" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="vc-email" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Email Address
                 </label>
                 <input
@@ -328,7 +328,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="vc-web" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="vc-web" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Website URL
                 </label>
                 <input
@@ -346,7 +346,7 @@ export function QrCodeGeneratorTool() {
           {preset === 'whatsapp' && (
             <div className="space-y-3">
               <div>
-                <label htmlFor="wa-phone" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="wa-phone" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   WhatsApp Number (with country code, no spaces)
                 </label>
                 <input
@@ -359,7 +359,7 @@ export function QrCodeGeneratorTool() {
                 />
               </div>
               <div>
-                <label htmlFor="wa-msg" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="wa-msg" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Pre-filled Message (Optional)
                 </label>
                 <textarea
@@ -376,7 +376,7 @@ export function QrCodeGeneratorTool() {
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div>
-              <label htmlFor="qr-fg" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-fg" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Foreground
               </label>
               <div className="mt-1.5 flex items-center gap-2">
@@ -385,14 +385,14 @@ export function QrCodeGeneratorTool() {
                   type="color"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
-                  className="h-9 w-11 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                  className="h-9 w-11 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
                 />
-                <span className="font-mono text-xs text-[#E4E5E7] uppercase">{fgColor}</span>
+                <span className="font-mono text-xs text-[#2E3035] dark:text-[#E4E5E7] uppercase">{fgColor}</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="qr-bg" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-bg" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Background
               </label>
               <div className="mt-1.5 flex items-center gap-2">
@@ -401,14 +401,14 @@ export function QrCodeGeneratorTool() {
                   type="color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="h-9 w-11 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                  className="h-9 w-11 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
                 />
-                <span className="font-mono text-xs text-[#E4E5E7] uppercase">{bgColor}</span>
+                <span className="font-mono text-xs text-[#2E3035] dark:text-[#E4E5E7] uppercase">{bgColor}</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="qr-ec" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-ec" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Error Correction
               </label>
               <select
@@ -417,15 +417,15 @@ export function QrCodeGeneratorTool() {
                 onChange={(e) => setEcLevel(e.target.value as EcLevel)}
                 className="rz-input mt-1.5 text-sm"
               >
-                <option value="L" className="bg-[#1A1B1E]">Low (7%)</option>
-                <option value="M" className="bg-[#1A1B1E]">Medium (15%)</option>
-                <option value="Q" className="bg-[#1A1B1E]">Quartile (25%)</option>
-                <option value="H" className="bg-[#1A1B1E]">High (30%)</option>
+                <option value="L" className="bg-white dark:bg-[#1A1B1E]">Low (7%)</option>
+                <option value="M" className="bg-white dark:bg-[#1A1B1E]">Medium (15%)</option>
+                <option value="Q" className="bg-white dark:bg-[#1A1B1E]">Quartile (25%)</option>
+                <option value="H" className="bg-white dark:bg-[#1A1B1E]">High (30%)</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="qr-size" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-size" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 PNG Size (px)
               </label>
               <select
@@ -434,19 +434,19 @@ export function QrCodeGeneratorTool() {
                 onChange={(e) => setSize(Number(e.target.value))}
                 className="rz-input mt-1.5 text-sm tabular-nums"
               >
-                <option value={256} className="bg-[#1A1B1E]">256 × 256</option>
-                <option value={512} className="bg-[#1A1B1E]">512 × 512</option>
-                <option value={1024} className="bg-[#1A1B1E]">1024 × 1024</option>
+                <option value={256} className="bg-white dark:bg-[#1A1B1E]">256 × 256</option>
+                <option value={512} className="bg-white dark:bg-[#1A1B1E]">512 × 512</option>
+                <option value={1024} className="bg-white dark:bg-[#1A1B1E]">1024 × 1024</option>
               </select>
             </div>
           </div>
 
           <div>
             <div className="flex justify-between text-xs">
-              <label htmlFor="qr-margin" className="font-medium text-[#E4E5E7]">
+              <label htmlFor="qr-margin" className="font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Quiet-Zone Margin
               </label>
-              <span className="tabular-nums text-white">{margin} modules</span>
+              <span className="tabular-nums text-[#18191B] dark:text-white">{margin} modules</span>
             </div>
             <input
               id="qr-margin"
@@ -460,22 +460,22 @@ export function QrCodeGeneratorTool() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
         </div>
 
         {/* Preview & Download */}
-        <div className="flex flex-col items-center justify-between rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-6 lg:col-span-5">
+        <div className="flex flex-col items-center justify-between rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-6 lg:col-span-5">
           {activePngUrl ? (
             <img
               src={activePngUrl}
               alt="Generated custom QR code"
-              className="h-56 w-56 rounded-xl border border-[#2A2C30] object-contain shadow-lg"
+              className="h-56 w-56 rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] object-contain shadow-lg"
             />
           ) : (
-            <div className="flex h-56 w-56 items-center justify-center rounded-xl border border-dashed border-[#2A2C30] px-4 text-center text-xs text-[#95979D]">
+            <div className="flex h-56 w-56 items-center justify-center rounded-xl border border-dashed border-[#E4E5E7] dark:border-[#2A2C30] px-4 text-center text-xs text-[#5F6268] dark:text-[#95979D]">
               Fill in the fields to preview your {preset.toUpperCase()} QR code
             </div>
           )}
@@ -503,8 +503,8 @@ export function QrCodeGeneratorTool() {
         </div>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
-        <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
         Always free · Static URL, Wi-Fi, vCard, and WhatsApp QR codes generated locally never expire and never track scans.
       </p>
     </div>

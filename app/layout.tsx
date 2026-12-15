@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import { FirebaseProvider } from '@/context/FirebaseContext';
 import { QuotaProvider } from '@/context/QuotaContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { JsonLd } from '@/components/JsonLd';
@@ -39,7 +40,10 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const viewport: Viewport = {
-  themeColor: '#0E0F12',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F7F7F7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E0F12' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -123,6 +127,8 @@ const websiteSchema = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('rz_theme_v1');var t=s==='light'||s==='dark'?s:'dark';var r=document.documentElement;if(t==='dark'){r.classList.add('dark');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.style.colorScheme='light';}r.dataset.theme=t;}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -131,9 +137,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`dark ${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link
           rel="stylesheet"
           crossOrigin="anonymous"
@@ -142,13 +150,15 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         <JsonLd data={websiteSchema} />
-        <FirebaseProvider>
-          <QuotaProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </QuotaProvider>
-        </FirebaseProvider>
+        <ThemeProvider>
+          <FirebaseProvider>
+            <QuotaProvider>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </QuotaProvider>
+          </FirebaseProvider>
+        </ThemeProvider>
 
         {gaMeasurementId && (
           <>

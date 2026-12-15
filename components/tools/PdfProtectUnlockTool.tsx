@@ -237,11 +237,11 @@ export function PdfProtectUnlockTool() {
       />
 
       {sourceFile && (
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-white">{sourceFile.name}</p>
-              <p className="text-xs text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">{sourceFile.name}</p>
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
             </div>
             <button
               type="button"
@@ -266,7 +266,7 @@ export function PdfProtectUnlockTool() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="pdf-user-pw" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="pdf-user-pw" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Open Password (Required)
                   </label>
                   <input
@@ -279,7 +279,7 @@ export function PdfProtectUnlockTool() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="pdf-owner-pw" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="pdf-owner-pw" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Permissions / Owner Password (Optional)
                   </label>
                   <input
@@ -293,7 +293,7 @@ export function PdfProtectUnlockTool() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#E4E5E7]">
+              <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -336,7 +336,7 @@ export function PdfProtectUnlockTool() {
           ) : (
             <div className="space-y-4">
               <div>
-                <label htmlFor="pdf-unlock-pw" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="pdf-unlock-pw" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Current PDF Password (leave blank if only owner-restricted)
                 </label>
                 <input
@@ -363,9 +363,9 @@ export function PdfProtectUnlockTool() {
 
           {busy && (
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{statusLabel}</span>
-                <span className="tabular-nums text-white">{progress}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
               </div>
               <div className="rz-progress">
                 <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -374,18 +374,18 @@ export function PdfProtectUnlockTool() {
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {error}
             </p>
           )}
 
           {result && (
-            <div className="rounded-xl border border-[#2A2C30] bg-[#1A1B1E] p-4 text-sm text-[#E4E5E7]">
-              <p className="inline-flex items-center gap-2 font-semibold text-white">
+            <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] p-4 text-sm text-[#2E3035] dark:text-[#E4E5E7]">
+              <p className="inline-flex items-center gap-2 font-semibold text-[#18191B] dark:text-white">
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {result.filename} ({formatBytes(result.size)})
               </p>
-              <p className="mt-1 text-xs text-[#95979D]">{result.note}</p>
+              <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">{result.note}</p>
             </div>
           )}
         </div>

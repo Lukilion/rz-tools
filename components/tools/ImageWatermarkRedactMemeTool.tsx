@@ -275,28 +275,28 @@ export function ImageWatermarkRedactMemeTool() {
 
       {imgEl && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4 lg:col-span-8">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4 lg:col-span-8">
             <canvas
               ref={canvasRef}
               onPointerDown={handleCanvasDown}
               onPointerMove={handleCanvasMove}
               onPointerUp={handleCanvasUp}
-              className={`max-h-[480px] max-w-full rounded-lg border border-[#2A2C30] object-contain ${
+              className={`max-h-[480px] max-w-full rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] object-contain ${
                 tab === 'redact' ? 'cursor-crosshair touch-none' : ''
               }`}
             />
             {tab === 'redact' && (
-              <p className="mt-2.5 text-xs text-[#95979D]">
+              <p className="mt-2.5 text-xs text-[#5F6268] dark:text-[#95979D]">
                 Click and drag directly over faces, emails, license plates, or numbers to redact them.
               </p>
             )}
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-4">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-4">
             {tab === 'watermark' && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="img-wm-txt" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="img-wm-txt" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Watermark Text
                   </label>
                   <input
@@ -309,7 +309,7 @@ export function ImageWatermarkRedactMemeTool() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="img-wm-pos" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="img-wm-pos" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Placement
                   </label>
                   <select
@@ -318,14 +318,14 @@ export function ImageWatermarkRedactMemeTool() {
                     onChange={(e) => setWmPos(e.target.value as WmPosition)}
                     className="rz-input mt-1 text-sm"
                   >
-                    <option value="bottom-right" className="bg-[#1A1B1E]">Bottom Right</option>
-                    <option value="center" className="bg-[#1A1B1E]">Centered</option>
-                    <option value="tiled" className="bg-[#1A1B1E]">Tiled Diagonal</option>
+                    <option value="bottom-right" className="bg-white dark:bg-[#1A1B1E]">Bottom Right</option>
+                    <option value="center" className="bg-white dark:bg-[#1A1B1E]">Centered</option>
+                    <option value="tiled" className="bg-white dark:bg-[#1A1B1E]">Tiled Diagonal</option>
                   </select>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="img-wm-sz" className="block text-xs text-[#95979D]">
+                    <label htmlFor="img-wm-sz" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                       Size ({wmSize})
                     </label>
                     <input
@@ -339,7 +339,7 @@ export function ImageWatermarkRedactMemeTool() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="img-wm-op" className="block text-xs text-[#95979D]">
+                    <label htmlFor="img-wm-op" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                       Opacity ({wmOpacity}%)
                     </label>
                     <input
@@ -354,7 +354,7 @@ export function ImageWatermarkRedactMemeTool() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="img-wm-clr" className="block text-xs text-[#95979D]">
+                  <label htmlFor="img-wm-clr" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                     Text Color
                   </label>
                   <input
@@ -362,7 +362,7 @@ export function ImageWatermarkRedactMemeTool() {
                     type="color"
                     value={wmColor}
                     onChange={(e) => setWmColor(e.target.value)}
-                    className="mt-1 h-9 w-16 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                    className="mt-1 h-9 w-16 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
                   />
                 </div>
               </div>
@@ -370,7 +370,7 @@ export function ImageWatermarkRedactMemeTool() {
 
             {tab === 'redact' && (
               <div className="space-y-3">
-                <p className="text-xs font-medium text-[#E4E5E7]">Redaction Brush Style</p>
+                <p className="text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">Redaction Brush Style</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(['pixelate', 'blur', 'solid'] as RedactStyle[]).map((st) => (
                     <button
@@ -379,8 +379,8 @@ export function ImageWatermarkRedactMemeTool() {
                       onClick={() => setRedactStyle(st)}
                       className={`rounded-lg border py-1.5 text-xs font-semibold capitalize cursor-pointer ${
                         redactStyle === st
-                          ? 'border-white bg-white text-[#0E0F12]'
-                          : 'border-[#2A2C30] bg-[#1A1B1E] text-[#E4E5E7]'
+                          ? 'border-[#222325] bg-[#222325] text-white dark:border-white dark:bg-white dark:text-[#0E0F12]'
+                          : 'border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] text-[#2E3035] dark:text-[#E4E5E7]'
                       }`}
                     >
                       {st}
@@ -413,7 +413,7 @@ export function ImageWatermarkRedactMemeTool() {
             {tab === 'meme' && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="meme-top" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="meme-top" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Top Caption
                   </label>
                   <input
@@ -426,7 +426,7 @@ export function ImageWatermarkRedactMemeTool() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="meme-bottom" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="meme-bottom" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Bottom Caption
                   </label>
                   <input
@@ -439,7 +439,7 @@ export function ImageWatermarkRedactMemeTool() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="meme-size" className="block text-xs text-[#95979D]">
+                  <label htmlFor="meme-size" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                     Caption Size ({memeSize})
                   </label>
                   <input
@@ -460,7 +460,7 @@ export function ImageWatermarkRedactMemeTool() {
               Export Edited PNG
             </button>
 
-            {lastSaved && <p className="text-xs text-[#95979D]">Saved {lastSaved}</p>}
+            {lastSaved && <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Saved {lastSaved}</p>}
           </div>
         </div>
       )}

@@ -118,8 +118,8 @@ export function InvoiceGeneratorTool() {
       {/* Editor Controls (Hidden on Print) */}
       <div className="no-print space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-            <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
+            <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#e1e4e6]" aria-hidden="true" />
             Always free &amp; private: invoice data stays exclusively inside your browser.
           </p>
           <button
@@ -133,10 +133,10 @@ export function InvoiceGeneratorTool() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="space-y-3 rounded-2xl border border-white/12 bg-black/20 p-4">
+          <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-white">From (Your Business)</h2>
-              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#e1e4e6] hover:text-white cursor-pointer">
+              <h2 className="text-sm font-semibold text-[#18191B] dark:text-white">From (Your Business)</h2>
+              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white cursor-pointer">
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                 {logoUrl ? 'Change Logo' : 'Add Logo'}
                 <input
@@ -165,8 +165,8 @@ export function InvoiceGeneratorTool() {
             />
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-white/12 bg-black/20 p-4">
-            <h2 className="text-sm font-semibold text-white">Bill To (Client)</h2>
+          <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4">
+            <h2 className="text-sm font-semibold text-[#18191B] dark:text-white">Bill To (Client)</h2>
             <input
               type="text"
               aria-label="Client name"
@@ -188,7 +188,7 @@ export function InvoiceGeneratorTool() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div>
-            <label htmlFor="inv-num" className="block text-xs font-medium text-[#e1e4e6]">
+            <label htmlFor="inv-num" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
               Invoice #
             </label>
             <input
@@ -201,7 +201,7 @@ export function InvoiceGeneratorTool() {
             />
           </div>
           <div>
-            <label htmlFor="inv-currency" className="block text-xs font-medium text-[#e1e4e6]">
+            <label htmlFor="inv-currency" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
               Currency
             </label>
             <select
@@ -211,14 +211,14 @@ export function InvoiceGeneratorTool() {
               className="rz-input mt-1.5"
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+                <option key={c.code} value={c.code} className="bg-white dark:bg-[#1A1B1E]">
                   {c.code} ({c.symbol.trim()})
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="inv-issue" className="block text-xs font-medium text-[#e1e4e6]">
+            <label htmlFor="inv-issue" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
               Issue Date
             </label>
             <input
@@ -230,7 +230,7 @@ export function InvoiceGeneratorTool() {
             />
           </div>
           <div>
-            <label htmlFor="inv-due" className="block text-xs font-medium text-[#e1e4e6]">
+            <label htmlFor="inv-due" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
               Due Date
             </label>
             <input
@@ -244,9 +244,9 @@ export function InvoiceGeneratorTool() {
         </div>
 
         {/* Line Items Editor */}
-        <div className="space-y-3 rounded-2xl border border-white/12 bg-black/20 p-4">
+        <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Line Items</h2>
+            <h2 className="text-sm font-semibold text-[#18191B] dark:text-white">Line Items</h2>
             <button
               type="button"
               onClick={addItem}
@@ -303,7 +303,7 @@ export function InvoiceGeneratorTool() {
                     onClick={() => removeItem(item.id)}
                     aria-label="Remove line item"
                     disabled={items.length === 1}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9da7b3] hover:bg-white/10 hover:text-white disabled:opacity-30 cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#5F6268] dark:text-[#9da7b3] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#18191B] dark:hover:text-white disabled:opacity-30 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -312,9 +312,9 @@ export function InvoiceGeneratorTool() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 border-t border-[#E4E5E7] dark:border-white/10 pt-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="inv-tax" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="inv-tax" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Tax (%)
               </label>
               <input
@@ -330,7 +330,7 @@ export function InvoiceGeneratorTool() {
               />
             </div>
             <div>
-              <label htmlFor="inv-discount" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="inv-discount" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Discount (%)
               </label>
               <input
@@ -346,7 +346,7 @@ export function InvoiceGeneratorTool() {
               />
             </div>
             <div>
-              <label htmlFor="inv-notes" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="inv-notes" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Payment Notes
               </label>
               <input

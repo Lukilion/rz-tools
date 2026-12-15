@@ -15,22 +15,22 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#95979D]">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5F6268] dark:text-[#95979D]">
         Bringing Visions to Life
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#18191B] dark:text-white sm:text-4xl">
         About Reliablz Tools
       </h1>
 
-      <div className="glass-card mt-8 space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-[#E5E7EB]">
+      <div className="glass-card mt-8 space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-[#2E3035] dark:text-[#E5E7EB]">
         <p>
-          <strong className="text-white">Reliablz Tools</strong> (tools.reliablzz.com)
+          <strong className="text-[#18191B] dark:text-white">Reliablz Tools</strong> (tools.reliablzz.com)
           is the browser-native productivity companion to the{' '}
           <a
             href={MARKETPLACE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-white underline underline-offset-4"
+            className="font-medium text-[#18191B] dark:text-white underline underline-offset-4"
           >
             Reliablz Expert Marketplace
           </a>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             href={BRAND_HUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-white underline underline-offset-4"
+            className="font-medium text-[#18191B] dark:text-white underline underline-offset-4"
           >
             Reliablz brand system
           </a>

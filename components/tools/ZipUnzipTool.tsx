@@ -171,10 +171,10 @@ export function ZipUnzipTool() {
           />
 
           {filesToZip.length > 0 && (
-            <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+            <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="zip-name" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="zip-name" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Archive Filename
                   </label>
                   <input
@@ -187,9 +187,9 @@ export function ZipUnzipTool() {
                   />
                 </div>
                 <div>
-                  <div className="flex justify-between text-xs text-[#95979D]">
+                  <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                     <label htmlFor="zip-level">Compression Level</label>
-                    <span className="tabular-nums text-white">
+                    <span className="tabular-nums text-[#18191B] dark:text-white">
                       {compressionLevel === 0 ? 'Store (Fastest)' : `Deflate ${compressionLevel}`}
                     </span>
                   </div>
@@ -205,20 +205,20 @@ export function ZipUnzipTool() {
                 </div>
               </div>
 
-              <div className="max-h-52 space-y-1.5 overflow-y-auto rounded-xl border border-[#2A2C30] bg-[#141519] p-3">
+              <div className="max-h-52 space-y-1.5 overflow-y-auto rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3">
                 {filesToZip.map((f, idx) => (
                   <div
                     key={`${f.name}-${idx}`}
-                    className="flex items-center justify-between gap-2 text-xs text-[#E4E5E7]"
+                    className="flex items-center justify-between gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7]"
                   >
                     <span className="truncate">{f.name}</span>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[#95979D] tabular-nums">{formatBytes(f.size)}</span>
+                      <span className="text-[#5F6268] dark:text-[#95979D] tabular-nums">{formatBytes(f.size)}</span>
                       <button
                         type="button"
                         onClick={() => setFilesToZip((prev) => prev.filter((_, i) => i !== idx))}
                         aria-label={`Remove ${f.name}`}
-                        className="text-[#95979D] hover:text-amber-200 cursor-pointer"
+                        className="text-[#5F6268] dark:text-[#95979D] hover:text-amber-200 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -257,8 +257,8 @@ export function ZipUnzipTool() {
               )}
 
               {createdInfo && (
-                <p className="text-xs text-[#E4E5E7]">
-                  Saved <span className="font-semibold text-white">{createdInfo.filename}</span> ({formatBytes(createdInfo.size)}).
+                <p className="text-xs text-[#2E3035] dark:text-[#E4E5E7]">
+                  Saved <span className="font-semibold text-[#18191B] dark:text-white">{createdInfo.filename}</span> ({formatBytes(createdInfo.size)}).
                 </p>
               )}
             </div>
@@ -277,31 +277,31 @@ export function ZipUnzipTool() {
           />
 
           {readingZip && (
-            <p className="flex items-center gap-2 text-sm text-[#E4E5E7]">
+            <p className="flex items-center gap-2 text-sm text-[#2E3035] dark:text-[#E4E5E7]">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               Reading ZIP contents...
             </p>
           )}
 
           {entries.length > 0 && (
-            <div className="space-y-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+            <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-semibold text-white">{zipFileName}</span>
-                <span className="text-xs text-[#95979D] tabular-nums">
+                <span className="font-semibold text-[#18191B] dark:text-white">{zipFileName}</span>
+                <span className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">
                   {entries.length} file{entries.length === 1 ? '' : 's'}
                 </span>
               </div>
 
-              <div className="max-h-80 divide-y divide-[#2A2C30] overflow-y-auto rounded-xl border border-[#2A2C30] bg-[#141519]">
+              <div className="max-h-80 divide-y divide-[#E4E5E7] dark:divide-[#2A2C30] overflow-y-auto rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519]">
                 {entries.map((entry) => (
                   <div
                     key={entry.name}
                     className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-mono text-[#E4E5E7]">{entry.name}</p>
+                      <p className="truncate font-mono text-[#2E3035] dark:text-[#E4E5E7]">{entry.name}</p>
                       {entry.size > 0 && (
-                        <p className="text-[11px] text-[#95979D] tabular-nums">
+                        <p className="text-[11px] text-[#5F6268] dark:text-[#95979D] tabular-nums">
                           {formatBytes(entry.size)}
                         </p>
                       )}
@@ -323,7 +323,7 @@ export function ZipUnzipTool() {
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
           {error}
         </p>
       )}

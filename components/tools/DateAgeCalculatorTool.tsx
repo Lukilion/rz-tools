@@ -144,9 +144,9 @@ export function DateAgeCalculatorTool() {
 
       {tab === 'age' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
             <div>
-              <label htmlFor="age-dob" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="age-dob" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Date of Birth
               </label>
               <input
@@ -158,7 +158,7 @@ export function DateAgeCalculatorTool() {
               />
             </div>
             <div>
-              <label htmlFor="age-ref" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="age-ref" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Calculate Age On
               </label>
               <input
@@ -178,38 +178,38 @@ export function DateAgeCalculatorTool() {
             </button>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-7">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-7">
             {ageCalc && (
               <>
-                <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-5">
-                  <p className="text-xs uppercase tracking-wider text-[#95979D]">Exact Age</p>
-                  <p className="mt-1.5 font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-5">
+                  <p className="text-xs uppercase tracking-wider text-[#5F6268] dark:text-[#95979D]">Exact Age</p>
+                  <p className="mt-1.5 font-mono text-2xl font-bold text-[#18191B] dark:text-white tabular-nums sm:text-3xl">
                     {ageCalc.years} yrs · {ageCalc.months} mos · {ageCalc.days} days
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Total Days</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Total Days</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {ageCalc.totalDays.toLocaleString()}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Total Weeks</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Total Weeks</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {ageCalc.weeks.toLocaleString()}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Next Birthday</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Next Birthday</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {ageCalc.daysUntilBirthday} days
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-[#95979D]">
-                  Born on a <span className="font-semibold text-white">{ageCalc.bornWeekday}</span> · Approximately{' '}
-                  <span className="font-mono text-white tabular-nums">
+                <p className="text-xs text-[#5F6268] dark:text-[#95979D]">
+                  Born on a <span className="font-semibold text-[#18191B] dark:text-white">{ageCalc.bornWeekday}</span> · Approximately{' '}
+                  <span className="font-mono text-[#18191B] dark:text-white tabular-nums">
                     {(ageCalc.totalDays * 24).toLocaleString()}
                   </span>{' '}
                   hours lived.
@@ -222,9 +222,9 @@ export function DateAgeCalculatorTool() {
 
       {tab === 'diff' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
             <div>
-              <label htmlFor="diff-start" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="diff-start" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Start Date
               </label>
               <input
@@ -236,7 +236,7 @@ export function DateAgeCalculatorTool() {
               />
             </div>
             <div>
-              <label htmlFor="diff-end" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="diff-end" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 End Date
               </label>
               <input
@@ -249,31 +249,31 @@ export function DateAgeCalculatorTool() {
             </div>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-7">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-7">
             {diffCalc && (
               <>
-                <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-5">
-                  <p className="text-xs uppercase tracking-wider text-[#95979D]">Calendar Duration</p>
-                  <p className="mt-1.5 font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-5">
+                  <p className="text-xs uppercase tracking-wider text-[#5F6268] dark:text-[#95979D]">Calendar Duration</p>
+                  <p className="mt-1.5 font-mono text-2xl font-bold text-[#18191B] dark:text-white tabular-nums sm:text-3xl">
                     {diffCalc.years} yrs · {diffCalc.months} mos · {diffCalc.days} days
                   </p>
                 </div>
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Total Days</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Total Days</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {diffCalc.totalDays.toLocaleString()}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Full Weeks</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Full Weeks</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {diffCalc.weeks.toLocaleString()}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-                    <p className="text-xs text-[#95979D]">Business Days</p>
-                    <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+                  <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Business Days</p>
+                    <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                       {diffCalc.businessDays.toLocaleString()}
                     </p>
                   </div>
@@ -286,9 +286,9 @@ export function DateAgeCalculatorTool() {
 
       {tab === 'offset' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
             <div>
-              <label htmlFor="off-base" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="off-base" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Starting Date
               </label>
               <input
@@ -301,7 +301,7 @@ export function DateAgeCalculatorTool() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="off-dir" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="off-dir" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Operation
                 </label>
                 <select
@@ -310,12 +310,12 @@ export function DateAgeCalculatorTool() {
                   onChange={(e) => setOffsetDir(e.target.value as 'add' | 'sub')}
                   className="rz-input mt-1.5 text-sm"
                 >
-                  <option value="add" className="bg-[#1A1B1E]">Add (+)</option>
-                  <option value="sub" className="bg-[#1A1B1E]">Subtract (−)</option>
+                  <option value="add" className="bg-white dark:bg-[#1A1B1E]">Add (+)</option>
+                  <option value="sub" className="bg-white dark:bg-[#1A1B1E]">Subtract (−)</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="off-days" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="off-days" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Number of Days
                 </label>
                 <input
@@ -331,14 +331,14 @@ export function DateAgeCalculatorTool() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-6 lg:col-span-7">
+          <div className="flex flex-col justify-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-6 lg:col-span-7">
             {offsetResult && (
               <>
-                <p className="text-xs uppercase tracking-wider text-[#95979D]">Resulting Date</p>
-                <p className="mt-2 font-heading text-2xl font-bold text-white sm:text-3xl">
+                <p className="text-xs uppercase tracking-wider text-[#5F6268] dark:text-[#95979D]">Resulting Date</p>
+                <p className="mt-2 font-heading text-2xl font-bold text-[#18191B] dark:text-white sm:text-3xl">
                   {offsetResult.readable}
                 </p>
-                <p className="mt-2 font-mono text-sm text-[#95979D]">{offsetResult.iso}</p>
+                <p className="mt-2 font-mono text-sm text-[#5F6268] dark:text-[#95979D]">{offsetResult.iso}</p>
               </>
             )}
           </div>

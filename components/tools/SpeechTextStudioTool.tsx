@@ -220,9 +220,9 @@ export function SpeechTextStudioTool() {
       </div>
 
       {mode === 'tts' ? (
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div>
-            <label htmlFor="tts-input" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="tts-input" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Text to Read Aloud
             </label>
             <textarea
@@ -237,7 +237,7 @@ export function SpeechTextStudioTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="tts-voice" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="tts-voice" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 System Voice
               </label>
               <select
@@ -246,9 +246,9 @@ export function SpeechTextStudioTool() {
                 onChange={(e) => setSelectedVoiceUri(e.target.value)}
                 className="rz-input mt-1.5 text-xs"
               >
-                <option value="" className="bg-[#1A1B1E]">Default Browser Voice</option>
+                <option value="" className="bg-white dark:bg-[#1A1B1E]">Default Browser Voice</option>
                 {voices.map((v) => (
-                  <option key={v.voiceURI} value={v.voiceURI} className="bg-[#1A1B1E]">
+                  <option key={v.voiceURI} value={v.voiceURI} className="bg-white dark:bg-[#1A1B1E]">
                     {v.name} ({v.lang})
                   </option>
                 ))}
@@ -256,9 +256,9 @@ export function SpeechTextStudioTool() {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <label htmlFor="tts-rate">Speed</label>
-                <span className="tabular-nums text-white">{rate.toFixed(1)}×</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{rate.toFixed(1)}×</span>
               </div>
               <input
                 id="tts-rate"
@@ -273,9 +273,9 @@ export function SpeechTextStudioTool() {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <label htmlFor="tts-pitch">Pitch</label>
-                <span className="tabular-nums text-white">{pitch.toFixed(1)}</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{pitch.toFixed(1)}</span>
               </div>
               <input
                 id="tts-pitch"
@@ -312,16 +312,16 @@ export function SpeechTextStudioTool() {
           </div>
 
           {ttsError && (
-            <p role="alert" className="text-xs text-amber-200">
+            <p role="alert" className="text-xs text-amber-900 dark:text-amber-200">
               {ttsError}
             </p>
           )}
         </div>
       ) : (
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-[200px]">
-              <label htmlFor="stt-lang" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="stt-lang" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Spoken Language
               </label>
               <select
@@ -332,7 +332,7 @@ export function SpeechTextStudioTool() {
                 className="rz-input mt-1.5 text-sm"
               >
                 {DICTATION_LANGS.map((l) => (
-                  <option key={l.code} value={l.code} className="bg-[#1A1B1E]">
+                  <option key={l.code} value={l.code} className="bg-white dark:bg-[#1A1B1E]">
                     {l.label}
                   </option>
                 ))}
@@ -353,7 +353,7 @@ export function SpeechTextStudioTool() {
           </div>
 
           <div>
-            <label htmlFor="stt-output" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="stt-output" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Live Transcript {listening && '· Listening...'}
             </label>
             <textarea
@@ -396,15 +396,15 @@ export function SpeechTextStudioTool() {
           </div>
 
           {sttError && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-xs text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-xs text-amber-900 dark:text-amber-100">
               {sttError}
             </p>
           )}
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
-        <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
         Powered by your browser&apos;s native Web Speech API — zero third-party voice accounts or subscriptions required.
       </p>
     </div>

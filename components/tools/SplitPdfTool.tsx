@@ -166,12 +166,12 @@ export function SplitPdfTool() {
       />
 
       {pdfFile && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white tabular-nums">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
               {pdfFile.name}
               {pageCount !== null && (
-                <span className="text-[#9da7b3]">
+                <span className="text-[#5F6268] dark:text-[#9da7b3]">
                   {' '}
                   · {pageCount} {pageCount === 1 ? 'page' : 'pages'} ·{' '}
                   {formatBytes(pdfFile.size)}
@@ -194,14 +194,14 @@ export function SplitPdfTool() {
             </button>
           </div>
 
-          <div className="inline-flex rounded-full border border-white/15 bg-black/20 p-1">
+          <div className="inline-flex rounded-full border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 p-1">
             <button
               type="button"
               onClick={() => setMode('range')}
               className={`rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer ${
                 mode === 'range'
-                  ? 'bg-white text-[#242a33]'
-                  : 'text-[#e1e4e6] hover:text-white'
+                  ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                  : 'text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white'
               }`}
             >
               Extract Page Range
@@ -211,8 +211,8 @@ export function SplitPdfTool() {
               onClick={() => setMode('all')}
               className={`rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer ${
                 mode === 'all'
-                  ? 'bg-white text-[#242a33]'
-                  : 'text-[#e1e4e6] hover:text-white'
+                  ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                  : 'text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white'
               }`}
             >
               Split Every Page (ZIP)
@@ -221,7 +221,7 @@ export function SplitPdfTool() {
 
           {mode === 'range' && (
             <div className="max-w-md">
-              <label htmlFor="split-range" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="split-range" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Pages to Extract (e.g. 1-3, 5)
               </label>
               <input
@@ -255,7 +255,7 @@ export function SplitPdfTool() {
           </button>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -263,10 +263,10 @@ export function SplitPdfTool() {
       )}
 
       {singleResult && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-white">{singleResult.filename}</p>
-            <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white">{singleResult.filename}</p>
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
               {singleResult.pages} extracted {singleResult.pages === 1 ? 'page' : 'pages'} ·{' '}
               {formatBytes(singleResult.blob.size)}
             </p>
@@ -283,12 +283,12 @@ export function SplitPdfTool() {
       )}
 
       {splitPages.length > 0 && pdfFile && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-white tabular-nums">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white tabular-nums">
               {splitPages.length} individual PDF files ready
             </p>
-            <p className="mt-1 text-xs text-[#9da7b3]">
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3]">
               Packaged cleanly as a single ZIP archive.
             </p>
           </div>

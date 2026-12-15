@@ -130,7 +130,7 @@ export function ColorContrastConverterTool() {
     <div className="space-y-8">
       {/* 1. HEX / RGB / HSL / CMYK Converter */}
       <section className="space-y-4">
-        <h2 className="text-base font-semibold text-white">
+        <h2 className="text-base font-semibold text-[#18191B] dark:text-white">
           1. Color Space Converter (HEX · RGB · HSL · CMYK)
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
@@ -140,7 +140,7 @@ export function ColorContrastConverterTool() {
               aria-label="Pick source color"
               value={normalizedHex.length === 7 ? normalizedHex : '#353c47'}
               onChange={(e) => setColorHex(e.target.value)}
-              className="h-12 w-14 cursor-pointer rounded-xl border border-white/20 bg-transparent shrink-0"
+              className="h-12 w-14 cursor-pointer rounded-xl border border-[#D0D2D6] dark:border-white/20 bg-transparent shrink-0"
             />
             <input
               type="text"
@@ -156,11 +156,11 @@ export function ColorContrastConverterTool() {
             {colorFormats.map((fmt) => (
               <div
                 key={fmt.key}
-                className="flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-black/20 px-4 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 px-4 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] text-[#9da7b3]">{fmt.label}</p>
-                  <p className="truncate font-mono text-xs font-medium text-white tabular-nums">
+                  <p className="text-[11px] text-[#5F6268] dark:text-[#9da7b3]">{fmt.label}</p>
+                  <p className="truncate font-mono text-xs font-medium text-[#18191B] dark:text-white tabular-nums">
                     {fmt.value}
                   </p>
                 </div>
@@ -168,10 +168,10 @@ export function ColorContrastConverterTool() {
                   type="button"
                   onClick={() => copyText(fmt.key, fmt.value)}
                   aria-label={`Copy ${fmt.label}`}
-                  className="rounded-lg p-1.5 text-[#9da7b3] hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="rounded-lg p-1.5 text-[#5F6268] dark:text-[#9da7b3] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#18191B] dark:hover:text-white cursor-pointer"
                 >
                   {copiedKey === fmt.key ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-300" />
+                    <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -183,9 +183,9 @@ export function ColorContrastConverterTool() {
       </section>
 
       {/* 2. WCAG AA/AAA Contrast Checker */}
-      <section className="space-y-4 border-t border-white/12 pt-6">
+      <section className="space-y-4 border-t border-[#E4E5E7] dark:border-white/12 pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-white">
+          <h2 className="text-base font-semibold text-[#18191B] dark:text-white">
             2. WCAG 2.1 Contrast Checker
           </h2>
           <button
@@ -205,7 +205,7 @@ export function ColorContrastConverterTool() {
           <div className="space-y-4 lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="wcag-fg" className="block text-xs text-[#e1e4e6]">
+                <label htmlFor="wcag-fg" className="block text-xs text-[#2E3035] dark:text-[#e1e4e6]">
                   Text Color
                 </label>
                 <div className="mt-1.5 flex items-center gap-2">
@@ -214,7 +214,7 @@ export function ColorContrastConverterTool() {
                     type="color"
                     value={fgHex}
                     onChange={(e) => setFgHex(e.target.value)}
-                    className="h-10 w-10 cursor-pointer rounded border border-white/20 bg-transparent"
+                    className="h-10 w-10 cursor-pointer rounded border border-[#D0D2D6] dark:border-white/20 bg-transparent"
                   />
                   <input
                     type="text"
@@ -227,7 +227,7 @@ export function ColorContrastConverterTool() {
                 </div>
               </div>
               <div>
-                <label htmlFor="wcag-bg" className="block text-xs text-[#e1e4e6]">
+                <label htmlFor="wcag-bg" className="block text-xs text-[#2E3035] dark:text-[#e1e4e6]">
                   Background
                 </label>
                 <div className="mt-1.5 flex items-center gap-2">
@@ -236,7 +236,7 @@ export function ColorContrastConverterTool() {
                     type="color"
                     value={bgHex}
                     onChange={(e) => setBgHex(e.target.value)}
-                    className="h-10 w-10 cursor-pointer rounded border border-white/20 bg-transparent"
+                    className="h-10 w-10 cursor-pointer rounded border border-[#D0D2D6] dark:border-white/20 bg-transparent"
                   />
                   <input
                     type="text"
@@ -250,18 +250,18 @@ export function ColorContrastConverterTool() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/12 bg-black/25 p-4">
-              <p className="text-xs text-[#9da7b3]">Contrast Ratio</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-white tabular-nums">
+            <div className="rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#EFEFF2] dark:bg-black/25 p-4">
+              <p className="text-xs text-[#5F6268] dark:text-[#9da7b3]">Contrast Ratio</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-[#18191B] dark:text-white tabular-nums">
                 {ratio.toFixed(2)} : 1
               </p>
               <ul className="mt-3 space-y-1.5 text-xs">
                 {wcagChecks.map((chk) => (
                   <li key={chk.label} className="flex items-center justify-between">
-                    <span className="text-[#e1e4e6]">{chk.label}</span>
+                    <span className="text-[#2E3035] dark:text-[#e1e4e6]">{chk.label}</span>
                     <span
                       className={`font-semibold ${
-                        chk.pass ? 'text-emerald-300' : 'text-amber-300'
+                        chk.pass ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'
                       }`}
                     >
                       {chk.pass ? 'PASS' : 'FAIL'}
@@ -273,7 +273,7 @@ export function ColorContrastConverterTool() {
           </div>
 
           <div
-            className="flex flex-col justify-center rounded-2xl border border-white/15 p-6 lg:col-span-7"
+            className="flex flex-col justify-center rounded-2xl border border-[#D8DAE0] dark:border-white/15 p-6 lg:col-span-7"
             style={{ backgroundColor: bgHex, color: fgHex }}
           >
             <p className="font-editorial text-lg italic opacity-90">
@@ -292,12 +292,12 @@ export function ColorContrastConverterTool() {
       </section>
 
       {/* 3. CSS Gradient Builder */}
-      <section className="space-y-4 border-t border-white/12 pt-6">
+      <section className="space-y-4 border-t border-[#E4E5E7] dark:border-white/12 pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-white">
+          <h2 className="text-base font-semibold text-[#18191B] dark:text-white">
             3. CSS Gradient Builder
           </h2>
-          <div className="inline-flex rounded-full border border-white/15 bg-black/20 p-1">
+          <div className="inline-flex rounded-full border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 p-1">
             {(['linear', 'radial'] as const).map((t) => (
               <button
                 key={t}
@@ -305,8 +305,8 @@ export function ColorContrastConverterTool() {
                 onClick={() => setGradType(t)}
                 className={`rounded-full px-3.5 py-1 text-xs font-medium capitalize cursor-pointer ${
                   gradType === t
-                    ? 'bg-white text-[#242a33]'
-                    : 'text-[#e1e4e6] hover:text-white'
+                    ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                    : 'text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white'
                 }`}
               >
                 {t}
@@ -316,13 +316,13 @@ export function ColorContrastConverterTool() {
         </div>
 
         <div
-          className="h-32 w-full rounded-2xl border border-white/15 shadow-inner"
+          className="h-32 w-full rounded-2xl border border-[#D8DAE0] dark:border-white/15 shadow-inner"
           style={{ background: gradientCss }}
         />
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div>
-            <label htmlFor="g-start" className="block text-xs text-[#e1e4e6]">
+            <label htmlFor="g-start" className="block text-xs text-[#2E3035] dark:text-[#e1e4e6]">
               Start Stop
             </label>
             <input
@@ -330,11 +330,11 @@ export function ColorContrastConverterTool() {
               type="color"
               value={gradStart}
               onChange={(e) => setGradStart(e.target.value)}
-              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-white/20 bg-transparent"
+              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-[#D0D2D6] dark:border-white/20 bg-transparent"
             />
           </div>
           <div>
-            <label htmlFor="g-mid" className="block text-xs text-[#e1e4e6]">
+            <label htmlFor="g-mid" className="block text-xs text-[#2E3035] dark:text-[#e1e4e6]">
               Middle Stop
             </label>
             <input
@@ -342,11 +342,11 @@ export function ColorContrastConverterTool() {
               type="color"
               value={gradMid}
               onChange={(e) => setGradMid(e.target.value)}
-              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-white/20 bg-transparent"
+              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-[#D0D2D6] dark:border-white/20 bg-transparent"
             />
           </div>
           <div>
-            <label htmlFor="g-end" className="block text-xs text-[#e1e4e6]">
+            <label htmlFor="g-end" className="block text-xs text-[#2E3035] dark:text-[#e1e4e6]">
               End Stop
             </label>
             <input
@@ -354,13 +354,13 @@ export function ColorContrastConverterTool() {
               type="color"
               value={gradEnd}
               onChange={(e) => setGradEnd(e.target.value)}
-              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-white/20 bg-transparent"
+              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-[#D0D2D6] dark:border-white/20 bg-transparent"
             />
           </div>
           <div>
             <div className="flex justify-between text-xs">
-              <label htmlFor="g-angle" className="text-[#e1e4e6]">Angle</label>
-              <span className="tabular-nums text-white">{gradAngle}°</span>
+              <label htmlFor="g-angle" className="text-[#2E3035] dark:text-[#e1e4e6]">Angle</label>
+              <span className="tabular-nums text-[#18191B] dark:text-white">{gradAngle}°</span>
             </div>
             <input
               id="g-angle"
@@ -375,8 +375,8 @@ export function ColorContrastConverterTool() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-white/12 bg-black/25 p-4 sm:flex-row sm:items-center">
-          <code className="break-all font-mono text-xs text-[#e1e4e6]">
+        <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#EFEFF2] dark:bg-black/25 p-4 sm:flex-row sm:items-center">
+          <code className="break-all font-mono text-xs text-[#2E3035] dark:text-[#e1e4e6]">
             background: {gradientCss};
           </code>
           <button
@@ -386,7 +386,7 @@ export function ColorContrastConverterTool() {
           >
             {copiedKey === 'gradient' ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-300" />
+                <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
                 Copied CSS
               </>
             ) : (
@@ -399,8 +399,8 @@ export function ColorContrastConverterTool() {
         </div>
       </section>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
+        <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#e1e4e6]" aria-hidden="true" />
         Always free · Color math and WCAG luminance checks compute locally in real time.
       </p>
     </div>

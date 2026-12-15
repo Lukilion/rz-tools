@@ -168,7 +168,7 @@ export function ImageColorPickerTool() {
 
       {imgEl && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4 lg:col-span-7">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4 lg:col-span-7">
             <canvas
               ref={canvasRef}
               onMouseMove={(e) => {
@@ -180,27 +180,27 @@ export function ImageColorPickerTool() {
                 const c = sampleAtEvent(e);
                 if (c) setPicked(c);
               }}
-              className="max-h-[440px] max-w-full cursor-crosshair rounded-lg border border-[#2A2C30] object-contain"
+              className="max-h-[440px] max-w-full cursor-crosshair rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] object-contain"
             />
-            <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#95979D]">
-              <Pipette className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+            <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+              <Pipette className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
               Hover to preview live pixel · Click to lock swatch
             </p>
           </div>
 
-          <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+          <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
             {activeColor && (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div
                     style={{ backgroundColor: activeColor.hex }}
-                    className="h-14 w-14 shrink-0 rounded-xl border border-white/20 shadow"
+                    className="h-14 w-14 shrink-0 rounded-xl border border-[#D0D2D6] dark:border-white/20 shadow"
                   />
                   <div>
-                    <p className="text-xs text-[#95979D]">
+                    <p className="text-xs text-[#5F6268] dark:text-[#95979D]">
                       {hoverColor ? 'Live Pixel' : 'Selected Swatch'}
                     </p>
-                    <p className="font-mono text-lg font-bold text-white">{activeColor.hex}</p>
+                    <p className="font-mono text-lg font-bold text-[#18191B] dark:text-white">{activeColor.hex}</p>
                   </div>
                 </div>
 
@@ -213,18 +213,18 @@ export function ImageColorPickerTool() {
                     ].map((row) => (
                       <div
                         key={row.label}
-                        className="flex items-center justify-between rounded-xl border border-[#2A2C30] bg-[#141519] px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] px-3 py-2 text-xs"
                       >
-                        <span className="text-[#95979D]">{row.label}</span>
-                        <span className="font-mono text-white">{row.val}</span>
+                        <span className="text-[#5F6268] dark:text-[#95979D]">{row.label}</span>
+                        <span className="font-mono text-[#18191B] dark:text-white">{row.val}</span>
                         <button
                           type="button"
                           onClick={() => void copyValue(row.label, row.val)}
-                          className="text-[#95979D] hover:text-white cursor-pointer"
+                          className="text-[#5F6268] dark:text-[#95979D] hover:text-[#18191B] dark:hover:text-white cursor-pointer"
                           aria-label={`Copy ${row.label}`}
                         >
                           {copiedKey === row.label ? (
-                            <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+                            <Check className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                           )}
@@ -237,9 +237,9 @@ export function ImageColorPickerTool() {
             )}
 
             {palette.length > 0 && (
-              <div className="space-y-3 border-t border-[#2A2C30] pt-4">
+              <div className="space-y-3 border-t border-[#E4E5E7] dark:border-[#2A2C30] pt-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold text-white">Dominant Color Palette</p>
+                  <p className="text-xs font-semibold text-[#18191B] dark:text-white">Dominant Color Palette</p>
                   <button
                     type="button"
                     onClick={() =>
@@ -262,13 +262,13 @@ export function ImageColorPickerTool() {
                       key={swatch.hex}
                       type="button"
                       onClick={() => setPicked(swatch)}
-                      className="group flex flex-col items-center rounded-xl border border-[#2A2C30] bg-[#141519] p-1.5 hover:border-white/40 cursor-pointer"
+                      className="group flex flex-col items-center rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-1.5 hover:border-[#18191B]/40 dark:hover:border-white/40 cursor-pointer"
                     >
                       <span
                         style={{ backgroundColor: swatch.hex }}
-                        className="h-10 w-full rounded-lg border border-white/15"
+                        className="h-10 w-full rounded-lg border border-[#D8DAE0] dark:border-white/15"
                       />
-                      <span className="mt-1.5 font-mono text-[10px] text-[#E4E5E7]">
+                      <span className="mt-1.5 font-mono text-[10px] text-[#2E3035] dark:text-[#E4E5E7]">
                         {swatch.hex}
                       </span>
                     </button>

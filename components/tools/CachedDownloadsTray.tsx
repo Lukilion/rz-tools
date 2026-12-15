@@ -86,14 +86,14 @@ export function CachedDownloadsTray({ toolSlug }: CachedDownloadsTrayProps) {
   const pctLeft = Math.min(100, Math.max(0, (maxRemaining / DEFAULT_CACHE_TTL_MS) * 100));
 
   return (
-    <div className="mt-6 rounded-2xl border border-[#2A2C30] bg-[#121317] p-5">
+    <div className="mt-6 rounded-2xl border border-[#E4E5E7] bg-[#F7F7F7] p-5 dark:border-[#2A2C30] dark:bg-[#121317]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Clock className="h-4 w-4 text-[#95979D]" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#18191B] dark:text-white">
+            <Clock className="h-4 w-4 text-[#5F6268] dark:text-[#95979D]" aria-hidden="true" />
             Saved Downloads — Available for 15 Minutes ({records.length})
           </h2>
-          <p className="mt-1 text-xs text-[#95979D]">
+          <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">
             Stored locally in your browser cache &amp; cookies so you can re-download even after refreshing.
           </p>
         </div>
@@ -137,25 +137,25 @@ export function CachedDownloadsTray({ toolSlug }: CachedDownloadsTrayProps) {
           return (
             <div
               key={rec.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#2A2C30] bg-[#1A1B1E] p-3"
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#E4E5E7] bg-white p-3 dark:border-[#2A2C30] dark:bg-[#1A1B1E]"
             >
               <div className="flex min-w-0 items-center gap-3">
                 {thumbUrl ? (
                   <img
                     src={thumbUrl}
                     alt={`Cached preview of ${rec.filename}`}
-                    className="h-11 w-11 shrink-0 rounded-lg border border-[#2A2C30] bg-[#0E0F12] object-contain"
+                    className="h-11 w-11 shrink-0 rounded-lg border border-[#E4E5E7] bg-[#F7F7F7] object-contain dark:border-[#2A2C30] dark:bg-[#0E0F12]"
                   />
                 ) : (
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#2A2C30] bg-[#0E0F12] font-mono text-[10px] font-semibold uppercase text-[#95979D]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E4E5E7] bg-[#F7F7F7] font-mono text-[10px] font-semibold uppercase text-[#5F6268] dark:border-[#2A2C30] dark:bg-[#0E0F12] dark:text-[#95979D]">
                     {rec.filename.split('.').pop()?.slice(0, 4) || 'FILE'}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-white">
+                  <p className="truncate text-xs font-semibold text-[#18191B] dark:text-white">
                     {rec.filename}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#95979D] tabular-nums">
+                  <p className="mt-0.5 text-[11px] text-[#5F6268] dark:text-[#95979D] tabular-nums">
                     {formatBytes(rec.size)} · {formatCountdown(remainingMs)} left
                   </p>
                 </div>
@@ -175,7 +175,7 @@ export function CachedDownloadsTray({ toolSlug }: CachedDownloadsTrayProps) {
                   type="button"
                   onClick={() => void deleteCachedFile(rec.id, toolSlug)}
                   aria-label={`Remove ${rec.filename} from cache`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#95979D] hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#5F6268] hover:bg-black/5 hover:text-[#18191B] dark:text-[#95979D] dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

@@ -134,8 +134,8 @@ export function DevSeoUtilitiesTool() {
             }}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               tab === id
-                ? 'bg-white text-[#242a33]'
-                : 'border border-white/15 bg-black/20 text-[#e1e4e6] hover:bg-white/10'
+                ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                : 'border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10'
             }`}
           >
             {label}
@@ -157,12 +157,12 @@ export function DevSeoUtilitiesTool() {
             ].map(([label, val]) => (
               <div
                 key={String(label)}
-                className="rounded-xl border border-white/12 bg-black/25 p-3.5 text-center"
+                className="rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#EFEFF2] dark:bg-black/25 p-3.5 text-center"
               >
-                <p className="font-mono text-xl font-bold text-white tabular-nums">
+                <p className="font-mono text-xl font-bold text-[#18191B] dark:text-white tabular-nums">
                   {val}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#9da7b3]">{label}</p>
+                <p className="mt-0.5 text-[11px] text-[#5F6268] dark:text-[#9da7b3]">{label}</p>
               </div>
             ))}
           </div>
@@ -205,7 +205,7 @@ export function DevSeoUtilitiesTool() {
             >
               {copiedKey === 'json' ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-300" />
+                  <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
                   Copied
                 </>
               ) : (
@@ -234,11 +234,11 @@ export function DevSeoUtilitiesTool() {
           />
 
           {jsonError ? (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               Syntax error: {jsonError}
             </p>
           ) : (
-            <p className="text-xs text-emerald-300">
+            <p className="text-xs text-emerald-700 dark:text-emerald-300">
               Valid JSON ready to format or copy.
             </p>
           )}
@@ -248,8 +248,8 @@ export function DevSeoUtilitiesTool() {
       {/* 3. WEB CRYPTO PASSWORD GENERATOR */}
       {tab === 'password' && (
         <div className="space-y-5">
-          <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/30 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="break-all font-mono text-lg font-semibold text-white">
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#E8E9ED] dark:bg-black/30 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="break-all font-mono text-lg font-semibold text-[#18191B] dark:text-white">
               {password || 'Click Generate to create a secure password'}
             </p>
             <div className="flex shrink-0 items-center gap-2">
@@ -269,7 +269,7 @@ export function DevSeoUtilitiesTool() {
               >
                 {copiedKey === 'pw' ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-300" />
+                    <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
                     Copied
                   </>
                 ) : (
@@ -285,10 +285,10 @@ export function DevSeoUtilitiesTool() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <div className="flex justify-between text-xs">
-                <label htmlFor="pw-len" className="font-medium text-[#e1e4e6]">
+                <label htmlFor="pw-len" className="font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                   Password Length
                 </label>
-                <span className="font-mono text-white tabular-nums">
+                <span className="font-mono text-[#18191B] dark:text-white tabular-nums">
                   {pwLength} chars · ~{entropyBits} bits entropy
                 </span>
               </div>
@@ -307,7 +307,7 @@ export function DevSeoUtilitiesTool() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs text-[#e1e4e6]">
+            <div className="grid grid-cols-2 gap-2.5 text-xs text-[#2E3035] dark:text-[#e1e4e6]">
               {(
                 [
                   ['upper', 'Uppercase (A–Z)'],
@@ -318,7 +318,7 @@ export function DevSeoUtilitiesTool() {
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 rounded-xl border border-white/12 bg-black/20 px-3 py-2 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 px-3 py-2 cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -344,12 +344,12 @@ export function DevSeoUtilitiesTool() {
           <div className="grid grid-cols-1 gap-4">
             <div>
               <div className="flex justify-between text-xs">
-                <label htmlFor="serp-title" className="font-medium text-[#e1e4e6]">
+                <label htmlFor="serp-title" className="font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                   SEO Title Tag
                 </label>
                 <span
                   className={`tabular-nums ${
-                    serpTitle.length > 60 ? 'text-amber-300' : 'text-[#9da7b3]'
+                    serpTitle.length > 60 ? 'text-amber-800 dark:text-amber-300' : 'text-[#5F6268] dark:text-[#9da7b3]'
                   }`}
                 >
                   {serpTitle.length} / 60 chars
@@ -366,7 +366,7 @@ export function DevSeoUtilitiesTool() {
             </div>
 
             <div>
-              <label htmlFor="serp-url" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="serp-url" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Canonical URL
               </label>
               <input
@@ -381,12 +381,12 @@ export function DevSeoUtilitiesTool() {
 
             <div>
               <div className="flex justify-between text-xs">
-                <label htmlFor="serp-desc" className="font-medium text-[#e1e4e6]">
+                <label htmlFor="serp-desc" className="font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                   Meta Description
                 </label>
                 <span
                   className={`tabular-nums ${
-                    serpDesc.length > 160 ? 'text-amber-300' : 'text-[#9da7b3]'
+                    serpDesc.length > 160 ? 'text-amber-800 dark:text-amber-300' : 'text-[#5F6268] dark:text-[#9da7b3]'
                   }`}
                 >
                   {serpDesc.length} / 160 chars
@@ -404,8 +404,8 @@ export function DevSeoUtilitiesTool() {
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white">Google Search Preview</span>
-            <div className="inline-flex rounded-full border border-white/15 bg-black/20 p-1">
+            <span className="text-xs font-semibold text-[#18191B] dark:text-white">Google Search Preview</span>
+            <div className="inline-flex rounded-full border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 p-1">
               {(['desktop', 'mobile'] as const).map((dev) => (
                 <button
                   key={dev}
@@ -413,8 +413,8 @@ export function DevSeoUtilitiesTool() {
                   onClick={() => setSerpDevice(dev)}
                   className={`rounded-full px-3 py-1 text-xs capitalize cursor-pointer ${
                     serpDevice === dev
-                      ? 'bg-white text-[#242a33]'
-                      : 'text-[#e1e4e6] hover:text-white'
+                      ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                      : 'text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white'
                   }`}
                 >
                   {dev}
@@ -441,8 +441,8 @@ export function DevSeoUtilitiesTool() {
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
+        <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#e1e4e6]" aria-hidden="true" />
         Always free · Text, JSON, and Web Crypto passwords never leave your browser tab.
       </p>
     </div>

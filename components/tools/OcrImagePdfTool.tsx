@@ -169,10 +169,10 @@ export function OcrImagePdfTool() {
       />
 
       {sourceFile && (
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex-1 min-w-[200px]">
-              <label htmlFor="ocr-lang" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="ocr-lang" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Document Language
               </label>
               <select
@@ -183,7 +183,7 @@ export function OcrImagePdfTool() {
                 className="rz-input mt-1.5 text-sm"
               >
                 {OCR_LANGUAGES.map((lang) => (
-                  <option key={lang.code} value={lang.code} className="bg-[#1A1B1E]">
+                  <option key={lang.code} value={lang.code} className="bg-white dark:bg-[#1A1B1E]">
                     {lang.label}
                   </option>
                 ))}
@@ -207,9 +207,9 @@ export function OcrImagePdfTool() {
 
           {busy && (
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{statusLabel}</span>
-                <span className="tabular-nums text-white">{progress}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
               </div>
               <div className="rz-progress">
                 <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -218,7 +218,7 @@ export function OcrImagePdfTool() {
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {error}
             </p>
           )}
@@ -226,12 +226,12 @@ export function OcrImagePdfTool() {
       )}
 
       {extractedText && (
-        <div className="space-y-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#18191B] dark:text-white">
               <FileText className="h-4 w-4" aria-hidden="true" />
               Extracted Text
-              <span className="text-xs font-normal text-[#95979D] tabular-nums">
+              <span className="text-xs font-normal text-[#5F6268] dark:text-[#95979D] tabular-nums">
                 ({wordCount} words · {extractedText.length} chars)
               </span>
             </div>

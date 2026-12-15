@@ -253,10 +253,10 @@ export function PdfOfficeConverterTool() {
       </div>
 
       {/* Honest Browser Layout Caveat Notice */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-[#2A2C30] bg-[#0E0F12] px-4 py-3 text-xs text-[#95979D]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] px-4 py-3 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#18191B] dark:text-white" aria-hidden="true" />
         <p>
-          <strong className="text-[#E4E5E7]">100% Browser-Side Note:</strong> Text, paragraphs, and table rows are extracted and rebuilt locally without uploading confidential documents. Complex multi-column magazines, embedded charts, or custom desktop fonts may simplify compared to desktop Microsoft Office.
+          <strong className="text-[#2E3035] dark:text-[#E4E5E7]">100% Browser-Side Note:</strong> Text, paragraphs, and table rows are extracted and rebuilt locally without uploading confidential documents. Complex multi-column magazines, embedded charts, or custom desktop fonts may simplify compared to desktop Microsoft Office.
         </p>
       </div>
 
@@ -276,11 +276,11 @@ export function PdfOfficeConverterTool() {
       />
 
       {sourceFile && (
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-white">{sourceFile.name}</p>
-              <p className="text-xs text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">{sourceFile.name}</p>
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
             </div>
             <button
               type="button"
@@ -299,9 +299,9 @@ export function PdfOfficeConverterTool() {
 
           {busy && (
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{statusLabel}</span>
-                <span className="tabular-nums text-white">{progress}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
               </div>
               <div className="rz-progress">
                 <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -310,17 +310,17 @@ export function PdfOfficeConverterTool() {
           )}
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
 
           {outputInfo && (
-            <div className="rounded-xl border border-[#2A2C30] bg-[#1A1B1E] p-4">
-              <p className="text-sm font-semibold text-white">
+            <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] p-4">
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">
                 {outputInfo.filename} ({formatBytes(outputInfo.size)})
               </p>
-              <p className="mt-1 text-xs text-[#95979D]">{outputInfo.summary}</p>
+              <p className="mt-1 text-xs text-[#5F6268] dark:text-[#95979D]">{outputInfo.summary}</p>
             </div>
           )}
         </div>

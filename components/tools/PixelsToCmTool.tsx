@@ -75,7 +75,7 @@ export function PixelsToCmTool() {
       {/* DPI & Root Font Controls */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="block text-xs font-medium text-[#e1e4e6]">
+          <span className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
             Resolution Preset (DPI / PPI)
           </span>
           <div className="mt-1.5 flex flex-wrap gap-2">
@@ -86,8 +86,8 @@ export function PixelsToCmTool() {
                 onClick={() => setDpi(preset)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                   dpi === preset
-                    ? 'bg-white text-[#242a33]'
-                    : 'border border-white/15 bg-black/20 text-[#e1e4e6] hover:bg-white/10'
+                    ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                    : 'border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
                 {preset} DPI
@@ -97,7 +97,7 @@ export function PixelsToCmTool() {
         </div>
 
         <div className="w-40">
-          <label htmlFor="root-px" className="block text-xs font-medium text-[#e1e4e6]">
+          <label htmlFor="root-px" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
             Root Font Size (REM)
           </label>
           <input
@@ -125,16 +125,16 @@ export function PixelsToCmTool() {
               key={u.id}
               className={`rounded-2xl border p-4 transition-colors ${
                 isEdited
-                  ? 'border-white/45 bg-white/[0.09]'
-                  : 'border-white/12 bg-black/20'
+                  ? 'border-[#222325] dark:border-white/45 bg-[#EFEFF2] dark:bg-white/[0.09]'
+                  : 'border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20'
               }`}
             >
               <label
                 htmlFor={`px-field-${u.id}`}
-                className="flex items-center justify-between text-xs text-[#9da7b3]"
+                className="flex items-center justify-between text-xs text-[#5F6268] dark:text-[#9da7b3]"
               >
                 <span>{u.name}</span>
-                <span className="font-mono font-semibold text-white">{u.abbr}</span>
+                <span className="font-mono font-semibold text-[#18191B] dark:text-white">{u.abbr}</span>
               </label>
               <input
                 id={`px-field-${u.id}`}
@@ -152,10 +152,10 @@ export function PixelsToCmTool() {
       </div>
 
       {/* Quick Print Reference */}
-      <div className="overflow-x-auto rounded-2xl border border-white/12 bg-black/20">
+      <div className="overflow-x-auto rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20">
         <table className="w-full text-left text-sm tabular-nums">
           <thead>
-            <tr className="border-b border-white/10 text-xs text-[#9da7b3]">
+            <tr className="border-b border-[#E4E5E7] dark:border-white/10 text-xs text-[#5F6268] dark:text-[#9da7b3]">
               <th className="px-4 py-3 font-medium">Pixels (PX)</th>
               <th className="px-4 py-3 text-right font-medium">CM ({dpi} DPI)</th>
               <th className="px-4 py-3 text-right font-medium">MM</th>
@@ -163,20 +163,20 @@ export function PixelsToCmTool() {
               <th className="px-4 py-3 text-right font-medium">REM ({rootFontSize}px)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/8 font-mono text-xs">
+          <tbody className="divide-y divide-[#E4E5E7] dark:divide-white/8 font-mono text-xs">
             {[16, 100, 300, 1080, 1920, 2480].map((px) => (
-              <tr key={px} className="hover:bg-white/[0.04]">
-                <td className="px-4 py-2.5 text-white">{px} px</td>
-                <td className="px-4 py-2.5 text-right text-[#e1e4e6]">
+              <tr key={px} className="hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
+                <td className="px-4 py-2.5 text-[#18191B] dark:text-white">{px} px</td>
+                <td className="px-4 py-2.5 text-right text-[#2E3035] dark:text-[#e1e4e6]">
                   {fmt(fromPixels(px, 'cm', dpi, rootFontSize))} cm
                 </td>
-                <td className="px-4 py-2.5 text-right text-[#e1e4e6]">
+                <td className="px-4 py-2.5 text-right text-[#2E3035] dark:text-[#e1e4e6]">
                   {fmt(fromPixels(px, 'mm', dpi, rootFontSize))} mm
                 </td>
-                <td className="px-4 py-2.5 text-right text-[#e1e4e6]">
+                <td className="px-4 py-2.5 text-right text-[#2E3035] dark:text-[#e1e4e6]">
                   {fmt(fromPixels(px, 'in', dpi, rootFontSize))} in
                 </td>
-                <td className="px-4 py-2.5 text-right text-[#e1e4e6]">
+                <td className="px-4 py-2.5 text-right text-[#2E3035] dark:text-[#e1e4e6]">
                   {fmt(fromPixels(px, 'rem', dpi, rootFontSize))} rem
                 </td>
               </tr>
@@ -185,8 +185,8 @@ export function PixelsToCmTool() {
         </table>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
+        <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#e1e4e6]" aria-hidden="true" />
         Always free · Bidirectional print &amp; CSS conversions computed locally.
       </p>
     </div>

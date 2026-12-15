@@ -152,9 +152,9 @@ export function ImageToPdfTool() {
       />
 
       {files.length > 0 && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-white tabular-nums">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
               {files.length} {files.length === 1 ? 'page' : 'pages'} queued
             </p>
             <button
@@ -170,20 +170,20 @@ export function ImageToPdfTool() {
             </button>
           </div>
 
-          <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-black/20">
+          <ul className="divide-y divide-[#E4E5E7] dark:divide-white/10 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20">
             {files.map((file, idx) => (
               <li
                 key={`${file.name}-${idx}`}
                 className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
               >
-                <span className="truncate text-[#e1e4e6]">
-                  <span className="mr-2 font-mono text-xs text-[#9da7b3] tabular-nums">
+                <span className="truncate text-[#2E3035] dark:text-[#e1e4e6]">
+                  <span className="mr-2 font-mono text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                     {idx + 1}.
                   </span>
                   {file.name}
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-xs text-[#9da7b3] tabular-nums mr-2">
+                  <span className="text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums mr-2">
                     {formatBytes(file.size)}
                   </span>
                   {files.length > 1 && (
@@ -193,7 +193,7 @@ export function ImageToPdfTool() {
                         onClick={() => moveFile(idx, -1)}
                         disabled={idx === 0}
                         aria-label={`Move ${file.name} up`}
-                        className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                        className="rounded-lg p-1 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -202,7 +202,7 @@ export function ImageToPdfTool() {
                         onClick={() => moveFile(idx, 1)}
                         disabled={idx === files.length - 1}
                         aria-label={`Move ${file.name} down`}
-                        className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                        className="rounded-lg p-1 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -215,7 +215,7 @@ export function ImageToPdfTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="pdf-page-size" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="pdf-page-size" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Page Size
               </label>
               <select
@@ -224,14 +224,14 @@ export function ImageToPdfTool() {
                 onChange={(e) => setPageSize(e.target.value as PageSizeOption)}
                 className="rz-input mt-1.5"
               >
-                <option value="a4" className="bg-[#1A1B1E]">A4 (210 × 297 mm)</option>
-                <option value="letter" className="bg-[#1A1B1E]">US Letter (8.5 × 11 in)</option>
-                <option value="fit" className="bg-[#1A1B1E]">Fit to Image</option>
+                <option value="a4" className="bg-white dark:bg-[#1A1B1E]">A4 (210 × 297 mm)</option>
+                <option value="letter" className="bg-white dark:bg-[#1A1B1E]">US Letter (8.5 × 11 in)</option>
+                <option value="fit" className="bg-white dark:bg-[#1A1B1E]">Fit to Image</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="pdf-orientation" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="pdf-orientation" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Orientation
               </label>
               <select
@@ -241,13 +241,13 @@ export function ImageToPdfTool() {
                 onChange={(e) => setOrientation(e.target.value as Orientation)}
                 className="rz-input mt-1.5 disabled:opacity-40"
               >
-                <option value="portrait" className="bg-[#1A1B1E]">Portrait</option>
-                <option value="landscape" className="bg-[#1A1B1E]">Landscape</option>
+                <option value="portrait" className="bg-white dark:bg-[#1A1B1E]">Portrait</option>
+                <option value="landscape" className="bg-white dark:bg-[#1A1B1E]">Landscape</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="pdf-margin" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="pdf-margin" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Margin (pt)
               </label>
               <select
@@ -256,9 +256,9 @@ export function ImageToPdfTool() {
                 onChange={(e) => setMarginPt(Number(e.target.value))}
                 className="rz-input mt-1.5"
               >
-                <option value={0} className="bg-[#1A1B1E]">No Margin (0 pt)</option>
-                <option value={24} className="bg-[#1A1B1E]">Standard (24 pt)</option>
-                <option value={48} className="bg-[#1A1B1E]">Wide Editorial (48 pt)</option>
+                <option value={0} className="bg-white dark:bg-[#1A1B1E]">No Margin (0 pt)</option>
+                <option value={24} className="bg-white dark:bg-[#1A1B1E]">Standard (24 pt)</option>
+                <option value={48} className="bg-white dark:bg-[#1A1B1E]">Wide Editorial (48 pt)</option>
               </select>
             </div>
           </div>
@@ -283,7 +283,7 @@ export function ImageToPdfTool() {
           </button>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -291,10 +291,10 @@ export function ImageToPdfTool() {
       )}
 
       {outputBlob && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-white">{outputBlob.filename}</p>
-            <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white">{outputBlob.filename}</p>
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
               {outputBlob.pages} {outputBlob.pages === 1 ? 'page' : 'pages'} ·{' '}
               {formatBytes(outputBlob.blob.size)}
             </p>

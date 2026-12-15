@@ -82,23 +82,23 @@ export function DropZone({
         onDrop={handleDrop}
         className={`flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center transition-colors cursor-pointer ${
           dragActive
-            ? 'border-white/70 bg-[#222327]'
-            : 'border-[#2A2C30] bg-[#0E0F12] hover:border-white/40 hover:bg-[#14161A]'
+            ? 'border-[#18191B] bg-[#EFEFF2] dark:border-white/70 dark:bg-[#222327]'
+            : 'border-[#D0D2D6] bg-[#F7F7F7] hover:border-[#18191B]/45 hover:bg-[#F1F2F4] dark:border-[#2A2C30] dark:bg-[#0E0F12] dark:hover:border-white/40 dark:hover:bg-[#14161A]'
         }`}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2A2C30] bg-[#1A1B1E]">
-          <Upload className="h-5 w-5 text-white" aria-hidden="true" />
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E4E5E7] bg-white dark:border-[#2A2C30] dark:bg-[#1A1B1E]">
+          <Upload className="h-5 w-5 text-[#18191B] dark:text-white" aria-hidden="true" />
         </div>
 
-        <p className="mt-4 text-base font-semibold text-white">
+        <p className="mt-4 text-base font-semibold text-[#18191B] dark:text-white">
           Drop {allowMultiple ? 'files' : 'a file'} here, or click to browse
         </p>
-        <p className="mt-1.5 text-xs text-[#95979D]">
+        <p className="mt-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
           {acceptLabel}
           {allowMultiple && ' · Multi-file batch supported (ZIP download)'}
         </p>
         {helperText && (
-          <p className="mt-1 text-xs text-[#E4E5E7]">{helperText}</p>
+          <p className="mt-1 text-xs text-[#2E3035] dark:text-[#E4E5E7]">{helperText}</p>
         )}
 
         <input
@@ -117,20 +117,20 @@ export function DropZone({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100"
+          className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:border-amber-300/35 dark:text-amber-100"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p className="flex-1">{error}</p>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#95979D]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5F6268] dark:text-[#95979D]">
         <span className="inline-flex items-center gap-1.5">
-          <Lock className="h-3.5 w-3.5 shrink-0 text-white" aria-hidden="true" />
+          <Lock className="h-3.5 w-3.5 shrink-0 text-[#18191B] dark:text-white" aria-hidden="true" />
           Files are processed locally inside your browser and never leave your device.
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Clock className="h-3.5 w-3.5 shrink-0 text-white" aria-hidden="true" />
+          <Clock className="h-3.5 w-3.5 shrink-0 text-[#18191B] dark:text-white" aria-hidden="true" />
           Outputs stay cached locally for 15 minutes even if you refresh.
         </span>
       </div>

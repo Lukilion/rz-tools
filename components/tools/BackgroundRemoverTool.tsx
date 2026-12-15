@@ -165,11 +165,11 @@ export function BackgroundRemoverTool() {
       />
 
       {sourceFile && (
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-white">{sourceFile.name}</p>
-              <p className="text-xs text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">{sourceFile.name}</p>
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">{formatBytes(sourceFile.size)}</p>
             </div>
 
             <button
@@ -189,9 +189,9 @@ export function BackgroundRemoverTool() {
 
           {busy && (
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{statusLabel}</span>
-                <span className="tabular-nums text-white">{progress}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
               </div>
               <div className="rz-progress">
                 <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -200,7 +200,7 @@ export function BackgroundRemoverTool() {
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {error}
             </p>
           )}
@@ -208,23 +208,23 @@ export function BackgroundRemoverTool() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {originalUrl && (
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[#95979D]">Original Image</p>
-                <div className="flex h-72 items-center justify-center overflow-hidden rounded-xl border border-[#2A2C30] bg-[#141519] p-2">
+                <p className="text-xs font-medium text-[#5F6268] dark:text-[#95979D]">Original Image</p>
+                <div className="flex h-72 items-center justify-center overflow-hidden rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-2">
                   <img src={originalUrl} alt="Original upload" className="max-h-full max-w-full object-contain" />
                 </div>
               </div>
             )}
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#95979D]">Cutout Preview</p>
+              <p className="text-xs font-medium text-[#5F6268] dark:text-[#95979D]">Cutout Preview</p>
               <div
                 style={previewBackdropStyle}
-                className="flex h-72 items-center justify-center overflow-hidden rounded-xl border border-[#2A2C30] p-2"
+                className="flex h-72 items-center justify-center overflow-hidden rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] p-2"
               >
                 {cutoutUrl ? (
                   <img src={cutoutUrl} alt="Background removed cutout" className="max-h-full max-w-full object-contain" />
                 ) : (
-                  <span className="text-xs text-[#95979D]">
+                  <span className="text-xs text-[#5F6268] dark:text-[#95979D]">
                     Click &ldquo;Remove Background&rdquo; to generate cutout
                   </span>
                 )}
@@ -233,9 +233,9 @@ export function BackgroundRemoverTool() {
           </div>
 
           {cutoutUrl && (
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2A2C30] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E5E7] dark:border-[#2A2C30] pt-4">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[#95979D]">Background Fill:</span>
+                <span className="text-[#5F6268] dark:text-[#95979D]">Background Fill:</span>
                 {(['transparent', 'white', 'dark', 'custom'] as BgChoice[]).map((choice) => (
                   <button
                     key={choice}
@@ -243,8 +243,8 @@ export function BackgroundRemoverTool() {
                     onClick={() => setBgChoice(choice)}
                     className={`rounded-full px-3 py-1 font-semibold capitalize cursor-pointer ${
                       bgChoice === choice
-                        ? 'bg-white text-[#0E0F12]'
-                        : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#E4E5E7]'
+                        ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                        : 'border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] text-[#2E3035] dark:text-[#E4E5E7]'
                     }`}
                   >
                     {choice}
@@ -256,7 +256,7 @@ export function BackgroundRemoverTool() {
                     value={customColor}
                     onChange={(e) => setCustomColor(e.target.value)}
                     aria-label="Custom background fill color"
-                    className="h-7 w-9 cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                    className="h-7 w-9 cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
                   />
                 )}
               </div>

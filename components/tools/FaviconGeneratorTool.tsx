@@ -176,9 +176,9 @@ export function FaviconGeneratorTool() {
       />
 
       {sourceFile && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white truncate max-w-md">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white truncate max-w-md">
               Source: {sourceFile.name} ({formatBytes(sourceFile.size)})
             </p>
             <button
@@ -196,7 +196,7 @@ export function FaviconGeneratorTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="fav-site-name" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="fav-site-name" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 App / Site Name (for site.webmanifest)
               </label>
               <input
@@ -209,7 +209,7 @@ export function FaviconGeneratorTool() {
               />
             </div>
             <div className="flex items-end pb-2.5">
-              <label className="flex items-center gap-2 text-xs text-[#e1e4e6] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#e1e4e6] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={rounded}
@@ -254,7 +254,7 @@ export function FaviconGeneratorTool() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -262,14 +262,14 @@ export function FaviconGeneratorTool() {
       )}
 
       {icons.length > 0 && (
-        <div className="space-y-6 border-t border-white/12 pt-5">
+        <div className="space-y-6 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             {icons.map((icon) => (
               <div
                 key={icon.filename}
-                className="flex flex-col items-center justify-between rounded-2xl border border-white/12 bg-black/20 p-4 text-center"
+                className="flex flex-col items-center justify-between rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4 text-center"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-white/[0.06]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#F3F4F6] dark:bg-white/[0.06]">
                   <img
                     src={icon.previewUrl}
                     alt={`${icon.size}x${icon.size} favicon preview`}
@@ -280,15 +280,15 @@ export function FaviconGeneratorTool() {
                   />
                 </div>
                 <div className="mt-3">
-                  <p className="text-xs font-semibold text-white tabular-nums">
+                  <p className="text-xs font-semibold text-[#18191B] dark:text-white tabular-nums">
                     {icon.size}×{icon.size}
                   </p>
-                  <p className="text-[11px] text-[#9da7b3]">{icon.label}</p>
+                  <p className="text-[11px] text-[#5F6268] dark:text-[#9da7b3]">{icon.label}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => triggerDownload(icon.blob, icon.filename)}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-white hover:underline cursor-pointer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#18191B] dark:text-white hover:underline cursor-pointer"
                 >
                   <Download className="h-3 w-3" aria-hidden="true" />
                   PNG
@@ -297,19 +297,19 @@ export function FaviconGeneratorTool() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-white/12 bg-black/25 p-4">
+          <div className="rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#EFEFF2] dark:bg-black/25 p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-white">
+              <p className="text-xs font-semibold text-[#18191B] dark:text-white">
                 HTML &lt;head&gt; Tags
               </p>
               <button
                 type="button"
                 onClick={handleCopySnippet}
-                className="inline-flex items-center gap-1.5 text-xs text-[#e1e4e6] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs text-[#2E3035] dark:text-[#e1e4e6] hover:text-[#18191B] dark:hover:text-white cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-300" />
+                    <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" />
                     Copied
                   </>
                 ) : (
@@ -320,7 +320,7 @@ export function FaviconGeneratorTool() {
                 )}
               </button>
             </div>
-            <pre className="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-[#e1e4e6]">
+            <pre className="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-[#2E3035] dark:text-[#e1e4e6]">
               {HTML_SNIPPET}
             </pre>
           </div>

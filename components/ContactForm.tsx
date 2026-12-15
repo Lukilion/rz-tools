@@ -64,18 +64,18 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div className="glass-card p-7 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-300" aria-hidden="true" />
-        <h2 className="mt-3 text-xl font-semibold text-white">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
+        <h2 className="mt-3 text-xl font-semibold text-[#18191B] dark:text-white">
           {savedToFirestore ? 'Message Received' : 'Message Prepared'}
         </h2>
-        <p className="mt-2 text-sm text-[#E5E7EB]">
+        <p className="mt-2 text-sm text-[#2E3035] dark:text-[#E5E7EB]">
           {savedToFirestore ? (
             <>
               Thank you, {effectiveName}. Your note has been logged securely in Reliablz
               Tools support. You can also follow up anytime at{' '}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-medium text-white underline underline-offset-4"
+                className="font-medium text-[#18191B] dark:text-white underline underline-offset-4"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -87,7 +87,7 @@ export function ContactForm() {
               email app—or write to{' '}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-medium text-white underline underline-offset-4"
+                className="font-medium text-[#18191B] dark:text-white underline underline-offset-4"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -127,7 +127,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="glass-card space-y-4 p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2C30] pb-4 text-xs text-[#95979D]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E5E7] dark:border-[#2A2C30] pb-4 text-xs text-[#5F6268] dark:text-[#95979D]">
         <span>
           {user
             ? `Signed in as ${user.email} — submissions save directly to Firebase.`
@@ -137,7 +137,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
-            className="inline-flex items-center gap-1.5 font-medium text-white hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-medium text-[#18191B] dark:text-white hover:underline cursor-pointer"
           >
             <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
             Sign in with Google
@@ -147,7 +147,7 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-name" className="block text-xs font-medium text-[#E5E7EB]">
+          <label htmlFor="c-name" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
             Your Name
           </label>
           <input
@@ -161,7 +161,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="c-email" className="block text-xs font-medium text-[#E5E7EB]">
+          <label htmlFor="c-email" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
             Email Address
           </label>
           <input
@@ -177,7 +177,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="c-msg" className="block text-xs font-medium text-[#E5E7EB]">
+        <label htmlFor="c-msg" className="block text-xs font-medium text-[#2E3035] dark:text-[#E5E7EB]">
           How can we help?
         </label>
         <textarea
@@ -192,15 +192,15 @@ export function ContactForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-amber-200">
+        <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
           {error}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="text-xs text-[#95979D]">
+        <p className="text-xs text-[#5F6268] dark:text-[#95979D]">
           Or email{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-white hover:underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#18191B] dark:text-white hover:underline">
             {CONTACT_EMAIL}
           </a>{' '}
           ·{' '}
@@ -208,7 +208,7 @@ export function ContactForm() {
             href={MARKETPLACE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:underline"
+            className="text-[#18191B] dark:text-white hover:underline"
           >
             Need an Expert? Visit Marketplace
           </a>

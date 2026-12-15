@@ -159,8 +159,8 @@ export function UnitConverterTool() {
             onClick={() => handleCategorySwitch(key)}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               category === key
-                ? 'bg-white text-[#242a33]'
-                : 'border border-white/15 bg-black/20 text-[#e1e4e6] hover:bg-white/10'
+                ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                : 'border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10'
             }`}
           >
             {CATEGORIES[key].title}
@@ -171,7 +171,7 @@ export function UnitConverterTool() {
       {/* Converter Inputs */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
         <div className="md:col-span-4">
-          <label htmlFor="unit-val" className="block text-xs font-medium text-[#e1e4e6]">
+          <label htmlFor="unit-val" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
             Input Value
           </label>
           <input
@@ -187,7 +187,7 @@ export function UnitConverterTool() {
         </div>
 
         <div className="md:col-span-3">
-          <label htmlFor="unit-from" className="block text-xs font-medium text-[#e1e4e6]">
+          <label htmlFor="unit-from" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
             From
           </label>
           <select
@@ -197,7 +197,7 @@ export function UnitConverterTool() {
             className="rz-input mt-1.5"
           >
             {activeCategory.units.map((u) => (
-              <option key={u.id} value={u.id} className="bg-[#1A1B1E]">
+              <option key={u.id} value={u.id} className="bg-white dark:bg-[#1A1B1E]">
                 {u.label}
               </option>
             ))}
@@ -219,7 +219,7 @@ export function UnitConverterTool() {
         </div>
 
         <div className="md:col-span-3">
-          <label htmlFor="unit-to" className="block text-xs font-medium text-[#e1e4e6]">
+          <label htmlFor="unit-to" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
             To
           </label>
           <select
@@ -229,7 +229,7 @@ export function UnitConverterTool() {
             className="rz-input mt-1.5"
           >
             {activeCategory.units.map((u) => (
-              <option key={u.id} value={u.id} className="bg-[#1A1B1E]">
+              <option key={u.id} value={u.id} className="bg-white dark:bg-[#1A1B1E]">
                 {u.label}
               </option>
             ))}
@@ -238,30 +238,30 @@ export function UnitConverterTool() {
       </div>
 
       {/* Result Banner */}
-      <div className="rounded-2xl border border-white/15 bg-black/25 p-6">
-        <p className="text-xs text-[#9da7b3] tabular-nums">
+      <div className="rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-6">
+        <p className="text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
           {formatNumber(safeNum)} {fromUnit.label}
         </p>
-        <p className="mt-2 text-3xl font-bold text-white tabular-nums">
+        <p className="mt-2 text-3xl font-bold text-[#18191B] dark:text-white tabular-nums">
           {formatNumber(converted)}{' '}
-          <span className="text-lg font-medium text-[#e1e4e6]">{toUnit.label}</span>
+          <span className="text-lg font-medium text-[#2E3035] dark:text-[#e1e4e6]">{toUnit.label}</span>
         </p>
       </div>
 
       {/* All Equivalents Table */}
-      <div className="overflow-x-auto rounded-2xl border border-white/12 bg-black/20">
+      <div className="overflow-x-auto rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-xs text-[#9da7b3]">
+            <tr className="border-b border-[#E4E5E7] dark:border-white/10 text-xs text-[#5F6268] dark:text-[#9da7b3]">
               <th className="px-4 py-3 font-medium">All {activeCategory.title} Units</th>
               <th className="px-4 py-3 text-right font-medium">Equivalent Value</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/8">
+          <tbody className="divide-y divide-[#E4E5E7] dark:divide-white/8">
             {equivalents.map(({ unit, val }) => (
-              <tr key={unit.id} className="hover:bg-white/[0.04]">
-                <td className="px-4 py-2.5 text-[#e1e4e6]">{unit.label}</td>
-                <td className="px-4 py-2.5 text-right font-mono text-white tabular-nums">
+              <tr key={unit.id} className="hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
+                <td className="px-4 py-2.5 text-[#2E3035] dark:text-[#e1e4e6]">{unit.label}</td>
+                <td className="px-4 py-2.5 text-right font-mono text-[#18191B] dark:text-white tabular-nums">
                   {formatNumber(val)}
                 </td>
               </tr>
@@ -270,8 +270,8 @@ export function UnitConverterTool() {
         </table>
       </div>
 
-      <p className="flex items-center gap-1.5 text-xs text-[#9da7b3]">
-        <Lock className="h-3.5 w-3.5 text-[#e1e4e6]" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#9da7b3]">
+        <Lock className="h-3.5 w-3.5 text-[#2E3035] dark:text-[#e1e4e6]" aria-hidden="true" />
         Always free · Runs offline inside your browser with zero tracking.
       </p>
     </div>

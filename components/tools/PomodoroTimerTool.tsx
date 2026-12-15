@@ -134,8 +134,8 @@ export function PomodoroTimerTool() {
       </div>
 
       {/* Main Countdown Display */}
-      <div className="flex flex-col items-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] px-6 py-10 text-center">
-        <p className="text-xs font-medium uppercase tracking-widest text-[#95979D]">
+      <div className="flex flex-col items-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] px-6 py-10 text-center">
+        <p className="text-xs font-medium uppercase tracking-widest text-[#5F6268] dark:text-[#95979D]">
           {preset === 'focus'
             ? 'Deep Focus Session'
             : preset === 'short'
@@ -145,7 +145,7 @@ export function PomodoroTimerTool() {
                 : 'Custom Countdown'}
         </p>
 
-        <div className="mt-3 font-mono text-6xl font-bold tracking-tight text-white tabular-nums sm:text-7xl">
+        <div className="mt-3 font-mono text-6xl font-bold tracking-tight text-[#18191B] dark:text-white tabular-nums sm:text-7xl">
           {formattedClock}
         </div>
 
@@ -190,13 +190,13 @@ export function PomodoroTimerTool() {
           </button>
         </div>
 
-        <p className="mt-5 text-xs text-[#95979D] tabular-nums">
-          Completed focus sessions today: <span className="font-semibold text-white">{completedSessions}</span>
+        <p className="mt-5 text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">
+          Completed focus sessions today: <span className="font-semibold text-[#18191B] dark:text-white">{completedSessions}</span>
         </p>
       </div>
 
       {/* Duration Customizers */}
-      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4 sm:grid-cols-4">
         {[
           { label: 'Focus (min)', val: focusMins, set: setFocusMins, id: 'focus' as TimerPreset },
           { label: 'Short Break (min)', val: shortMins, set: setShortMins, id: 'short' as TimerPreset },
@@ -204,7 +204,7 @@ export function PomodoroTimerTool() {
           { label: 'Custom (min)', val: customMins, set: setCustomMins, id: 'custom' as TimerPreset },
         ].map((cfg) => (
           <div key={cfg.id}>
-            <label htmlFor={`pomo-${cfg.id}`} className="block text-xs text-[#95979D]">
+            <label htmlFor={`pomo-${cfg.id}`} className="block text-xs text-[#5F6268] dark:text-[#95979D]">
               {cfg.label}
             </label>
             <input

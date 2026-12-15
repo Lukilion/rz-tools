@@ -139,10 +139,10 @@ export function PdfToImageTool() {
       />
 
       {pdfFile && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white truncate max-w-md">
-              {pdfFile.name} · <span className="text-[#9da7b3] tabular-nums">{formatBytes(pdfFile.size)}</span>
+            <p className="text-sm font-medium text-[#18191B] dark:text-white truncate max-w-md">
+              {pdfFile.name} · <span className="text-[#5F6268] dark:text-[#9da7b3] tabular-nums">{formatBytes(pdfFile.size)}</span>
             </p>
             <button
               type="button"
@@ -159,7 +159,7 @@ export function PdfToImageTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="p2i-format" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="p2i-format" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Output Image Format
               </label>
               <select
@@ -168,13 +168,13 @@ export function PdfToImageTool() {
                 onChange={(e) => setFormat(e.target.value as 'image/png' | 'image/jpeg')}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#1A1B1E]">PNG (Lossless sharp text)</option>
-                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (Compact shareable)</option>
+                <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">PNG (Lossless sharp text)</option>
+                <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">JPG (Compact shareable)</option>
               </select>
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#e1e4e6]">
+              <span className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Render Resolution
               </span>
               <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -185,8 +185,8 @@ export function PdfToImageTool() {
                     onClick={() => setScale(s)}
                     className={`rounded-xl py-2 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                       scale === s
-                        ? 'bg-white text-[#242a33]'
-                        : 'border border-white/15 bg-black/20 text-[#e1e4e6] hover:bg-white/10'
+                        ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                        : 'border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10'
                     }`}
                   >
                     {s}× ({s * 72} DPI)
@@ -243,7 +243,7 @@ export function PdfToImageTool() {
           )}
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -251,21 +251,21 @@ export function PdfToImageTool() {
       )}
 
       {pages.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 border-t border-white/12 pt-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 border-t border-[#E4E5E7] dark:border-white/12 pt-5 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
             <div
               key={page.pageNumber}
-              className="flex flex-col justify-between rounded-2xl border border-white/12 bg-black/20 p-3.5"
+              className="flex flex-col justify-between rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-3.5"
             >
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-white">
+              <div className="overflow-hidden rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-white">
                 <img
                   src={page.previewUrl}
                   alt={`PDF page ${page.pageNumber} rendered preview`}
                   className="h-48 w-full object-contain"
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#9da7b3] tabular-nums">
-                <span className="font-medium text-white">Page {page.pageNumber}</span>
+              <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
+                <span className="font-medium text-[#18191B] dark:text-white">Page {page.pageNumber}</span>
                 <span>
                   {page.width}×{page.height} · {formatBytes(page.blob.size)}
                 </span>

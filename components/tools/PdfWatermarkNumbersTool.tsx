@@ -195,9 +195,9 @@ export function PdfWatermarkNumbersTool() {
       {sourceFile && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Watermark Card */}
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
             <div className="flex items-center justify-between">
-              <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
+              <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-[#18191B] dark:text-white">
                 <Stamp className="h-4 w-4" aria-hidden="true" />
                 Watermark
               </h3>
@@ -209,8 +209,8 @@ export function PdfWatermarkNumbersTool() {
                     onClick={() => setWmType(t)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold capitalize cursor-pointer ${
                       wmType === t
-                        ? 'bg-white text-[#0E0F12]'
-                        : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#E4E5E7]'
+                        ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                        : 'border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] text-[#2E3035] dark:text-[#E4E5E7]'
                     }`}
                   >
                     {t}
@@ -222,7 +222,7 @@ export function PdfWatermarkNumbersTool() {
             {wmType === 'text' && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="wm-text" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="wm-text" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Watermark Text
                   </label>
                   <input
@@ -236,7 +236,7 @@ export function PdfWatermarkNumbersTool() {
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label htmlFor="wm-size" className="block text-xs text-[#95979D]">
+                    <label htmlFor="wm-size" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                       Font Size ({wmSize}pt)
                     </label>
                     <input
@@ -250,7 +250,7 @@ export function PdfWatermarkNumbersTool() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="wm-angle" className="block text-xs text-[#95979D]">
+                    <label htmlFor="wm-angle" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                       Angle ({wmAngle}°)
                     </label>
                     <input
@@ -264,7 +264,7 @@ export function PdfWatermarkNumbersTool() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="wm-color" className="block text-xs text-[#95979D]">
+                    <label htmlFor="wm-color" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                       Color
                     </label>
                     <input
@@ -272,11 +272,11 @@ export function PdfWatermarkNumbersTool() {
                       type="color"
                       value={wmColor}
                       onChange={(e) => setWmColor(e.target.value)}
-                      className="mt-1 h-8 w-full cursor-pointer rounded border border-[#2A2C30] bg-transparent"
+                      className="mt-1 h-8 w-full cursor-pointer rounded border border-[#E4E5E7] dark:border-[#2A2C30] bg-transparent"
                     />
                   </div>
                 </div>
-                <label className="inline-flex items-center gap-2 text-xs text-[#E4E5E7] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={wmTiled}
@@ -290,7 +290,7 @@ export function PdfWatermarkNumbersTool() {
 
             {wmType === 'image' && (
               <div className="space-y-3">
-                <label htmlFor="wm-logo" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="wm-logo" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Upload PNG or JPG Logo
                 </label>
                 <input
@@ -298,10 +298,10 @@ export function PdfWatermarkNumbersTool() {
                   type="file"
                   accept="image/png,image/jpeg"
                   onChange={(e) => setLogoFile(e.target.files?.[0] || null)}
-                  className="rz-input text-xs file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#0E0F12]"
+                  className="rz-input text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[#222325] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white dark:file:bg-white dark:file:text-[#0E0F12]"
                 />
                 <div>
-                  <label htmlFor="wm-logo-scale" className="block text-xs text-[#95979D]">
+                  <label htmlFor="wm-logo-scale" className="block text-xs text-[#5F6268] dark:text-[#95979D]">
                     Logo Width ({logoScale}% of page)
                   </label>
                   <input
@@ -319,9 +319,9 @@ export function PdfWatermarkNumbersTool() {
 
             {wmType !== 'none' && (
               <div>
-                <div className="flex justify-between text-xs text-[#95979D]">
+                <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                   <label htmlFor="wm-opacity">Opacity</label>
-                  <span className="tabular-nums text-white">{wmOpacity}%</span>
+                  <span className="tabular-nums text-[#18191B] dark:text-white">{wmOpacity}%</span>
                 </div>
                 <input
                   id="wm-opacity"
@@ -337,13 +337,13 @@ export function PdfWatermarkNumbersTool() {
           </div>
 
           {/* Page Numbers Card */}
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
             <div className="flex items-center justify-between">
-              <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
+              <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-[#18191B] dark:text-white">
                 <Hash className="h-4 w-4" aria-hidden="true" />
                 Page Numbers
               </h3>
-              <label className="inline-flex items-center gap-2 text-xs text-[#E4E5E7] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#2E3035] dark:text-[#E4E5E7] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={addPageNumbers}
@@ -357,7 +357,7 @@ export function PdfWatermarkNumbersTool() {
             {addPageNumbers && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="pn-pos" className="block text-xs font-medium text-[#E4E5E7]">
+                  <label htmlFor="pn-pos" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Position
                   </label>
                   <select
@@ -366,15 +366,15 @@ export function PdfWatermarkNumbersTool() {
                     onChange={(e) => setNumPos(e.target.value as PageNumPosition)}
                     className="rz-input mt-1 text-sm"
                   >
-                    <option value="bottom-center" className="bg-[#1A1B1E]">Bottom Center</option>
-                    <option value="bottom-right" className="bg-[#1A1B1E]">Bottom Right</option>
-                    <option value="top-right" className="bg-[#1A1B1E]">Top Right</option>
+                    <option value="bottom-center" className="bg-white dark:bg-[#1A1B1E]">Bottom Center</option>
+                    <option value="bottom-right" className="bg-white dark:bg-[#1A1B1E]">Bottom Right</option>
+                    <option value="top-right" className="bg-white dark:bg-[#1A1B1E]">Top Right</option>
                   </select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="pn-fmt" className="block text-xs font-medium text-[#E4E5E7]">
+                    <label htmlFor="pn-fmt" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                       Format
                     </label>
                     <select
@@ -383,14 +383,14 @@ export function PdfWatermarkNumbersTool() {
                       onChange={(e) => setNumFormat(e.target.value as PageNumFormat)}
                       className="rz-input mt-1 text-sm"
                     >
-                      <option value="page-of" className="bg-[#1A1B1E]">Page 1 of 10</option>
-                      <option value="slash" className="bg-[#1A1B1E]">1 / 10</option>
-                      <option value="plain" className="bg-[#1A1B1E]">1, 2, 3...</option>
+                      <option value="page-of" className="bg-white dark:bg-[#1A1B1E]">Page 1 of 10</option>
+                      <option value="slash" className="bg-white dark:bg-[#1A1B1E]">1 / 10</option>
+                      <option value="plain" className="bg-white dark:bg-[#1A1B1E]">1, 2, 3...</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="pn-start" className="block text-xs font-medium text-[#E4E5E7]">
+                    <label htmlFor="pn-start" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                       Starting Number
                     </label>
                     <input
@@ -430,14 +430,14 @@ export function PdfWatermarkNumbersTool() {
             )}
 
             {error && (
-              <p role="alert" className="text-xs text-amber-200">
+              <p role="alert" className="text-xs text-amber-900 dark:text-amber-200">
                 {error}
               </p>
             )}
 
             {result && (
-              <p className="text-xs text-[#E4E5E7]">
-                Saved <span className="font-semibold text-white">{result.filename}</span> ({result.pages} pages, {formatBytes(result.size)}).
+              <p className="text-xs text-[#2E3035] dark:text-[#E4E5E7]">
+                Saved <span className="font-semibold text-[#18191B] dark:text-white">{result.filename}</span> ({result.pages} pages, {formatBytes(result.size)}).
               </p>
             )}
           </div>

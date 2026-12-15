@@ -140,11 +140,11 @@ export function CompressPdfTool() {
       />
 
       {pdfFile && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white truncate max-w-md">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white truncate max-w-md">
               {pdfFile.name} ·{' '}
-              <span className="text-[#9da7b3] tabular-nums">
+              <span className="text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                 {formatBytes(pdfFile.size)}
               </span>
             </p>
@@ -168,14 +168,14 @@ export function CompressPdfTool() {
               onClick={() => setMode('structural')}
               className={`rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
                 mode === 'structural'
-                  ? 'border-white/50 bg-white/[0.11]'
-                  : 'border-white/12 bg-black/20 hover:border-white/25'
+                  ? 'border-[#222325] dark:border-white/50 bg-[#E8E9ED] dark:bg-white/[0.11]'
+                  : 'border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 hover:border-[#18191B]/25 dark:hover:border-white/25'
               }`}
             >
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">
                 Structural Optimization
               </p>
-              <p className="mt-1 text-xs text-[#9da7b3]">
+              <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3]">
                 Preserves selectable text &amp; vectors while stripping metadata and repacking object streams.
               </p>
             </button>
@@ -184,14 +184,14 @@ export function CompressPdfTool() {
               onClick={() => setMode('balanced')}
               className={`rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
                 mode === 'balanced'
-                  ? 'border-white/50 bg-white/[0.11]'
-                  : 'border-white/12 bg-black/20 hover:border-white/25'
+                  ? 'border-[#222325] dark:border-white/50 bg-[#E8E9ED] dark:bg-white/[0.11]'
+                  : 'border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 hover:border-[#18191B]/25 dark:hover:border-white/25'
               }`}
             >
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-[#18191B] dark:text-white">
                 Balanced Scan Compression
               </p>
-              <p className="mt-1 text-xs text-[#9da7b3]">
+              <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3]">
                 Re-compresses heavy scanned PDFs into compact JPEG pages for stronger size reduction.
               </p>
             </button>
@@ -217,7 +217,7 @@ export function CompressPdfTool() {
           </button>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -225,14 +225,14 @@ export function CompressPdfTool() {
       )}
 
       {result && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-white">{result.filename}</p>
-            <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white">{result.filename}</p>
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
               {formatBytes(result.originalSize)} →{' '}
-              <span className="text-white">{formatBytes(result.compressedSize)}</span>{' '}
+              <span className="text-[#18191B] dark:text-white">{formatBytes(result.compressedSize)}</span>{' '}
               ·{' '}
-              <span className={result.savedPct > 0 ? 'text-emerald-300' : 'text-[#9da7b3]'}>
+              <span className={result.savedPct > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-[#5F6268] dark:text-[#9da7b3]'}>
                 {result.savedPct > 0
                   ? `Reduced by ${result.savedPct}%`
                   : 'Already well-optimized (try Balanced Scan mode for scans)'}

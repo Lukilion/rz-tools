@@ -256,7 +256,7 @@ export function QrCodeScannerTool() {
           />
 
           {previewUrl && (
-            <div className="flex justify-center rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4">
+            <div className="flex justify-center rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4">
               <img
                 src={previewUrl}
                 alt="Uploaded QR code preview"
@@ -266,15 +266,15 @@ export function QrCodeScannerTool() {
           )}
 
           {imageError && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {imageError}
             </p>
           )}
         </div>
       ) : (
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#E4E5E7]">
+            <p className="text-sm text-[#2E3035] dark:text-[#E4E5E7]">
               Point your webcam or phone rear camera at any QR code to decode instantly.
             </p>
             {cameraActive ? (
@@ -290,7 +290,7 @@ export function QrCodeScannerTool() {
             )}
           </div>
 
-          <div className="relative flex aspect-video w-full max-w-xl mx-auto items-center justify-center overflow-hidden rounded-xl border border-[#2A2C30] bg-[#141519]">
+          <div className="relative flex aspect-video w-full max-w-xl mx-auto items-center justify-center overflow-hidden rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519]">
             <video
               ref={videoRef}
               playsInline
@@ -298,20 +298,20 @@ export function QrCodeScannerTool() {
               className={`h-full w-full object-cover ${cameraActive ? 'block' : 'hidden'}`}
             />
             {!cameraActive && (
-              <div className="flex flex-col items-center gap-2 text-xs text-[#95979D]">
-                <ScanLine className="h-8 w-8 text-[#95979D]" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-2 text-xs text-[#5F6268] dark:text-[#95979D]">
+                <ScanLine className="h-8 w-8 text-[#5F6268] dark:text-[#95979D]" aria-hidden="true" />
                 <span>Camera preview appears here when started</span>
               </div>
             )}
             {cameraActive && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="h-48 w-48 rounded-2xl border-2 border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" />
+                <div className="h-48 w-48 rounded-2xl border-2 border-[#222325] dark:border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" />
               </div>
             )}
           </div>
 
           {cameraError && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {cameraError}
             </p>
           )}
@@ -321,20 +321,20 @@ export function QrCodeScannerTool() {
       {/* Decoded Results */}
       {results.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-white">Decoded QR Content</h3>
+          <h3 className="text-sm font-semibold text-[#18191B] dark:text-white">Decoded QR Content</h3>
           <div className="space-y-3">
             {results.map((item) => (
               <div
                 key={item.id}
-                className="rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4"
+                className="rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#95979D]">
-                  <span className="uppercase tracking-wider text-white font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F6268] dark:text-[#95979D]">
+                  <span className="uppercase tracking-wider text-[#18191B] dark:text-white font-semibold">
                     {item.kind}
                   </span>
                   <span className="tabular-nums">{item.timestamp}</span>
                 </div>
-                <pre className="mt-2 whitespace-pre-wrap break-all rounded-xl border border-[#2A2C30] bg-[#141519] p-3 font-mono text-xs text-[#E4E5E7]">
+                <pre className="mt-2 whitespace-pre-wrap break-all rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3 font-mono text-xs text-[#2E3035] dark:text-[#E4E5E7]">
                   {item.raw}
                 </pre>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -373,8 +373,8 @@ export function QrCodeScannerTool() {
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-xs text-[#95979D]">
-        <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]">
+        <Lock className="h-3.5 w-3.5 text-[#18191B] dark:text-white" aria-hidden="true" />
         Webcam frames and uploaded QR images are decoded 100% locally in memory and never transmitted.
       </p>
     </div>

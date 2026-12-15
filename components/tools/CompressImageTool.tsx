@@ -138,9 +138,9 @@ export function CompressImageTool() {
       />
 
       {files.length > 0 && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white tabular-nums">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
               {files.length} {files.length === 1 ? 'image' : 'images'} selected
             </p>
             <button
@@ -158,7 +158,7 @@ export function CompressImageTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="compress-format" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="compress-format" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Output Format
               </label>
               <select
@@ -167,18 +167,18 @@ export function CompressImageTool() {
                 onChange={(e) => setOutputType(e.target.value as OutputType)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/webp" className="bg-[#1A1B1E]">WebP (Smallest)</option>
-                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (Universal)</option>
-                <option value="image/png" className="bg-[#1A1B1E]">PNG (Lossless)</option>
+                <option value="image/webp" className="bg-white dark:bg-[#1A1B1E]">WebP (Smallest)</option>
+                <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">JPG (Universal)</option>
+                <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">PNG (Lossless)</option>
               </select>
             </div>
 
             <div>
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="compress-quality" className="font-medium text-[#e1e4e6]">
+                <label htmlFor="compress-quality" className="font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                   Compression Quality
                 </label>
-                <span className="tabular-nums text-white">{quality}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{quality}%</span>
               </div>
               <input
                 id="compress-quality"
@@ -193,7 +193,7 @@ export function CompressImageTool() {
             </div>
 
             <div>
-              <label htmlFor="compress-maxw" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="compress-maxw" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Optional Max Width (px)
               </label>
               <input
@@ -245,7 +245,7 @@ export function CompressImageTool() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -253,27 +253,27 @@ export function CompressImageTool() {
       )}
 
       {results.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 border-t border-white/12 pt-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 border-t border-[#E4E5E7] dark:border-white/12 pt-5 sm:grid-cols-2">
           {results.map((item) => (
             <div
               key={item.filename}
-              className="rounded-2xl border border-white/12 bg-black/20 p-4"
+              className="rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4"
             >
               <div className="flex items-center gap-4">
                 <img
                   src={item.previewUrl}
                   alt={`Compressed preview of ${item.filename}`}
-                  className="h-16 w-16 rounded-xl border border-white/15 bg-black/30 object-contain"
+                  className="h-16 w-16 rounded-xl border border-[#D8DAE0] dark:border-white/15 bg-[#E8E9ED] dark:bg-black/30 object-contain"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-white">
+                  <p className="truncate text-sm font-medium text-[#18191B] dark:text-white">
                     {item.filename}
                   </p>
-                  <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+                  <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                     {formatBytes(item.originalSize)} →{' '}
-                    <span className="text-white">{formatBytes(item.outputSize)}</span>{' '}
+                    <span className="text-[#18191B] dark:text-white">{formatBytes(item.outputSize)}</span>{' '}
                     ·{' '}
-                    <span className={item.savedPercent > 0 ? 'text-emerald-300' : 'text-[#9da7b3]'}>
+                    <span className={item.savedPercent > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-[#5F6268] dark:text-[#9da7b3]'}>
                       {item.savedPercent > 0
                         ? `Saved ${item.savedPercent}%`
                         : 'No further reduction'}

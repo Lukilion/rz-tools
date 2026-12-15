@@ -190,10 +190,10 @@ export function HeicAvifConverterTool() {
       />
 
       {files.length > 0 && (
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="heic-format" className="block text-xs font-medium text-[#E4E5E7]">
+              <label htmlFor="heic-format" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                 Output Format
               </label>
               <select
@@ -202,20 +202,20 @@ export function HeicAvifConverterTool() {
                 onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
                 className="rz-input mt-1.5 text-sm"
               >
-                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (Universal)</option>
-                <option value="image/png" className="bg-[#1A1B1E]">PNG (Lossless)</option>
-                <option value="image/webp" className="bg-[#1A1B1E]">WebP (Modern Web)</option>
-                <option value="image/avif" className="bg-[#1A1B1E]">AVIF (Next-Gen)</option>
+                <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">JPG (Universal)</option>
+                <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">PNG (Lossless)</option>
+                <option value="image/webp" className="bg-white dark:bg-[#1A1B1E]">WebP (Modern Web)</option>
+                <option value="image/avif" className="bg-white dark:bg-[#1A1B1E]">AVIF (Next-Gen)</option>
               </select>
             </div>
 
             {outputFormat !== 'image/png' && (
               <div className="sm:col-span-2">
                 <div className="flex justify-between text-xs">
-                  <label htmlFor="heic-quality" className="font-medium text-[#E4E5E7]">
+                  <label htmlFor="heic-quality" className="font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                     Output Quality
                   </label>
-                  <span className="tabular-nums text-white">{quality}%</span>
+                  <span className="tabular-nums text-[#18191B] dark:text-white">{quality}%</span>
                 </div>
                 <input
                   id="heic-quality"
@@ -231,8 +231,8 @@ export function HeicAvifConverterTool() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p className="text-xs text-[#95979D]">
-              Selected: <span className="font-semibold text-white">{files.length}</span> file{files.length > 1 ? 's' : ''}
+            <p className="text-xs text-[#5F6268] dark:text-[#95979D]">
+              Selected: <span className="font-semibold text-[#18191B] dark:text-white">{files.length}</span> file{files.length > 1 ? 's' : ''}
             </p>
             <button
               type="button"
@@ -251,9 +251,9 @@ export function HeicAvifConverterTool() {
 
           {busy && (
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-[#95979D]">
+              <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{statusLabel}</span>
-                <span className="tabular-nums text-white">{progress}%</span>
+                <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
               </div>
               <div className="rz-progress">
                 <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -262,13 +262,13 @@ export function HeicAvifConverterTool() {
           )}
 
           {notice && (
-            <p className="rounded-xl border border-[#2A2C30] bg-[#1A1B1E] px-4 py-3 text-xs text-[#E4E5E7]">
+            <p className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] px-4 py-3 text-xs text-[#2E3035] dark:text-[#E4E5E7]">
               {notice}
             </p>
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
               {error}
             </p>
           )}
@@ -278,7 +278,7 @@ export function HeicAvifConverterTool() {
       {results.length > 0 && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white">
               Converted {results.length} file{results.length > 1 ? 's' : ''}
             </p>
             {results.length > 1 && (
@@ -293,16 +293,16 @@ export function HeicAvifConverterTool() {
             {results.map((item) => (
               <div
                 key={item.filename}
-                className="flex flex-col justify-between rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5"
               >
                 <img
                   src={item.previewUrl}
                   alt={item.filename}
-                  className="h-40 w-full rounded-lg border border-[#2A2C30] bg-[#0E0F12] object-contain"
+                  className="h-40 w-full rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] object-contain"
                 />
                 <div className="mt-3">
-                  <p className="truncate text-xs font-semibold text-white">{item.filename}</p>
-                  <p className="mt-0.5 text-[11px] text-[#95979D] tabular-nums">
+                  <p className="truncate text-xs font-semibold text-[#18191B] dark:text-white">{item.filename}</p>
+                  <p className="mt-0.5 text-[11px] text-[#5F6268] dark:text-[#95979D] tabular-nums">
                     {item.width}×{item.height} · {formatBytes(item.originalSize)} → {formatBytes(item.outputSize)}
                   </p>
                 </div>

@@ -8,9 +8,9 @@ import { CachedDownloadsTray } from '@/components/tools/CachedDownloadsTray';
 
 function ToolLoadingState() {
   return (
-    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-8 text-center">
-      <Loader2 className="h-6 w-6 animate-spin text-white" aria-hidden="true" />
-      <p className="text-xs font-medium text-[#95979D]">Loading tool workspace…</p>
+    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#E4E5E7] bg-[#F7F7F7] p-8 text-center dark:border-[#2A2C30] dark:bg-[#0E0F12]">
+      <Loader2 className="h-6 w-6 animate-spin text-[#18191B] dark:text-white" aria-hidden="true" />
+      <p className="text-xs font-medium text-[#5F6268] dark:text-[#95979D]">Loading tool workspace…</p>
     </div>
   );
 }

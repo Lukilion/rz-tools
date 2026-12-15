@@ -124,13 +124,13 @@ export function PdfToTextTool() {
       />
 
       {busy && (
-        <div className="space-y-2 rounded-xl border border-[#2A2C30] bg-[#0E0F12] p-4">
-          <div className="flex justify-between text-xs text-[#E4E5E7]">
+        <div className="space-y-2 rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4">
+          <div className="flex justify-between text-xs text-[#2E3035] dark:text-[#E4E5E7]">
             <span className="inline-flex items-center gap-2">
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               Extracting PDF text...
             </span>
-            <span className="tabular-nums text-white">{progress}%</span>
+            <span className="tabular-nums text-[#18191B] dark:text-white">{progress}%</span>
           </div>
           <div className="rz-progress">
             <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
@@ -139,20 +139,20 @@ export function PdfToTextTool() {
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <p role="alert" className="rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
           {error}
         </p>
       )}
 
       {pages.length > 0 && !busy && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4">
-            <div className="text-xs text-[#95979D] tabular-nums">
-              <span className="font-semibold text-white">{pages.length} pages</span> · {totalWords} words · {fullText.length} characters
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4">
+            <div className="text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">
+              <span className="font-semibold text-[#18191B] dark:text-white">{pages.length} pages</span> · {totalWords} words · {fullText.length} characters
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#95979D]" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5F6268] dark:text-[#95979D]" aria-hidden="true" />
                 <input
                   type="search"
                   value={filter}
@@ -174,11 +174,11 @@ export function PdfToTextTool() {
 
           <div className="space-y-3">
             {filteredPages.map((p) => (
-              <div key={p.pageNumber} className="rounded-xl border border-[#2A2C30] bg-[#0E0F12] p-4">
-                <p className="mb-2 text-xs font-semibold text-[#95979D]">
+              <div key={p.pageNumber} className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4">
+                <p className="mb-2 text-xs font-semibold text-[#5F6268] dark:text-[#95979D]">
                   Page {p.pageNumber}
                 </p>
-                <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#E4E5E7]">
+                <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#2E3035] dark:text-[#E4E5E7]">
                   {p.text || '(No selectable text on this page — use OCR if this is a scan.)'}
                 </pre>
               </div>

@@ -99,9 +99,9 @@ export function LoanEmiCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Inputs */}
-        <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+        <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
           <div>
-            <label htmlFor="loan-currency" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="loan-currency" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Currency
             </label>
             <select
@@ -111,7 +111,7 @@ export function LoanEmiCalculatorTool() {
               className="rz-input mt-1.5 text-sm"
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code} className="bg-[#1A1B1E]">
+                <option key={c.code} value={c.code} className="bg-white dark:bg-[#1A1B1E]">
                   {c.code} ({c.symbol.trim()})
                 </option>
               ))}
@@ -119,7 +119,7 @@ export function LoanEmiCalculatorTool() {
           </div>
 
           <div>
-            <label htmlFor="loan-principal" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="loan-principal" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Loan Principal Amount
             </label>
             <input
@@ -134,7 +134,7 @@ export function LoanEmiCalculatorTool() {
           </div>
 
           <div>
-            <label htmlFor="loan-rate" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="loan-rate" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Annual Interest Rate (% p.a.)
             </label>
             <input
@@ -151,7 +151,7 @@ export function LoanEmiCalculatorTool() {
           </div>
 
           <div>
-            <label htmlFor="loan-tenure" className="block text-xs font-medium text-[#E4E5E7]">
+            <label htmlFor="loan-tenure" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               Loan Tenure
             </label>
             <div className="mt-1.5 flex gap-2">
@@ -171,40 +171,40 @@ export function LoanEmiCalculatorTool() {
                 aria-label="Tenure unit"
                 className="rz-input !w-32 text-sm"
               >
-                <option value="years" className="bg-[#1A1B1E]">Years</option>
-                <option value="months" className="bg-[#1A1B1E]">Months</option>
+                <option value="years" className="bg-white dark:bg-[#1A1B1E]">Years</option>
+                <option value="months" className="bg-white dark:bg-[#1A1B1E]">Months</option>
               </select>
             </div>
           </div>
         </div>
 
         {/* Summary KPIs */}
-        <div className="space-y-5 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-7">
-          <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#95979D]">
+        <div className="space-y-5 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-7">
+          <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-5">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#5F6268] dark:text-[#95979D]">
               Estimated Monthly EMI ({calc.n} installments)
             </p>
-            <p className="mt-2 font-mono text-3xl font-bold text-white tabular-nums sm:text-4xl">
+            <p className="mt-2 font-mono text-3xl font-bold text-[#18191B] dark:text-white tabular-nums sm:text-4xl">
               {fmt(calc.emi)}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-              <p className="text-xs text-[#95979D]">Principal</p>
-              <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+            <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Principal</p>
+              <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                 {fmt(calc.P)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-              <p className="text-xs text-[#95979D]">Total Interest</p>
-              <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+            <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Total Interest</p>
+              <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                 {fmt(calc.totalInterest)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#2A2C30] bg-[#141519] p-3.5">
-              <p className="text-xs text-[#95979D]">Total Payment</p>
-              <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">
+            <div className="rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] p-3.5">
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D]">Total Payment</p>
+              <p className="mt-1 font-mono text-base font-semibold text-[#18191B] dark:text-white tabular-nums">
                 {fmt(calc.totalPayment)}
               </p>
             </div>
@@ -212,7 +212,7 @@ export function LoanEmiCalculatorTool() {
 
           {/* Principal vs Interest Ratio Bar */}
           <div className="space-y-2">
-            <div className="flex justify-between text-xs text-[#95979D] tabular-nums">
+            <div className="flex justify-between text-xs text-[#5F6268] dark:text-[#95979D] tabular-nums">
               <span>Principal ({calc.principalSharePct.toFixed(1)}%)</span>
               <span>Interest ({(100 - calc.principalSharePct).toFixed(1)}%)</span>
             </div>
@@ -228,9 +228,9 @@ export function LoanEmiCalculatorTool() {
 
       {/* Amortization Schedule */}
       {calc.schedule.length > 0 && (
-        <div className="space-y-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5">
+        <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-sm font-semibold text-[#18191B] dark:text-white">
               Monthly Amortization Schedule
             </h3>
             <div className="flex gap-2">
@@ -254,9 +254,9 @@ export function LoanEmiCalculatorTool() {
             </div>
           </div>
 
-          <div className="max-h-80 overflow-auto rounded-xl border border-[#2A2C30]">
+          <div className="max-h-80 overflow-auto rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30]">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="sticky top-0 bg-[#1A1B1E] text-[#95979D]">
+              <thead className="sticky top-0 bg-white dark:bg-[#1A1B1E] text-[#5F6268] dark:text-[#95979D]">
                 <tr>
                   <th className="px-3 py-2 font-medium">Month</th>
                   <th className="px-3 py-2 font-medium">Payment</th>
@@ -265,13 +265,13 @@ export function LoanEmiCalculatorTool() {
                   <th className="px-3 py-2 font-medium">Balance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2A2C30] text-[#E4E5E7]">
+              <tbody className="divide-y divide-[#E4E5E7] dark:divide-[#2A2C30] text-[#2E3035] dark:text-[#E4E5E7]">
                 {visibleRows.map((row) => (
-                  <tr key={row.month} className="hover:bg-[#141519]">
-                    <td className="px-3 py-2 font-mono text-white">#{row.month}</td>
+                  <tr key={row.month} className="hover:bg-[#EFEFF2] dark:hover:bg-[#141519]">
+                    <td className="px-3 py-2 font-mono text-[#18191B] dark:text-white">#{row.month}</td>
                     <td className="px-3 py-2 font-mono">{fmt(row.payment)}</td>
                     <td className="px-3 py-2 font-mono">{fmt(row.principal)}</td>
-                    <td className="px-3 py-2 font-mono text-[#95979D]">{fmt(row.interest)}</td>
+                    <td className="px-3 py-2 font-mono text-[#5F6268] dark:text-[#95979D]">{fmt(row.interest)}</td>
                     <td className="px-3 py-2 font-mono">{fmt(row.balance)}</td>
                   </tr>
                 ))}

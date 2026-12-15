@@ -330,8 +330,8 @@ export function PdfSignAnnotateTool() {
       />
 
       {loadingPages && (
-        <div className="space-y-2 rounded-xl border border-[#2A2C30] bg-[#0E0F12] p-4">
-          <p className="text-xs text-[#E4E5E7]">Rendering PDF pages ({progress}%)...</p>
+        <div className="space-y-2 rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4">
+          <p className="text-xs text-[#2E3035] dark:text-[#E4E5E7]">Rendering PDF pages ({progress}%)...</p>
           <div className="rz-progress">
             <div className="rz-progress-fill" style={{ width: `${progress}%` }} />
           </div>
@@ -341,7 +341,7 @@ export function PdfSignAnnotateTool() {
       {pagePreviews.length > 0 && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Controls Panel */}
-          <div className="space-y-4 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-5 lg:col-span-5">
+          <div className="space-y-4 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-5 lg:col-span-5">
             <div className="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
@@ -379,8 +379,8 @@ export function PdfSignAnnotateTool() {
                       onClick={() => handleSelectSigSource(src)}
                       className={`rounded-full px-3 py-1 text-xs font-semibold capitalize cursor-pointer ${
                         sigSource === src
-                          ? 'bg-white text-[#0E0F12]'
-                          : 'border border-[#2A2C30] bg-[#1A1B1E] text-[#E4E5E7]'
+                          ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                          : 'border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] text-[#2E3035] dark:text-[#E4E5E7]'
                       }`}
                     >
                       {src}
@@ -398,7 +398,7 @@ export function PdfSignAnnotateTool() {
                       onPointerMove={handlePadPointerMove}
                       onPointerUp={handlePadPointerUp}
                       onPointerLeave={handlePadPointerUp}
-                      className="w-full cursor-crosshair touch-none rounded-xl border border-[#2A2C30] bg-white"
+                      className="w-full cursor-crosshair touch-none rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white"
                     />
                     <button
                       type="button"
@@ -432,7 +432,7 @@ export function PdfSignAnnotateTool() {
                     type="file"
                     accept="image/png"
                     onChange={handleSigUpload}
-                    className="rz-input text-xs file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#0E0F12]"
+                    className="rz-input text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[#222325] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white dark:file:bg-white dark:file:text-[#0E0F12]"
                   />
                 )}
               </div>
@@ -440,7 +440,7 @@ export function PdfSignAnnotateTool() {
 
             {toolMode === 'text' && (
               <div>
-                <label htmlFor="pdf-note-input" className="block text-xs font-medium text-[#E4E5E7]">
+                <label htmlFor="pdf-note-input" className="block text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
                   Annotation Text (click page to stamp)
                 </label>
                 <input
@@ -455,30 +455,30 @@ export function PdfSignAnnotateTool() {
             )}
 
             {toolMode === 'highlight' && (
-              <p className="text-xs text-[#95979D]">
+              <p className="text-xs text-[#5F6268] dark:text-[#95979D]">
                 Click anywhere on the PDF page preview to stamp a translucent highlight bar.
               </p>
             )}
 
             {items.length > 0 && (
-              <div className="space-y-2 border-t border-[#2A2C30] pt-3">
-                <p className="text-xs font-semibold text-white">
+              <div className="space-y-2 border-t border-[#E4E5E7] dark:border-[#2A2C30] pt-3">
+                <p className="text-xs font-semibold text-[#18191B] dark:text-white">
                   Placed Annotations ({items.length})
                 </p>
                 <div className="max-h-36 space-y-1.5 overflow-y-auto pr-1">
                   {items.map((it) => (
                     <div
                       key={it.id}
-                      className="flex items-center justify-between rounded-lg border border-[#2A2C30] bg-[#141519] px-3 py-1.5 text-xs"
+                      className="flex items-center justify-between rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F5F6F8] dark:bg-[#141519] px-3 py-1.5 text-xs"
                     >
-                      <span className="truncate text-[#E4E5E7]">
+                      <span className="truncate text-[#2E3035] dark:text-[#E4E5E7]">
                         P{it.pageIndex + 1} · {it.kind === 'text' ? it.text : it.kind}
                       </span>
                       <button
                         type="button"
                         onClick={() => setItems((prev) => prev.filter((x) => x.id !== it.id))}
                         aria-label="Remove annotation"
-                        className="text-[#95979D] hover:text-amber-200 cursor-pointer"
+                        className="text-[#5F6268] dark:text-[#95979D] hover:text-amber-200 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -503,37 +503,37 @@ export function PdfSignAnnotateTool() {
             </button>
 
             {error && (
-              <p role="alert" className="text-xs text-amber-200">
+              <p role="alert" className="text-xs text-amber-900 dark:text-amber-200">
                 {error}
               </p>
             )}
             {savedName && (
-              <p className="text-xs text-[#E4E5E7]">Saved {savedName}</p>
+              <p className="text-xs text-[#2E3035] dark:text-[#E4E5E7]">Saved {savedName}</p>
             )}
           </div>
 
           {/* Interactive PDF Page Stage */}
-          <div className="space-y-3 rounded-2xl border border-[#2A2C30] bg-[#0E0F12] p-4 lg:col-span-7">
-            <div className="flex items-center justify-between text-xs text-[#95979D]">
+          <div className="space-y-3 rounded-2xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-[#F7F7F7] dark:bg-[#0E0F12] p-4 lg:col-span-7">
+            <div className="flex items-center justify-between text-xs text-[#5F6268] dark:text-[#95979D]">
               <span>Click anywhere on the page below to place your {toolMode}.</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={currentPage === 0}
                   onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
-                  className="rounded-lg border border-[#2A2C30] bg-[#1A1B1E] p-1 text-white disabled:opacity-30 cursor-pointer"
+                  className="rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] p-1 text-[#18191B] dark:text-white disabled:opacity-30 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <span className="tabular-nums text-white">
+                <span className="tabular-nums text-[#18191B] dark:text-white">
                   Page {currentPage + 1} / {pagePreviews.length}
                 </span>
                 <button
                   type="button"
                   disabled={currentPage >= pagePreviews.length - 1}
                   onClick={() => setCurrentPage((p) => Math.min(pagePreviews.length - 1, p + 1))}
-                  className="rounded-lg border border-[#2A2C30] bg-[#1A1B1E] p-1 text-white disabled:opacity-30 cursor-pointer"
+                  className="rounded-lg border border-[#E4E5E7] dark:border-[#2A2C30] bg-white dark:bg-[#1A1B1E] p-1 text-[#18191B] dark:text-white disabled:opacity-30 cursor-pointer"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -544,7 +544,7 @@ export function PdfSignAnnotateTool() {
             {activePreview && (
               <div
                 onClick={handlePlaceOnPage}
-                className="relative mx-auto inline-block w-full cursor-crosshair overflow-hidden rounded-xl border border-[#2A2C30] bg-white"
+                className="relative mx-auto inline-block w-full cursor-crosshair overflow-hidden rounded-xl border border-[#E4E5E7] dark:border-[#2A2C30] bg-white"
               >
                 <img
                   src={activePreview.url}

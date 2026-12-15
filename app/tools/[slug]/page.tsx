@@ -139,20 +139,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#95979D]"
+          className="no-print flex flex-wrap items-center gap-1.5 text-xs text-[#5F6268] dark:text-[#95979D]"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
             Tools Hub
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <Link
             href={`/#${categorySlug}`}
-            className="hover:text-white transition-colors"
+            className="hover:text-[#18191B] dark:hover:text-white transition-colors"
           >
             {tool.category}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="text-white">{tool.shortTitle}</span>
+          <span className="text-[#18191B] dark:text-white">{tool.shortTitle}</span>
         </nav>
 
         {/* Tool Header */}
@@ -160,19 +160,19 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <div className="flex items-start gap-4">
             <ToolEmblemIcon kind={tool.kind} size="lg" />
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#95979D]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6268] dark:text-[#95979D]">
                 <span>{tool.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>Free &amp; Unlimited</span>
                 <span aria-hidden="true">·</span>
                 <span>Zero Server Uploads</span>
               </div>
-              <h1 className="mt-1.5 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-1.5 text-balance text-3xl font-extrabold tracking-tight text-[#18191B] dark:text-white sm:text-4xl">
                 {tool.name}
               </h1>
             </div>
           </div>
-          <p className="mt-3 text-base leading-relaxed text-[#95979D]">
+          <p className="mt-3 text-base leading-relaxed text-[#5F6268] dark:text-[#95979D]">
             {tool.tagline}
           </p>
         </header>
@@ -192,7 +192,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         >
           <h2
             id="how-to-use-heading"
-            className="text-xl font-semibold tracking-tight text-white"
+            className="text-xl font-semibold tracking-tight text-[#18191B] dark:text-white"
           >
             How to Use {tool.shortTitle}
           </h2>
@@ -202,10 +202,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 key={step}
                 className="glass-card p-5"
               >
-                <span className="font-mono text-xl font-bold text-white/90 tabular-nums">
+                <span className="font-mono text-xl font-bold text-[#18191B] dark:text-white/90 tabular-nums">
                   0{idx + 1}.
                 </span>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#E4E5E7]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#2E3035] dark:text-[#E4E5E7]">
                   {step}
                 </p>
               </li>
@@ -217,7 +217,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <section aria-labelledby="tool-faq-heading" className="no-print mt-14">
           <h2
             id="tool-faq-heading"
-            className="text-xl font-semibold tracking-tight text-white"
+            className="text-xl font-semibold tracking-tight text-[#18191B] dark:text-white"
           >
             Frequently Asked Questions
           </h2>
@@ -227,10 +227,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 key={faq.question}
                 className="glass-card group px-5 py-4"
               >
-                <summary className="cursor-pointer list-none font-medium text-white">
+                <summary className="cursor-pointer list-none font-medium text-[#18191B] dark:text-white">
                   {faq.question}
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[#E4E5E7]">
+                <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#E4E5E7]">
                   {faq.answer}
                 </p>
               </details>
@@ -246,13 +246,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <div className="flex items-center justify-between">
             <h2
               id="related-tools-heading"
-              className="text-xl font-semibold tracking-tight text-white"
+              className="text-xl font-semibold tracking-tight text-[#18191B] dark:text-white"
             >
               Related Tools
             </h2>
             <Link
               href="/"
-              className="text-xs font-medium text-[#E4E5E7] hover:text-white hover:underline underline-offset-4"
+              className="text-xs font-medium text-[#2E3035] hover:text-[#18191B] hover:underline underline-offset-4 dark:text-[#E4E5E7] dark:hover:text-white"
             >
               Browse all {TOOLS_CATALOG.length} tools
             </Link>
@@ -267,16 +267,16 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 <div className="flex min-w-0 items-center gap-3.5">
                   <ToolEmblemIcon kind={item.kind} size="sm" />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-[#18191B] dark:text-white">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-[#95979D]">
+                    <p className="mt-0.5 truncate text-xs text-[#5F6268] dark:text-[#95979D]">
                       {item.tagline}
                     </p>
                   </div>
                 </div>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#95979D] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                  className="h-4 w-4 shrink-0 text-[#5F6268] transition-transform group-hover:translate-x-0.5 group-hover:text-[#18191B] dark:text-[#95979D] dark:group-hover:text-white"
                   aria-hidden="true"
                 />
               </Link>
@@ -285,13 +285,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
         </section>
 
         {/* Expert Marketplace Banner */}
-        <section className="no-print mt-12 rounded-2xl border border-[#2A2C30] bg-[#141519] p-6">
+        <section className="no-print mt-12 rounded-2xl border border-[#E4E5E7] bg-white p-6 dark:border-[#2A2C30] dark:bg-[#141519]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-[#18191B] dark:text-white">
                 {MARKETPLACE_CTA_LONG}
               </h2>
-              <p className="mt-1 text-sm text-[#95979D]">
+              <p className="mt-1 text-sm text-[#5F6268] dark:text-[#95979D]">
                 Need bespoke editing, engineering, or hands-on support? Hire vetted freelancers on Reliablz Marketplace.
               </p>
             </div>

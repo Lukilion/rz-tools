@@ -15,7 +15,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print mt-24 border-t border-[#2A2C30] bg-[#0B0C0E]">
+    <footer className="no-print mt-24 border-t border-[#E4E5E7] bg-white dark:border-[#2A2C30] dark:bg-[#0B0C0E]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
@@ -29,14 +29,14 @@ export function Footer() {
                 className="h-8 w-8 rounded-full object-contain"
                 referrerPolicy="no-referrer"
               />
-              <span className="font-[family-name:var(--font-jakarta)] text-base font-bold text-white">
+              <span className="font-[family-name:var(--font-jakarta)] text-base font-bold text-[#18191B] dark:text-white">
                 {BRAND_NAME}
               </span>
             </Link>
-            <p className="mt-2 text-xs font-medium text-[#E4E5E7]">
+            <p className="mt-2 text-xs font-medium text-[#2E3035] dark:text-[#E4E5E7]">
               {BRAND_TAGLINE}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#95979D]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5F6268] dark:text-[#95979D]">
               Unrestricted browser-native PDF instruments, AI image tools, OCR,
               and everyday utilities. Files never leave your device.
             </p>
@@ -45,7 +45,7 @@ export function Footer() {
                 href={MARKETPLACE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-white underline underline-offset-4 hover:opacity-80"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#18191B] underline underline-offset-4 hover:opacity-80 dark:text-white"
               >
                 {MARKETPLACE_CTA_LONG} Hire an Expert
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -54,7 +54,7 @@ export function Footer() {
                 href={BRAND_HUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-[#95979D] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#95979D] dark:hover:text-white transition-colors"
               >
                 Brand System · brand.reliablzz.com
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -70,7 +70,7 @@ export function Footer() {
               );
               return (
                 <div key={category.id}>
-                  <h2 className="text-sm font-semibold text-white">
+                  <h2 className="text-sm font-semibold text-[#18191B] dark:text-white">
                     {category.title}
                   </h2>
                   <ul className="mt-3 space-y-1.5">
@@ -78,7 +78,7 @@ export function Footer() {
                       <li key={tool.slug}>
                         <Link
                           href={`/tools/${tool.slug}`}
-                          className="text-xs text-[#95979D] transition-colors hover:text-white"
+                          className="text-xs text-[#5F6268] transition-colors hover:text-[#18191B] dark:text-[#95979D] dark:hover:text-white"
                         >
                           {tool.shortTitle}
                         </Link>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2A2C30] pt-8 text-xs text-[#95979D] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#E4E5E7] pt-8 text-xs text-[#5F6268] dark:border-[#2A2C30] dark:text-[#95979D] sm:flex-row sm:items-center">
           <p>
             &copy; {year} Reliablz. All file conversions run locally in your browser.
           </p>
@@ -99,19 +99,19 @@ export function Footer() {
             aria-label="Footer legal and utility links"
             className="flex flex-wrap items-center gap-5"
           >
-            <Link href="/about" className="hover:text-white transition-colors">
+            <Link href="/about" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
               About
             </Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link href="/privacy" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
               Terms
             </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
+            <Link href="/contact" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
               Contact
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-white transition-colors">
+            <Link href="/sitemap.xml" className="hover:text-[#18191B] dark:hover:text-white transition-colors">
               Sitemap
             </Link>
           </nav>

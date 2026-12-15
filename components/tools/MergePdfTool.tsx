@@ -120,9 +120,9 @@ export function MergePdfTool() {
       />
 
       {files.length > 0 && (
-        <div className="space-y-4 border-t border-white/12 pt-5">
+        <div className="space-y-4 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-white tabular-nums">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
               {files.length} / {maxAllowed} PDFs queued (in merge order)
             </p>
             <button
@@ -139,20 +139,20 @@ export function MergePdfTool() {
             </button>
           </div>
 
-          <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-black/20">
+          <ul className="divide-y divide-[#E4E5E7] dark:divide-white/10 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20">
             {files.map((file, idx) => (
               <li
                 key={`${file.name}-${idx}`}
                 className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
               >
-                <span className="truncate text-[#e1e4e6]">
-                  <span className="mr-2 font-mono text-xs text-[#9da7b3] tabular-nums">
+                <span className="truncate text-[#2E3035] dark:text-[#e1e4e6]">
+                  <span className="mr-2 font-mono text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                     {idx + 1}.
                   </span>
                   {file.name}
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="mr-2 text-xs text-[#9da7b3] tabular-nums">
+                  <span className="mr-2 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                     {formatBytes(file.size)}
                   </span>
                   <button
@@ -160,7 +160,7 @@ export function MergePdfTool() {
                     onClick={() => moveItem(idx, -1)}
                     disabled={idx === 0}
                     aria-label={`Move ${file.name} up`}
-                    className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                    className="rounded-lg p-1 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -169,7 +169,7 @@ export function MergePdfTool() {
                     onClick={() => moveItem(idx, 1)}
                     disabled={idx === files.length - 1}
                     aria-label={`Move ${file.name} down`}
-                    className="rounded-lg p-1 text-[#e1e4e6] hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                    className="rounded-lg p-1 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -177,7 +177,7 @@ export function MergePdfTool() {
                     type="button"
                     onClick={() => removeItem(idx)}
                     aria-label={`Remove ${file.name}`}
-                    className="rounded-lg p-1 text-[#9da7b3] hover:bg-white/10 hover:text-white cursor-pointer"
+                    className="rounded-lg p-1 text-[#5F6268] dark:text-[#9da7b3] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#18191B] dark:hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -206,7 +206,7 @@ export function MergePdfTool() {
           </button>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -214,12 +214,12 @@ export function MergePdfTool() {
       )}
 
       {mergedResult && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/15 bg-black/25 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-black/25 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-[#18191B] dark:text-white">
               reliablz-merged.pdf
             </p>
-            <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+            <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
               {mergedResult.totalPages} total pages ·{' '}
               {formatBytes(mergedResult.blob.size)}
             </p>

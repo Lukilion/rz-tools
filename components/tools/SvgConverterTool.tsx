@@ -156,9 +156,9 @@ export function SvgConverterTool() {
       />
 
       {files.length > 0 && (
-        <div className="space-y-5 border-t border-white/12 pt-5">
+        <div className="space-y-5 border-t border-[#E4E5E7] dark:border-white/12 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-white tabular-nums">
+            <p className="text-sm font-medium text-[#18191B] dark:text-white tabular-nums">
               {files.length} SVG {files.length === 1 ? 'file' : 'files'} queued
             </p>
             <button
@@ -176,7 +176,7 @@ export function SvgConverterTool() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="svg-format" className="block text-xs font-medium text-[#e1e4e6]">
+              <label htmlFor="svg-format" className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Output Format
               </label>
               <select
@@ -185,14 +185,14 @@ export function SvgConverterTool() {
                 onChange={(e) => setFormat(e.target.value as RasterFormat)}
                 className="rz-input mt-1.5"
               >
-                <option value="image/png" className="bg-[#1A1B1E]">PNG (.png)</option>
-                <option value="image/webp" className="bg-[#1A1B1E]">WebP (.webp)</option>
-                <option value="image/jpeg" className="bg-[#1A1B1E]">JPG (.jpg)</option>
+                <option value="image/png" className="bg-white dark:bg-[#1A1B1E]">PNG (.png)</option>
+                <option value="image/webp" className="bg-white dark:bg-[#1A1B1E]">WebP (.webp)</option>
+                <option value="image/jpeg" className="bg-white dark:bg-[#1A1B1E]">JPG (.jpg)</option>
               </select>
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#e1e4e6]">
+              <span className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Retina Scale
               </span>
               <div className="mt-1.5 grid grid-cols-4 gap-1.5">
@@ -203,8 +203,8 @@ export function SvgConverterTool() {
                     onClick={() => setScale(factor)}
                     className={`rounded-xl py-2 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                       scale === factor
-                        ? 'bg-white text-[#242a33]'
-                        : 'border border-white/15 bg-black/20 text-[#e1e4e6] hover:bg-white/10'
+                        ? 'bg-[#222325] text-white dark:bg-white dark:text-[#0E0F12]'
+                        : 'border border-[#D8DAE0] dark:border-white/15 bg-[#F5F6F8] dark:bg-black/20 text-[#2E3035] dark:text-[#e1e4e6] hover:bg-black/5 dark:hover:bg-white/10'
                     }`}
                   >
                     {factor}×
@@ -214,12 +214,12 @@ export function SvgConverterTool() {
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-[#e1e4e6]">
+              <span className="block text-xs font-medium text-[#2E3035] dark:text-[#e1e4e6]">
                 Background
               </span>
               <div className="mt-2 flex items-center gap-3">
                 {format !== 'image/jpeg' && (
-                  <label className="flex items-center gap-1.5 text-xs text-[#e1e4e6] cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#2E3035] dark:text-[#e1e4e6] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={transparentBg}
@@ -235,7 +235,7 @@ export function SvgConverterTool() {
                     aria-label="Background fill color"
                     value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}
-                    className="h-8 w-10 cursor-pointer rounded border border-white/20 bg-transparent"
+                    className="h-8 w-10 cursor-pointer rounded border border-[#D0D2D6] dark:border-white/20 bg-transparent"
                   />
                 )}
               </div>
@@ -279,7 +279,7 @@ export function SvgConverterTool() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-amber-200">
+            <p role="alert" className="text-sm text-amber-900 dark:text-amber-200">
               {error}
             </p>
           )}
@@ -287,23 +287,23 @@ export function SvgConverterTool() {
       )}
 
       {results.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 border-t border-white/12 pt-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 border-t border-[#E4E5E7] dark:border-white/12 pt-5 sm:grid-cols-2">
           {results.map((item) => (
             <div
               key={item.filename}
-              className="rounded-2xl border border-white/12 bg-black/20 p-4"
+              className="rounded-2xl border border-[#E4E5E7] dark:border-white/12 bg-[#F5F6F8] dark:bg-black/20 p-4"
             >
               <div className="flex items-center gap-4">
                 <img
                   src={item.previewUrl}
                   alt={`Rasterized preview of ${item.filename}`}
-                  className="h-16 w-16 rounded-xl border border-white/15 bg-white/10 object-contain p-1"
+                  className="h-16 w-16 rounded-xl border border-[#D8DAE0] dark:border-white/15 bg-[#EFEFF2] dark:bg-white/10 object-contain p-1"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-white">
+                  <p className="truncate text-sm font-medium text-[#18191B] dark:text-white">
                     {item.filename}
                   </p>
-                  <p className="mt-1 text-xs text-[#9da7b3] tabular-nums">
+                  <p className="mt-1 text-xs text-[#5F6268] dark:text-[#9da7b3] tabular-nums">
                     {item.width} × {item.height} px · {formatBytes(item.size)}
                   </p>
                 </div>
