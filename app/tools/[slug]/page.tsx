@@ -12,10 +12,12 @@ import { ToolRenderer } from '@/components/tools/ToolRenderer';
 import { ToolEmblemIcon } from '@/components/icons/ToolIcons';
 import { JsonLd } from '@/components/JsonLd';
 import {
+  AGENCY_URL,
   BRAND_NAME,
   MARKETPLACE_CTA_LONG,
   MARKETPLACE_CTA_SHORT,
   MARKETPLACE_URL,
+  OG_IMAGE_URL,
   SITE_URL,
   buildCanonical,
 } from '@/lib/siteConfig';
@@ -49,15 +51,32 @@ export async function generateMetadata({
     },
     openGraph: {
       type: 'website',
+      locale: 'en_US',
       url: canonical,
       siteName: BRAND_NAME,
       title: tool.seoTitle,
       description: tool.seoDescription,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          secureUrl: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: `${tool.name} — Free Browser Tool by Reliablz`,
+          type: 'image/jpeg',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: tool.seoTitle,
       description: tool.seoDescription,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          alt: `${tool.name} — Reliablz Tools`,
+        },
+      ],
     },
   };
 }
@@ -80,6 +99,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any (Web Browser)',
     url: canonical,
+    image: OG_IMAGE_URL,
     description: tool.seoDescription,
     offers: {
       '@type': 'Offer',
@@ -89,7 +109,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     publisher: {
       '@type': 'Organization',
       name: 'Reliablz',
-      url: MARKETPLACE_URL,
+      url: `${AGENCY_URL}/`,
     },
   };
 

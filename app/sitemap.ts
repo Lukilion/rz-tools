@@ -1,16 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { TOOLS_CATALOG } from '@/data/toolsCatalog';
-import { SITE_URL } from '@/lib/siteConfig';
+import { OG_IMAGE_URL, SITE_URL } from '@/lib/siteConfig';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = new Date('2026-12-15T16:45:00Z');
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1,
+      images: [OG_IMAGE_URL],
     },
     {
       url: `${SITE_URL}/pricing`,
@@ -22,13 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/about`,
       lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/contact`,
       lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.5,
+      priority: 0.6,
     },
     {
       url: `${SITE_URL}/privacy`,
@@ -49,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.9,
+    images: [OG_IMAGE_URL],
   }));
 
   return [...staticRoutes, ...toolRoutes];

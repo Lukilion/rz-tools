@@ -2,6 +2,9 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '') ||
   'https://tools.reliablzz.com';
 
+export const OG_IMAGE_URL = `${SITE_URL}/images/og-preview.jpg`;
+export const AGENCY_URL = 'https://reliablzz.com';
+export const FOUNDER_URL = 'https://hasan.reliablzz.com';
 export const MARKETPLACE_URL = 'https://marketplace.reliablzz.com';
 export const MARKETPLACE_CTA_SHORT = 'Need an Expert?';
 export const MARKETPLACE_CTA_LONG = 'Got a Complicated Task?';
@@ -15,7 +18,47 @@ export const CONTACT_EMAIL = 'contact@reliablzz.com';
 
 export function buildCanonical(pathname: string): string {
   const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
-  return clean === '/' ? SITE_URL : `${SITE_URL}${clean}`;
+  return clean === '/' ? `${SITE_URL}/` : `${SITE_URL}${clean}`;
+}
+
+export function buildPageSocialMetadata(
+  title: string,
+  description: string,
+  pathname: string
+) {
+  const canonical = buildCanonical(pathname);
+  return {
+    alternates: { canonical },
+    openGraph: {
+      type: 'website' as const,
+      locale: 'en_US',
+      url: canonical,
+      siteName: BRAND_NAME,
+      title,
+      description,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          secureUrl: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: `${title} — Reliablz Tools`,
+          type: 'image/jpeg',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title,
+      description,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          alt: `${title} — Reliablz Tools`,
+        },
+      ],
+    },
+  };
 }
 
 export function formatBytes(bytes: number): string {

@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { BRAND_HUB_URL, MARKETPLACE_URL, buildCanonical } from '@/lib/siteConfig';
+import {
+  BRAND_HUB_URL,
+  MARKETPLACE_URL,
+  buildPageSocialMetadata,
+} from '@/lib/siteConfig';
+
+const title = 'About Reliablz Tools — 43 Private Browser Utilities';
+const description =
+  'Learn how Reliablz Tools powers 43 fast, zero-upload image, PDF, OCR, and freelance workflows alongside the Reliablz freelance marketplace.';
 
 export const metadata: Metadata = {
-  title: 'About Reliablz Tools — Private Browser Suite',
-  description:
-    'Learn how Reliablz Tools powers fast, zero-upload image, PDF, and freelance workflows alongside the Reliablz freelance marketplace.',
-  alternates: {
-    canonical: buildCanonical('/about'),
-  },
+  title,
+  description,
+  ...buildPageSocialMetadata(title, description, '/about'),
 };
 
 export default function AboutPage() {

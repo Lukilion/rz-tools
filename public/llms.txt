@@ -1,0 +1,26 @@
+# Reliablz Tools (tools.reliablzz.com)
+
+> 43 free, unlimited, privacy-first browser utilities by Reliablz ("Bringing Visions to Life"). All PDF, AI image, OCR, QR/barcode, calculator, invoice, and developer/SEO workflows run locally inside your browser with zero server uploads and 15-minute local IndexedDB download caching.
+
+## Main Pages
+- All 43 Tools Hub: https://tools.reliablzz.com/
+- Free & Unlimited Access: https://tools.reliablzz.com/pricing
+- About Reliablz Tools: https://tools.reliablzz.com/about
+- Contact & Tool Requests: https://tools.reliablzz.com/contact
+- Zero-Upload Privacy Policy: https://tools.reliablzz.com/privacy
+- Terms of Service: https://tools.reliablzz.com/terms
+- XML Sitemap (All 43 Tools): https://tools.reliablzz.com/sitemap.xml
+
+## Tool Categories
+- PDF Instruments: Merge PDF, Split PDF, Compress PDF, Image to PDF, PDF to Image, PDF to Text, PDF Page Organizer, PDF Watermark & Page Numbers, PDF Sign & Annotate, PDF Protect & Unlock, PDF Office Converter
+- Image & AI Studio: Image Format Converter, Resize Image, Compress Image, SVG Converter, GIF Converter, HEIC/AVIF Converter, AI Background Remover, Image Crop & Rotate, EXIF Viewer & Remover, Image Color Picker, Watermark/Redact/Meme Studio, Favicon Pack Generator
+- OCR, QR & Barcode: OCR Image/PDF to Text (Tesseract WASM), QR Code Generator, QR Code Scanner, Barcode Generator, Speech-to-Text Studio
+- Calculators & Finance: Live World Currency Converter, Scientific Calculator, Unit Converter, Pixels to CM/Inches, Loan/EMI Calculator, Tax/GST Calculator, BMI Calculator, Date & Age Calculator, Pomodoro Timer
+- Freelance, Dev & SEO: Invoice Generator, Color Contrast & Converter, Dev & SEO Utilities, ZIP/Unzip Archiver
+
+## Reliablz Ecosystem
+- Agency Hub: https://reliablzz.com/
+- Freelance Marketplace: https://marketplace.reliablzz.com/
+- Brand System CDN: https://brand.reliablzz.com/
+- Founder & CEO Portfolio: https://hasan.reliablzz.com/
+- Contact: contact@reliablzz.com (Lahore, Pakistan · Serving Global Users)

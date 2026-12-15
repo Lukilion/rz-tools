@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { buildCanonical } from '@/lib/siteConfig';
+import { buildPageSocialMetadata } from '@/lib/siteConfig';
+
+const title = 'Privacy Policy — Zero-Upload Processing | Reliablz Tools';
+const description =
+  'Reliablz Tools processes images, PDFs, and documents locally in your browser with 15-minute local download caching and zero server file uploads.';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Zero-Upload Processing | Reliablz Tools',
-  description:
-    'Reliablz Tools processes images, PDFs, and documents locally in your browser with 15-minute local download caching and zero server file uploads.',
-  alternates: {
-    canonical: buildCanonical('/privacy'),
-  },
+  title,
+  description,
+  ...buildPageSocialMetadata(title, description, '/privacy'),
 };
 
 export default function PrivacyPage() {

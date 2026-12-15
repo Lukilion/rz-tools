@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { TOOL_CATEGORIES, TOOLS_CATALOG } from '@/data/toolsCatalog';
 import {
+  AGENCY_URL,
   BRAND_HUB_URL,
   BRAND_LOGO_SRC,
   BRAND_NAME,
   BRAND_TAGLINE,
+  FOUNDER_URL,
   MARKETPLACE_CTA_LONG,
   MARKETPLACE_URL,
 } from '@/lib/siteConfig';
@@ -57,6 +59,24 @@ export function Footer() {
                 className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white transition-colors"
               >
                 Brand System · brand.reliablzz.com
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={AGENCY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white transition-colors"
+              >
+                Reliablz Agency · reliablzz.com
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={FOUNDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-[#5F6268] hover:text-[#18191B] dark:text-[#c2cbd4] dark:hover:text-white transition-colors"
+              >
+                Founder &amp; CEO · hasan.reliablzz.com
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             </div>

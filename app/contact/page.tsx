@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { ContactForm } from '@/components/ContactForm';
-import { buildCanonical } from '@/lib/siteConfig';
+import { buildPageSocialMetadata } from '@/lib/siteConfig';
+
+const title = 'Contact Reliablz Tools — Support & Tool Requests';
+const description =
+  'Get in touch with the Reliablz Tools team for technical feedback, format support, or new browser tool requests.';
 
 export const metadata: Metadata = {
-  title: 'Contact Reliablz Tools — Support & Tool Requests',
-  description:
-    'Get in touch with the Reliablz Tools team for technical feedback, format support, or new browser tool requests.',
-  alternates: {
-    canonical: buildCanonical('/contact'),
-  },
+  title,
+  description,
+  ...buildPageSocialMetadata(title, description, '/contact'),
 };
 
 export default function ContactPage() {

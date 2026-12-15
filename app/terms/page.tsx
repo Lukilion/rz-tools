@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { buildCanonical } from '@/lib/siteConfig';
+import { buildPageSocialMetadata } from '@/lib/siteConfig';
+
+const title = 'Terms of Service | Reliablz Tools';
+const description =
+  'Terms governing usage of all 43 Reliablz Tools browser converters, PDF utilities, and web instruments at tools.reliablzz.com.';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Reliablz Tools',
-  description:
-    'Terms governing usage of Reliablz Tools browser converters, PDF utilities, and web instruments at tools.reliablzz.com.',
-  alternates: {
-    canonical: buildCanonical('/terms'),
-  },
+  title,
+  description,
+  ...buildPageSocialMetadata(title, description, '/terms'),
 };
 
 export default function TermsPage() {
@@ -42,7 +43,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#18191B] dark:text-white">3. Open Access &amp; Fair Use</h2>
           <p>
-            All 21 Reliablz Tools utilities are currently available without daily
+            All 43 Reliablz Tools utilities are currently available without daily
             session caps or subscriptions. Please use our live currency endpoint and
             browser tools responsibly and avoid automated scraping or abuse.
           </p>
